@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare time series libraries by task, from DTW and classification to seasonal decomposition and forecasting. Find an example in the original documentation.">
+<title>Time series tool guide · TimeInfra</title>
+<link rel="icon" type="image/svg+xml" href="Sphere-Small.svg">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="tools.css">
+<script defer src="tools.js"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to recommendations</a>
+<header>
+  <div class="wrap mast">
+    <a class="wordmark" href="index.html"><img src="Sphere.svg" width="38" height="38" alt="">TimeInfra</a>
+    <a class="back" href="index.html#infrastructure">← TimeInfra projects</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="guide-intro">
+    <div>
+      <h1>Time series <em>tool guide</em></h1>
+      <p>Compare methods for your task, then go straight to the authors’ documentation.</p>
+    </div>
+    <label class="search" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" placeholder="Search tools or methods" aria-label="Search all tools and methods" autocomplete="off" maxlength="100">
+    </label>
+  </div>
+  <div class="workspace">
+    <aside>
+      <div class="tasks" aria-label="Research tasks" role="navigation">
+        <h2>Research tasks</h2>
+        $task_links
+        <a class="all-link" href="#all">All tools <span>$tool_count</span></a>
+      </div>
+      <label class="mobile-task" hidden>
+        Task
+        <select aria-label="Browse by task">$options<option value="all">All tools ($tool_count)</option></select>
+      </label>
+    </aside>
+    <div id="results" tabindex="-1">
+      $panels
+      <article id="all" class="panel">
+        <div class="result-header"><h2>All tools</h2><span id="count" role="status">$tool_count tools</span></div>
+        <p class="example">Open a repository or choose a task to compare methods.</p>
+        <button id="clear" hidden>Clear search</button>
+        <p id="empty" hidden>No matching tools. Try a task like “forecast” or a method like “DTW”.</p>
+        <ul id="index">$index_rows</ul>
+      </article>
+    </div>
+  </div>
+  <details id="policy">
+    <summary>How we select tools</summary>
+    <p>This edition covers $outside_count community projects and $inside_count TimeInfra projects. We include a method when its authors document the task, the inputs and a way to get started. Each entry links to the original repository and a relevant guide or example.</p>
+    <p>We describe selected uses, so a missing entry does not imply that a library lacks a capability. The guide reports no performance ranking. Community projects are maintained independently. Inclusion implies no affiliation or endorsement.</p>
+    <p>TimeInfra edits this guide and develops the projects marked TimeInfra. Links and examples reviewed $reviewed.</p>
+  </details>
+</main>
+<footer class="wrap">
+  <a class="wordmark" href="index.html"><img src="Sphere.svg" width="30" height="30" alt="">TimeInfra</a>
+  <a href="index.html#core-tasks">Explore core tasks →</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,762 @@
+{
+  "fields": {
+    "goal": {
+      "step": 1,
+      "name": "Claim and task",
+      "options": {
+        "har": "Unseen people / UCI HAR",
+        "bike": "Day-ahead bike rentals",
+        "signal": "Retrospective decomposition",
+        "patient": "Unseen patients / PTB-XL",
+        "energy": "Energy and weather forecasting",
+        "stream": "Live monitoring",
+        "intra": "Future of a known participant"
+      }
+    },
+    "smoothing": {
+      "step": 2,
+      "name": "Filter scope",
+      "options": {
+        "none": "No smoothing",
+        "prefix": "Prefix-only filter",
+        "global": "Full-series STL / centred filter",
+        "unspecified": "Not specified"
+      }
+    },
+    "fit": {
+      "step": 2,
+      "name": "Fit preprocessing",
+      "options": {
+        "train": "Inside each training fold",
+        "full": "Full data before splitting",
+        "unit": "Fixed unit conversion",
+        "none": "No fitted transform",
+        "unspecified": "Not specified"
+      }
+    },
+    "axes": {
+      "step": 2,
+      "name": "Tensor conversion",
+      "options": {
+        "none": "No axis conversion",
+        "swap": "Swap axes and verify",
+        "reshape": "Reshape only",
+        "mixed": "Mix NCL and NLC directly",
+        "unspecified": "Not specified"
+      }
+    },
+    "weather": {
+      "step": 2,
+      "name": "Future features",
+      "options": {
+        "none": "No future inputs",
+        "calendar": "Calendar only",
+        "issued": "Forecast available at origin",
+        "observed": "Realised weather after origin",
+        "unspecified": "Not specified"
+      }
+    },
+    "components": {
+      "step": 2,
+      "name": "Rental components",
+      "options": {
+        "none": "Excluded",
+        "lag": "Released historical lags",
+        "same": "Same-hour casual or registered",
+        "unspecified": "Not specified"
+      }
+    },
+    "split": {
+      "step": 3,
+      "name": "Partition unit",
+      "options": {
+        "subject": "Subject ID before windowing",
+        "patient": "Patient ID / strat_fold",
+        "random": "Random overlapping windows",
+        "rolling": "Chronological rolling origins",
+        "offline": "Retrospective series",
+        "unspecified": "Not specified"
+      }
+    },
+    "overlap": {
+      "step": 3,
+      "name": "Shared people across sets",
+      "options": {
+        "yes": "Shared people",
+        "no": "Verified disjoint",
+        "unspecified": "Not specified"
+      }
+    },
+    "protocol": {
+      "step": 4,
+      "name": "Protocol comparison",
+      "options": {
+        "separate": "Keep tasks separate",
+        "aligned": "All required fields matched",
+        "merge": "Pool different horizons, origins or denominators",
+        "unspecified": "Not specified"
+      }
+    },
+    "coverage": {
+      "step": 4,
+      "name": "Result coverage",
+      "options": {
+        "complete": "Complete",
+        "partial": "Missing or nonfinite results",
+        "unspecified": "Not specified"
+      }
+    },
+    "policy": {
+      "step": 4,
+      "name": "Missing-result policy",
+      "options": {
+        "stop": "Stop and recover results",
+        "silent": "Silently drop results",
+        "fill": "Replace with baseline",
+        "unspecified": "Not specified"
+      }
+    },
+    "runners": {
+      "step": 4,
+      "name": "Forecast baselines",
+      "options": {
+        "reference": "Seasonal naive only",
+        "chronos-2": "Seasonal naive + Chronos-2 (draft)",
+        "timesfm-2-5-200m": "Seasonal naive + TimesFM 2.5 (draft)",
+        "all": "Seasonal naive + all seven drafts"
+      }
+    }
+  },
+  "presets": {
+    "har": {
+      "goal": "har",
+      "smoothing": "none",
+      "fit": "train",
+      "axes": "swap",
+      "weather": "none",
+      "components": "none",
+      "split": "subject",
+      "overlap": "unspecified",
+      "protocol": "separate",
+      "coverage": "unspecified",
+      "policy": "stop"
+    },
+    "bike": {
+      "goal": "bike",
+      "smoothing": "none",
+      "fit": "none",
+      "axes": "none",
+      "weather": "none",
+      "components": "none",
+      "split": "rolling",
+      "overlap": "unspecified",
+      "protocol": "separate",
+      "coverage": "unspecified",
+      "policy": "stop",
+      "runners": "all"
+    },
+    "signal": {
+      "goal": "signal",
+      "smoothing": "global",
+      "fit": "none",
+      "axes": "none",
+      "weather": "none",
+      "components": "none",
+      "split": "offline",
+      "overlap": "unspecified",
+      "protocol": "separate",
+      "coverage": "unspecified",
+      "policy": "stop"
+    },
+    "patient": {
+      "goal": "patient",
+      "smoothing": "none",
+      "fit": "train",
+      "axes": "none",
+      "weather": "none",
+      "components": "none",
+      "split": "patient",
+      "overlap": "unspecified",
+      "protocol": "separate",
+      "coverage": "unspecified",
+      "policy": "stop"
+    },
+    "energy": {
+      "goal": "energy",
+      "smoothing": "none",
+      "fit": "none",
+      "axes": "none",
+      "weather": "issued",
+      "components": "none",
+      "split": "rolling",
+      "overlap": "unspecified",
+      "protocol": "separate",
+      "coverage": "unspecified",
+      "policy": "stop"
+    },
+    "stream": {
+      "goal": "stream",
+      "smoothing": "none",
+      "fit": "none",
+      "axes": "none",
+      "weather": "none",
+      "components": "none",
+      "split": "rolling",
+      "overlap": "unspecified",
+      "protocol": "separate",
+      "coverage": "unspecified",
+      "policy": "stop"
+    },
+    "intra": {
+      "goal": "intra",
+      "smoothing": "none",
+      "fit": "none",
+      "axes": "none",
+      "weather": "none",
+      "components": "none",
+      "split": "rolling",
+      "overlap": "unspecified",
+      "protocol": "separate",
+      "coverage": "unspecified",
+      "policy": "stop"
+    }
+  },
+  "fixtures": [
+    {
+      "id": "Causal filtering",
+      "state": "conflict",
+      "input": {
+        "goal": "bike",
+        "smoothing": "global",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Causal filtering",
+      "state": "aligned",
+      "input": {
+        "goal": "bike",
+        "smoothing": "prefix",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Causal filtering",
+      "state": "unspecified",
+      "input": {
+        "goal": "bike",
+        "smoothing": "unspecified",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Information at the cutoff",
+      "state": "conflict",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "observed",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Information at the cutoff",
+      "state": "aligned",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "issued",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Information at the cutoff",
+      "state": "unspecified",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "unspecified",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Target components",
+      "state": "conflict",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "same",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Target components",
+      "state": "aligned",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "lag",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Target components",
+      "state": "unspecified",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "unspecified",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Subject split required",
+      "state": "conflict",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "swap",
+        "weather": "none",
+        "components": "none",
+        "split": "random",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Subject split required",
+      "state": "aligned",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "swap",
+        "weather": "none",
+        "components": "none",
+        "split": "subject",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Subject split required",
+      "state": "unspecified",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "swap",
+        "weather": "none",
+        "components": "none",
+        "split": "unspecified",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Patient split required",
+      "state": "conflict",
+      "input": {
+        "goal": "patient",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "patient",
+        "overlap": "yes",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Patient split required",
+      "state": "aligned",
+      "input": {
+        "goal": "patient",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "patient",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Patient split required",
+      "state": "unspecified",
+      "input": {
+        "goal": "patient",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "patient",
+        "overlap": "unspecified",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Training-only preprocessing",
+      "state": "conflict",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "full",
+        "axes": "swap",
+        "weather": "none",
+        "components": "none",
+        "split": "subject",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Training-only preprocessing",
+      "state": "aligned",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "unit",
+        "axes": "swap",
+        "weather": "none",
+        "components": "none",
+        "split": "subject",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Training-only preprocessing",
+      "state": "unspecified",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "unspecified",
+        "axes": "swap",
+        "weather": "none",
+        "components": "none",
+        "split": "subject",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Channel and time axes",
+      "state": "conflict",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "reshape",
+        "weather": "none",
+        "components": "none",
+        "split": "subject",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Channel and time axes",
+      "state": "aligned",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "swap",
+        "weather": "none",
+        "components": "none",
+        "split": "subject",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Channel and time axes",
+      "state": "unspecified",
+      "input": {
+        "goal": "har",
+        "smoothing": "none",
+        "fit": "train",
+        "axes": "unspecified",
+        "weather": "none",
+        "components": "none",
+        "split": "subject",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Comparable protocols",
+      "state": "conflict",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "merge",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Comparable protocols",
+      "state": "aligned",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "aligned",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Comparable protocols",
+      "state": "unspecified",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "unspecified",
+        "coverage": "complete",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Missing results",
+      "state": "conflict",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "partial",
+        "policy": "fill"
+      }
+    },
+    {
+      "id": "Missing results",
+      "state": "aligned",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "partial",
+        "policy": "stop"
+      }
+    },
+    {
+      "id": "Missing results",
+      "state": "unspecified",
+      "input": {
+        "goal": "bike",
+        "smoothing": "none",
+        "fit": "none",
+        "axes": "none",
+        "weather": "none",
+        "components": "none",
+        "split": "rolling",
+        "overlap": "no",
+        "protocol": "separate",
+        "coverage": "partial",
+        "policy": "unspecified"
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "id": "har",
+      "title": "Recognise activities in unseen people",
+      "resource_ids": [
+        "human-activity-recognition-using-smartphones",
+        "aeon",
+        "tslearn"
+      ],
+      "status": "CPU smoke tested",
+      "script": "har.py",
+      "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+      "baseline": "aeon ROCKET and tslearn DTW",
+      "steps": "Use the supplied participant split. Verify disjoint IDs across all records, select 24 windows per side for the smoke test and standardise from training data. Swap axes for DTW. Only the optional full run computes macro-F1.",
+      "negative": "Randomising 50% overlapping windows does not establish cross-person generalisation.",
+      "output": {
+        "shared_subjects": 0,
+        "train_shape": [
+          24,
+          3,
+          128
+        ],
+        "test_shape": [
+          24,
+          3,
+          128
+        ],
+        "rocket": 24,
+        "dtw": 24
+      }
+    },
+    {
+      "id": "bike",
+      "title": "Forecast the next 24 hours",
+      "resource_ids": [
+        "bike-sharing",
+        "statsforecast",
+        "chronos-2",
+        "timesfm-2-5-200m"
+      ],
+      "status": "CPU smoke tested",
+      "script": "bike.py",
+      "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+      "baseline": "StatsForecast SeasonalNaive",
+      "steps": "Use seven daily origins on 8–14 Dec 2012. Each forecast uses exactly the preceding 168 clock hours. The final week had clock gaps, so this fixture uses a fixed complete week. Save each step before computing MAE. For model comparisons feed the same prefixes to the optional draft runners.",
+      "negative": "Same-hour rental components reconstruct the total. Realised future weather is unavailable at issue time.",
+      "output": {
+        "origins": 7,
+        "coverage": 168,
+        "expected": 168,
+        "hourly_mae": 37.982143
+      }
+    },
+    {
+      "id": "signal",
+      "title": "Recover components and change points",
+      "resource_ids": [
+        "statsmodels",
+        "ruptures"
+      ],
+      "status": "CPU smoke tested",
+      "script": "structure.py",
+      "url": null,
+      "baseline": "STL and ruptures PELT",
+      "steps": "Generate 384 samples with a known seasonal wave and two jumps. Compare offline STL with a trailing filter. Perturb the future and verify prefix invariance. Match events once within four steps.",
+      "negative": "Full-series decomposition uses future observations. Do not reuse it across a forecasting cutoff.",
+      "output": {
+        "offline_trend_mae": 0.19961,
+        "causal_prefix_invariant": true,
+        "event_tolerance": 4,
+        "matched": 2,
+        "predicted": 2,
+        "expected": 2,
+        "event_f1": 1.0
+      }
+    }
+  ]
+}

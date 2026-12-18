@@ -1,0 +1,29 @@
+# Local builds and testing
+/build/
+/build-community/
+/review-artifacts/
+/timeinfra-model-reviews/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.DS_Store
+
+# Local credentials, model files and datasets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.f32
+*.pkl
+*.parquet
+*.tar.gz
+*.zip

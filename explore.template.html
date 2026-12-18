@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore 64-step probability forecasts from Zip-5M and compare them with observed values.">
+<title>TimeInfra · Forecast playground</title>
+<link rel="icon" type="image/svg+xml" href="Sphere-Small.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="examples.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header></header>
+<main class="wrap" id="main" tabindex="-1">
+<noscript>Enable JavaScript to explore forecasts.</noscript>
+<section id="forecast">
+<div class="intro"><div class="kicker">Zip-5M-v0.1 &nbsp; / &nbsp; 5.2M parameters</div>
+<h1>Forecast playground</h1>
+<p>Explore a 64-step probabilistic forecast from a model trained entirely on synthetic time series.</p></div>
+<div class="panel">
+<div class="tools topTools">
+<div id="cases" class="segments" role="group" aria-label="Select an example"></div>
+<button id="download" class="outline" aria-label="Download CSV" title="Download CSV"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Download CSV</span></button>
+</div>
+<form hidden id="custom">
+<label for="history">Paste 512 public, non-sensitive values in time order, separated by commas or spaces.</label>
+<textarea id="history" rows="3" required maxlength="24000" spellcheck="false" aria-describedby="message"></textarea>
+<div class="tools"><button class="primary" id="send">Run forecast</button><small id="message" role="status"></small></div>
+</form>
+<div id="results" hidden>
+<div class="rule"><h2 id="chartTitle"></h2><span class="mode" id="mode">Precomputed replay</span></div>
+<div class="legend">
+<span>History</span><span class="keyForecast">Median</span><span class="keyBand">P10–P90</span>
+<span class="keyActual" id="actualKey" hidden>Actual</span>
+<span class="keyBase" id="baseKey" hidden>Seasonal naive</span></div>
+<div id="plot"><svg id="chart" tabindex="0" role="img" aria-labelledby="chartTitle" aria-describedby="chartDesc"></svg><output id="tip" aria-live="off" hidden></output></div>
+<div class="chartControls">
+<div class="range"><label for="lookback">Show history</label>
+<select id="lookback"><option value="128">128 steps</option><option value="256">256 steps</option><option value="512">512 steps</option></select></div>
+<div class="range" id="actions">
+<label><input type="checkbox" id="baseline"> Seasonal naive</label>
+<button id="reveal" class="primary" aria-pressed="false">Reveal actuals</button></div></div>
+<div id="score" hidden role="status"></div>
+<div id="chartDesc" class="note"></div>
+</div></div>
+<div class="footline"><a href="index.html#models">← Foundation models</a><a href="https://github.com/ZipengWu365/ZipTime">Model details ↗</a></div>
+</section>
+</main>
+<footer class="wrap"><span>TimeInfra &nbsp; / &nbsp; Research by <a href="https://zipengwu.me/">Zipeng Wu</a></span><a href="https://zipengwu.me/ziptime/">Research &amp; collaboration ↗</a></footer>
+</body></html>

@@ -1,0 +1,488 @@
+{
+  "resources": [
+    {
+      "id": "aeon",
+      "type": "software"
+    },
+    {
+      "id": "tslearn",
+      "type": "software"
+    },
+    {
+      "id": "sktime",
+      "type": "software"
+    },
+    {
+      "id": "statsmodels",
+      "type": "software"
+    },
+    {
+      "id": "stumpy",
+      "type": "software"
+    },
+    {
+      "id": "tsfresh",
+      "type": "software"
+    },
+    {
+      "id": "ruptures",
+      "type": "software"
+    },
+    {
+      "id": "statsforecast",
+      "type": "software"
+    },
+    {
+      "id": "detime-toolkit",
+      "type": "software"
+    },
+    {
+      "id": "darts",
+      "type": "software"
+    },
+    {
+      "id": "neuralforecast",
+      "type": "software"
+    },
+    {
+      "id": "mlforecast",
+      "type": "software"
+    },
+    {
+      "id": "hierarchicalforecast",
+      "type": "software"
+    },
+    {
+      "id": "gluonts",
+      "type": "software"
+    },
+    {
+      "id": "prophet",
+      "type": "software"
+    },
+    {
+      "id": "pmdarima",
+      "type": "software"
+    },
+    {
+      "id": "pytorch-forecasting",
+      "type": "software"
+    },
+    {
+      "id": "chronos-forecasting",
+      "type": "software"
+    },
+    {
+      "id": "timesfm",
+      "type": "software"
+    },
+    {
+      "id": "autogluon.timeseries",
+      "type": "software"
+    },
+    {
+      "id": "arch",
+      "type": "software"
+    },
+    {
+      "id": "coreforecast",
+      "type": "software"
+    },
+    {
+      "id": "utilsforecast",
+      "type": "software"
+    },
+    {
+      "id": "scoringrules",
+      "type": "software"
+    },
+    {
+      "id": "xskillscore",
+      "type": "software"
+    },
+    {
+      "id": "tsflex",
+      "type": "software"
+    },
+    {
+      "id": "tsfel",
+      "type": "software"
+    },
+    {
+      "id": "pycatch22",
+      "type": "software"
+    },
+    {
+      "id": "pyts",
+      "type": "software"
+    },
+    {
+      "id": "tsai",
+      "type": "software"
+    },
+    {
+      "id": "braindecode",
+      "type": "software"
+    },
+    {
+      "id": "dtaidistance",
+      "type": "software"
+    },
+    {
+      "id": "dtw-python",
+      "type": "software"
+    },
+    {
+      "id": "skchange",
+      "type": "software"
+    },
+    {
+      "id": "pyod",
+      "type": "software"
+    },
+    {
+      "id": "salesforce-merlion",
+      "type": "software"
+    },
+    {
+      "id": "pypots",
+      "type": "software"
+    },
+    {
+      "id": "pywavelets",
+      "type": "software"
+    },
+    {
+      "id": "EMD-signal",
+      "type": "software"
+    },
+    {
+      "id": "mne",
+      "type": "software"
+    },
+    {
+      "id": "neurokit2",
+      "type": "software"
+    },
+    {
+      "id": "wfdb",
+      "type": "software"
+    },
+    {
+      "id": "biosppy",
+      "type": "software"
+    },
+    {
+      "id": "datasetsforecast",
+      "type": "software"
+    },
+    {
+      "id": "river",
+      "type": "software"
+    },
+    {
+      "id": "filterpy",
+      "type": "software"
+    },
+    {
+      "id": "pykalman",
+      "type": "software"
+    },
+    {
+      "id": "hmmlearn",
+      "type": "software"
+    },
+    {
+      "id": "tsdownsample",
+      "type": "software"
+    },
+    {
+      "id": "xarray",
+      "type": "software"
+    },
+    {
+      "id": "tsbootstrap",
+      "type": "software"
+    },
+    {
+      "id": "echotime",
+      "type": "software"
+    },
+    {
+      "id": "wisp",
+      "type": "software"
+    },
+    {
+      "id": "tsdecompose-benchmark",
+      "type": "benchmark"
+    },
+    {
+      "id": "wristharbench",
+      "type": "benchmark"
+    },
+    {
+      "id": "industry-quant-live",
+      "type": "benchmark"
+    },
+    {
+      "id": "gift-eval",
+      "type": "benchmark"
+    },
+    {
+      "id": "chronos-benchmark",
+      "type": "benchmark"
+    },
+    {
+      "id": "m4",
+      "type": "benchmark"
+    },
+    {
+      "id": "m5",
+      "type": "benchmark"
+    },
+    {
+      "id": "monash-forecasting-archive",
+      "type": "benchmark"
+    },
+    {
+      "id": "epftoolbox",
+      "type": "benchmark"
+    },
+    {
+      "id": "time-series-library",
+      "type": "benchmark"
+    },
+    {
+      "id": "tsb-ad",
+      "type": "benchmark"
+    },
+    {
+      "id": "numenta-anomaly-benchmark",
+      "type": "benchmark"
+    },
+    {
+      "id": "timeeval",
+      "type": "benchmark"
+    },
+    {
+      "id": "turing-change-point-benchmark",
+      "type": "benchmark"
+    },
+    {
+      "id": "tssb",
+      "type": "benchmark"
+    },
+    {
+      "id": "ucr-classification-archive",
+      "type": "benchmark"
+    },
+    {
+      "id": "tsml-evaluation",
+      "type": "benchmark"
+    },
+    {
+      "id": "basicts",
+      "type": "benchmark"
+    },
+    {
+      "id": "tsb-uad",
+      "type": "benchmark"
+    },
+    {
+      "id": "time-series-archive",
+      "type": "benchmark"
+    },
+    {
+      "id": "electricityloaddiagrams",
+      "type": "dataset"
+    },
+    {
+      "id": "individual-household-power-consumption",
+      "type": "dataset"
+    },
+    {
+      "id": "bike-sharing",
+      "type": "dataset"
+    },
+    {
+      "id": "metro-interstate-traffic-volume",
+      "type": "dataset"
+    },
+    {
+      "id": "air-quality",
+      "type": "dataset"
+    },
+    {
+      "id": "beijing-multi-site-air-quality",
+      "type": "dataset"
+    },
+    {
+      "id": "pamap2",
+      "type": "dataset"
+    },
+    {
+      "id": "wisdm",
+      "type": "dataset"
+    },
+    {
+      "id": "human-activity-recognition-using-smartphones",
+      "type": "dataset"
+    },
+    {
+      "id": "appliances-energy-prediction",
+      "type": "dataset"
+    },
+    {
+      "id": "ett",
+      "type": "dataset"
+    },
+    {
+      "id": "mit-bih-arrhythmia-database",
+      "type": "dataset"
+    },
+    {
+      "id": "sleep-edf-expanded",
+      "type": "dataset"
+    },
+    {
+      "id": "ptb-xl",
+      "type": "dataset"
+    },
+    {
+      "id": "chronos-2",
+      "type": "model"
+    },
+    {
+      "id": "chronos-bolt-base",
+      "type": "model"
+    },
+    {
+      "id": "chronos-bolt-small",
+      "type": "model"
+    },
+    {
+      "id": "chronos-bolt-mini",
+      "type": "model"
+    },
+    {
+      "id": "chronos-bolt-tiny",
+      "type": "model"
+    },
+    {
+      "id": "chronos-t5-tiny",
+      "type": "model"
+    },
+    {
+      "id": "chronos-t5-mini",
+      "type": "model"
+    },
+    {
+      "id": "chronos-t5-small",
+      "type": "model"
+    },
+    {
+      "id": "chronos-t5-base",
+      "type": "model"
+    },
+    {
+      "id": "chronos-t5-large",
+      "type": "model"
+    },
+    {
+      "id": "timesfm-2-5-200m",
+      "type": "model"
+    },
+    {
+      "id": "timesfm-2-0-500m",
+      "type": "model"
+    },
+    {
+      "id": "timesfm-1-0-200m",
+      "type": "model"
+    },
+    {
+      "id": "moirai-1-1-small",
+      "type": "model"
+    },
+    {
+      "id": "moirai-1-1-base",
+      "type": "model"
+    },
+    {
+      "id": "moirai-1-1-large",
+      "type": "model"
+    },
+    {
+      "id": "moirai-moe-small",
+      "type": "model"
+    },
+    {
+      "id": "moirai-moe-base",
+      "type": "model"
+    },
+    {
+      "id": "moirai-2-0-small",
+      "type": "model"
+    },
+    {
+      "id": "toto-open-base-1-0",
+      "type": "model"
+    },
+    {
+      "id": "granite-ttm-r2",
+      "type": "model"
+    },
+    {
+      "id": "granite-ttm-r1",
+      "type": "model"
+    },
+    {
+      "id": "granite-patchtst",
+      "type": "model"
+    },
+    {
+      "id": "moment-1-small",
+      "type": "model"
+    },
+    {
+      "id": "moment-1-base",
+      "type": "model"
+    },
+    {
+      "id": "moment-1-large",
+      "type": "model"
+    },
+    {
+      "id": "timemoe-50m",
+      "type": "model"
+    },
+    {
+      "id": "timemoe-200m",
+      "type": "model"
+    },
+    {
+      "id": "sundial-base-128m",
+      "type": "model"
+    },
+    {
+      "id": "timer-base-84m",
+      "type": "model"
+    },
+    {
+      "id": "lag-llama",
+      "type": "model"
+    },
+    {
+      "id": "granite-flowstate-r1",
+      "type": "model"
+    },
+    {
+      "id": "tirex",
+      "type": "model"
+    },
+    {
+      "id": "zip-5m",
+      "type": "model"
+    }
+  ]
+}

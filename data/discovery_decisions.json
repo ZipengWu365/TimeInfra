@@ -1,0 +1,47 @@
+[
+  {
+    "repo": "Datadog/Toto-1.0-QA-Experimental",
+    "revision": "482c5963ac1fd8a5304cbf78d03edc002de4ddf8",
+    "reason": "Experimental visual question answering. Outside this catalog of time series tasks."
+  },
+  {
+    "repo": "Datadog/Toto-2.0-Family-and-Friends",
+    "revision": "bef47c99602b4993dd5aa3a2421cb685a2b96df7",
+    "reason": "Benchmark material. No separate model checkpoint."
+  },
+  {
+    "repo": "ibm-granite/granite-timeseries-ensemble-r1",
+    "revision": "90a45c945c731e27b3a3578119ad0406faf5d39f",
+    "reason": "Ensemble instructions. No separate checkpoint."
+  },
+  {
+    "repo": "Salesforce/moirai-1.5-llama-kvcache",
+    "revision": "edc4bea3f6c4c03f007b2aaeb2339efec134cba1",
+    "reason": "Access and licence require review before inclusion."
+  },
+  {
+    "repo": "Salesforce/moirai-agent",
+    "revision": "010bb0fc13717e93590977eaa63ecff568f0301e",
+    "reason": "Selects other models. Review as software."
+  },
+  {
+    "repo": "brain-bzh/reve-positions",
+    "revision": "befa5b57a455b77cf302daf610c2e9ed8140bace",
+    "reason": "Electrode position lookup for REVE. Linked from the encoder cards."
+  },
+  {
+    "repo": "braindecode/EEGPT",
+    "revision": "a9acad845bb6d69e1aa7707b6fb3041d4e7efd65",
+    "reason": "Documentation only. The encoder is in braindecode/eegpt-pretrained."
+  },
+  {
+    "repo": "han-ning/Brain-OF-Giant",
+    "revision": "7cf02cbbd6fbd6db7d4bf5ca02a98491562fe01a",
+    "reason": "This revision lists documentation and a logo without checkpoint files. Review the file list again on the next version."
+  },
+  {
+    "repo": "han-ning/Brain-OF-Huge",
+    "revision": "5aee7d828c8bf8bc19226e17d4e2265e26c44c5e",
+    "reason": "This revision lists documentation and a logo without checkpoint files. Review the file list again on the next version."
+  }
+]

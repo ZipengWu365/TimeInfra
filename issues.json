@@ -1,0 +1,76 @@
+[
+  {
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "checked": 139,
+    "releases": [
+      {
+        "id": "aeon",
+        "version": "1.7.0",
+        "date": "2026-12-12",
+        "notes": "https://github.com/aeon-toolkit/aeon/releases/tag/v1.7.0",
+        "title": "Check N-BEATS baselines",
+        "change": "aeon corrected how N-BEATS calculates residuals and seasonality. It also added SARIMA and AutoSARIMA.",
+        "check": "Rerun one fixed split before comparing a new N-BEATS result with a saved forecast.",
+        "impact": "Recheck affected runs",
+        "parameter": "N-BEATS residuals"
+      },
+      {
+        "id": "tslearn",
+        "source": "github",
+        "date": "2026-12-11",
+        "version": "0.11.0",
+        "notes": "https://github.com/tslearn-team/tslearn/releases/tag/v0.11.0",
+        "title": "Check the zero-temperature limit of soft-DTW",
+        "change": "With gamma=0, cdist_soft_dtw now returns squared DTW. Ordinary DTW calls are outside this change.",
+        "check": "Recompute one saved distance matrix before reusing thresholds or clustering results.",
+        "impact": "Recheck affected runs",
+        "parameter": "cdist_soft_dtw · gamma=0"
+      },
+      {
+        "id": "wfdb",
+        "version": "6.3.0",
+        "date": "2026-12-11",
+        "notes": "https://wfdb.readthedocs.io/en/latest/changes.html",
+        "title": "Keep waveforms and annotations together",
+        "change": "The record writer can now save a signal and its annotations in the same archive.",
+        "check": "Read a saved segment back and make sure the annotation indices still point to the right samples.",
+        "impact": "I/O only",
+        "parameter": "annotation export"
+      },
+      {
+        "id": "prophet",
+        "version": "1.6.0",
+        "date": "2026-12-10",
+        "notes": "https://github.com/meta/prophet/releases/tag/v1.6.0",
+        "title": "Recheck cross-validation with custom scaling",
+        "change": "Prophet now preserves the scaling option when it copies a model for cross-validation.",
+        "check": "If you use minmax scaling, compare predictions at one identical cutoff before pooling new scores with old ones.",
+        "impact": "Recheck affected runs",
+        "parameter": "scaling=minmax"
+      },
+      {
+        "id": "pyts",
+        "version": "0.14.2",
+        "date": "2026-12-08",
+        "notes": "https://pyts.readthedocs.io/en/latest/changelog.html",
+        "title": "Check features from low-amplitude signals",
+        "change": "A fix to entropy binning affects how pyts separates values with very small differences or large offsets.",
+        "check": "Compare the bin edges on one training fold before reusing cached symbolic features.",
+        "impact": "Recheck affected runs",
+        "parameter": "strategy=entropy"
+      },
+      {
+        "id": "wfdb",
+        "version": "6.2.0",
+        "date": "2026-12-07",
+        "notes": "https://wfdb.readthedocs.io/en/latest/changes.html",
+        "title": "Verify imported signal values",
+        "change": "WFDB changed how it reads several edge cases, including records with missing calibration fields.",
+        "check": "If your files omit calibration, check a few physical values against a saved import.",
+        "impact": "Recheck affected runs",
+        "parameter": "calibration fields"
+      }
+    ]
+  }
+]
