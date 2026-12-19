@@ -1,7 +1,9 @@
 'use strict'
 const form=document.querySelector('.editor')
 const resources=window.TI.resources, pick=form.elements.resource, field=form.elements.field
-const output=document.getElementById('patch')
+const output=document.getElementById('patch'), sendWrap=document.getElementById('send-wrap'), send=document.getElementById('send')
+const MAINTAINER='zxw365@student.bham.ac.uk'
+function hideSend(){sendWrap.hidden=true;send.href='#'}
 for(const [i,r] of resources.entries())pick.add(new Option(r.name,i))
 function current(){return resources[Number(pick.value)]}
 function choose(){
@@ -19,12 +21,13 @@ function sync(){
   form.elements.proposed.value=''
   form.elements.evidence.value=''
   output.textContent=''
+  hideSend()
 }
 pick.onchange=()=>{location.hash=resources[Number(pick.value)].id}
 field.onchange=sync
 window.addEventListener('hashchange',choose)
 choose()
-form.oninput=()=>{output.textContent=''}
+form.oninput=()=>{output.textContent='';hideSend()}
 form.onsubmit=ev=>{
   ev.preventDefault()
   const row=current(), path='/resources/'+pick.value+'/', key=field.value
@@ -45,5 +48,9 @@ form.onsubmit=ev=>{
                {op:'replace',path:path+key,value,evidence,affiliation:form.elements.affiliation.value}]
     output.textContent=JSON.stringify(ops,null,2)
     saveFile(row.id+'.patch.json',output.textContent)
-  }catch{output.textContent='Provide a changed value and a public HTTPS source. Use a positive integer for context.'}
+    const subject='TimeInfra correction: '+row.id+' / '+key
+    const body='Proposed correction for '+row.id+' ('+key+').\n\nJSON Patch:\n'+output.textContent+'\n'
+    send.href='mailto:'+MAINTAINER+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+    sendWrap.hidden=false
+  }catch{hideSend();output.textContent='Provide a changed value and a public HTTPS source. Use a positive integer for context.'}
 }
