@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang='en'>
+<head><link rel="icon" type="image/svg+xml" href="/Sphere-Small.svg"><meta charset='utf-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/><link rel='preconnect' href='https://fonts.googleapis.com'>
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
+<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap' rel='stylesheet'><title>EchoTime docs - API Reference</title><style>
+:root {
+  --page-bg: #000000;
+  --surface: #0a0a0a;
+  --surface-strong: #111111;
+  --surface-sun: rgba(255, 200, 61, 0.05);
+  --surface-sun-strong: rgba(255, 200, 61, 0.1);
+  --sun-500: #FFC83D;
+  --sun-300: #FFE27A;
+  --sun-100: #FFF4C2;
+  --sun-700: #C7950A;
+  --blue-600: #3b82f6;
+  --blue-700: #2563eb;
+  --text-900: #FFFFFF;
+  --text-600: #A1A1AA;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-glow: rgba(255, 200, 61, 0.3);
+  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.6);
+  --radius-lg: 28px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --max-width: 1280px;
+}
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background-color: var(--page-bg);
+  background-image: radial-gradient(circle at 50% 0%, rgba(255, 200, 61, 0.08), transparent 50%),
+                    radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.05), transparent 50%);
+  color: var(--text-900);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a {
+  color: var(--text-900);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--sun-500);
+}
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+select, input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+  color: var(--text-900);
+  font: inherit;
+}
+.shell {
+  width: min(var(--max-width), calc(100vw - 40px));
+  margin: 0 auto;
+}
+svg, img {
+  max-width: 100%;
+  height: auto;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px) saturate(180%);
+}
+.topbar-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 0px;
+  background: transparent;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.brand-mark img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(1.2);
+}
+.brand-copy strong {
+  display: block;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+.brand-copy span {
+  display: none;
+}
+@media (min-width: 768px) {
+  .brand-copy span {
+    display: block;
+    color: var(--text-600);
+    font-size: 0.85rem;
+  }
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.9rem;
+}
+.nav a {
+  color: var(--text-600);
+  font-weight: 500;
+}
+.nav a:hover {
+  color: var(--text-900);
+}
+.section {
+  padding: 80px 0 40px;
+  position: relative;
+}
+.section-head {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 200, 61, 0.3);
+  background: rgba(255, 200, 61, 0.1);
+  color: var(--sun-500);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(255, 200, 61, 0.1);
+}
+.hero {
+  padding: 100px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-canvas-container {
+  position: absolute;
+  top: 0;
+  right: -10%;
+  width: 60%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.8;
+  pointer-events: none;
+}
+@media (max-width: 1280px) {
+  .hero-canvas-container {
+    width: 100%;
+    right: 0;
+    opacity: 0.4;
+  }
+}
+.hero-content {
+  max-width: 760px;
+  position: relative;
+  z-index: 2;
+}
+.hero-content p {
+  margin-top: 24px;
+}
+.hero-grid, .grid-2, .grid-3 {
+  display: grid;
+  gap: 32px;
+}
+.hero-grid {
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: start;
+}
+.grid-2 {
+  grid-template-columns: 1fr 1fr;
+}
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.showcase-split {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+@media (max-width: 1280px) {
+  .showcase-split {
+    grid-template-columns: 1fr;
+  }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at top left, rgba(255, 200, 61, 0.05), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.card:hover {
+  border-color: rgba(255, 200, 61, 0.3);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 200, 61, 0.05);
+  transform: translateY(-2px);
+}
+.card:hover::before {
+  opacity: 1;
+}
+.card.sun {
+  background: var(--surface);
+}
+.card.soft {
+  background: var(--surface);
+}
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.feature-card p,
+.card p {
+  margin: 0;
+  color: var(--text-600);
+}
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.trust-strip, .trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.logo-chip, .trust-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-600);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.logo-dot, .trust-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sun-500);
+  box-shadow: 0 0 8px var(--sun-500);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--text-600);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.pill:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--text-900);
+}
+.pill.sun {
+  border-color: rgba(255, 200, 61, 0.3);
+  background: rgba(255, 200, 61, 0.05);
+  color: var(--sun-500);
+}
+.pill.blue {
+  border-color: rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.05);
+  color: var(--blue-600);
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.button.primary {
+  background: var(--text-900);
+  color: var(--page-bg);
+}
+.button.primary:hover {
+  background: var(--sun-500);
+  box-shadow: 0 0 20px rgba(255, 200, 61, 0.4);
+  transform: translateY(-2px);
+}
+.button.secondary {
+  background: var(--surface-strong);
+  color: var(--text-900);
+  border-color: var(--border);
+}
+.button.secondary:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+.button.ghost {
+  background: transparent;
+  color: var(--text-600);
+}
+.button.ghost:hover {
+  color: var(--text-900);
+}
+.button.text {
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--blue-700);
+}
+h1, h2, h3 {
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  line-height: 1.1;
+  font-weight: 900;
+}
+.scanline-text {
+  background-image:
+    repeating-linear-gradient(transparent, transparent 2px, rgba(0,0,0,0.8) 2px, rgba(0,0,0,0.8) 4px),
+    linear-gradient(180deg, #FFFFFF 0%, #a1a1aa 100%);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  padding-bottom: 0.1em;
+}
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.subhead, .lead, .muted {
+  color: var(--text-600);
+}
+.subhead {
+  max-width: 48rem;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+.lead {
+  margin: 0;
+  max-width: 60rem;
+  font-size: 1.1rem;
+}
+.hero-stat {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.hero-stage {
+  display: grid;
+  gap: 18px;
+}
+.stat {
+  border: 1px solid rgba(255, 200, 61, 0.28);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 244, 194, 0.05);
+  padding: 12px 14px;
+}
+.stat strong {
+  display: block;
+  font-size: 1.2rem;
+}
+.panel-list {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.step {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+}
+.step-number {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--sun-500);
+  color: var(--page-bg);
+  font-weight: 800;
+}
+.code-block, pre {
+  margin: 0;
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #0d0d0d;
+  color: #e5e7eb;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.9rem;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+  position: relative;
+}
+pre::before {
+  content: '';
+  display: block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #ff5f56;
+  box-shadow: 18px 0 0 #ffbd2e, 36px 0 0 #27c93f;
+  margin-bottom: 16px;
+}
+.surface-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+  overflow: hidden;
+}
+.surface-frame.pad {
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0d0d0d;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+  display: block;
+  overflow-x: auto;
+}
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: #111111;
+  color: var(--text-600);
+  font-size: 0.92rem;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+iframe.demo {
+  width: 100%;
+  min-height: 460px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+}
+img.brand-card {
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+}
+.footer {
+  padding: 40px 0 60px;
+  color: var(--text-600);
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+}
+.diagram {
+  display: grid;
+  gap: 14px;
+}
+.diagram-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.diagram-arrow {
+  color: var(--blue-700);
+  font-weight: 800;
+}
+.diagram-band {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.diagram-card {
+  padding: 18px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 200, 61, 0.05);
+}
+.note-box {
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.95rem;
+  width: 100%;
+  color: var(--sun-500);
+  font-weight: 500;
+  font-style: italic;
+}
+.note-box.info {
+  border-left: 3px solid var(--sun-500);
+  background: transparent;
+  color: var(--sun-500);
+}
+.note-box.warn {
+  border-color: rgba(255, 200, 61, 0.45);
+  background: rgba(255, 244, 194, 0.05);
+}
+.author-meta {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+.callout {
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 200, 61, 0.2);
+  background: radial-gradient(circle at center, rgba(255, 200, 61, 0.08) 0%, #0a0a0a 100%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.callout .section-head {
+  align-items: center;
+  text-align: center;
+}
+@media (max-width: 1280px) {
+  .topbar-inner {
+    padding: 16px 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .hero-grid, .grid-2, .grid-3, .workflow, .diagram-band, .hero-stat, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+svg text { fill: #A1A1AA; }
+svg text[fill='#1F2937'] { fill: #FFFFFF; }
+svg rect[fill='white'], svg rect[fill='#ffffff'] { fill: transparent; }
+svg rect[stroke='#E5E7EB'] { stroke: rgba(255, 255, 255, 0.1); }
+svg line[stroke='#E5E7EB'], svg line[stroke='#F3F4F6'] { stroke: rgba(255, 255, 255, 0.1); }
+svg rect[fill='#F3F4F6'] { fill: rgba(255, 255, 255, 0.05); }
+svg polyline[stroke='#2F6BFF'] { stroke: var(--sun-500); filter: drop-shadow(0 0 5px rgba(255, 200, 61, 0.5)); }
+svg polyline[stroke='#C7950A'] { stroke: var(--text-600); }
+
+    .docs-wrap { display:grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; padding: 24px 0 36px; }
+    .docs-sidebar { position: sticky; top: 88px; align-self: start; display:grid; gap:14px; min-width: 0; }
+    .sidebar-card { background: #1a1a1a; border:1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .sidebar-title { margin:0 0 10px; font-size: 0.86rem; color: var(--text-600); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .doc-link { display:block; padding: 10px 12px; border-radius: 12px; color: var(--text-600); font-weight: 600; word-break: break-word; }
+    .doc-link:hover { background: rgba(255, 200, 61, 0.1); color: var(--text-900); }
+    .doc-link.active { background: rgba(255, 200, 61, 0.2); color: #FFE27A; border:1px solid rgba(255,200,61,0.4); }
+    .docs-main { display:grid; gap: 24px; min-width: 0; }
+    .docs-hero { display:grid; gap: 12px; }
+    .docs-hero h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.02; }
+    .docs-card { background: #1a1a1a; border:1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm); display:grid; gap: 12px; min-width: 0; overflow: hidden; }
+    .docs-grid-2, .docs-grid-3 { display:grid; gap: 20px; }
+    .docs-grid-2 { grid-template-columns: 1fr 1fr; }
+    .docs-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .meta-line { display:flex; flex-wrap:wrap; gap: 10px; min-width: 0; }
+    .meta-chip { display:inline-flex; align-items:center; gap:6px; padding: 6px 10px; border-radius: 999px; background: #1a1a1a; border:1px solid rgba(255, 255, 255, 0.1); color: var(--text-600); font-size: 0.84rem; font-weight: 700; min-width: 0; }
+    .meta-chip strong { color: var(--text-900); }
+    .entry-stack { display:grid; gap: 16px; }
+    .entry { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px; }
+    .entry:first-child { border-top: 0; padding-top: 0; }
+    .entry h3 { font-size: 1.1rem; }
+    .inline-code { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: bottom; white-space: nowrap; font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; background: #1a1a1a; color: #FFE27A; border:1px solid rgba(255, 255, 255, 0.1); padding: 2px 6px; border-radius: 8px; }
+    .small-table { width:100%; border-collapse:collapse; display:block; overflow-x:auto; }
+    .small-table th, .small-table td { padding: 11px 12px; text-align:left; border-bottom:1px solid rgba(255, 255, 255, 0.1); vertical-align: top; }
+    .small-table th { background: #1a1a1a; color: var(--text-600); font-size: 0.9rem; }
+    .small-table tr:last-child td { border-bottom: 0; }
+    .toc-note { font-size: 0.92rem; color: var(--text-600); }
+    .example-card { align-content: start; }
+    .example-preview { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%); padding: 12px; overflow: hidden; }
+    .example-preview svg { display: block; width: 100%; height: auto; }
+    .example-link-row { display:flex; flex-wrap:wrap; gap:10px; margin-top: 4px; }
+    .example-figure-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:20px; }
+    .example-figure-wide { grid-column: 1 / -1; }
+    .asset-list { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .asset-link { display:grid; gap:4px; padding: 14px 16px; border-radius: 14px; border:1px solid rgba(255, 255, 255, 0.1); background: #1a1a1a; color: var(--text-900); }
+    .asset-link:hover { border-color: rgba(255, 200, 61, 0.3); background: rgba(255, 200, 61, 0.1); color: var(--text-900); }
+    .asset-link strong { font-size: 0.96rem; }
+    .asset-link span { color: var(--text-600); font-size: 0.88rem; }
+    .gallery-section { display:grid; gap: 14px; }
+    .gallery-section h2 { font-size: 1.18rem; }
+    .gallery-grid { display:grid; gap: 16px; }
+    .gallery-card { display:grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; padding: 16px 18px; border:1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; background: #1a1a1a; box-shadow: var(--shadow-sm); }
+    .gallery-thumb { display:block; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 10px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%); overflow: hidden; }
+    .gallery-thumb svg { display:block; width: 100%; height: auto; }
+    .gallery-body { display:grid; gap: 8px; min-width: 0; }
+    .gallery-body h3 { font-size: 1.2rem; line-height: 1.25; }
+    .gallery-body p { margin: 0; }
+    .gallery-links { display:flex; flex-wrap:wrap; gap: 12px; font-weight: 700; }
+    .gallery-links a { color: var(--blue-600); }
+    .gallery-links a:hover { text-decoration: underline; }
+    .gallery-kicker { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-600); }
+    .example-page-intro { display:grid; gap: 16px; }
+    .example-breadcrumb { font-size: 0.9rem; color: var(--text-600); }
+    .example-head { display:grid; gap: 10px; }
+    .example-head h1 { font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.08; }
+    .example-summary-grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+    .example-teaser { display:grid; gap: 14px; }
+    .example-score { font-size: 2.5rem; line-height: 0.95; font-weight: 800; letter-spacing: -0.05em; color: var(--text-900); }
+    .example-score-label { font-size: 0.95rem; color: var(--text-600); font-weight: 700; }
+    .component-list { display:grid; gap: 10px; }
+    .component-row { display:grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    .component-row span { color: var(--text-600); }
+    .component-track { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: #2a2a2a; overflow: hidden; }
+    .component-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--sun-500), #FFD700); }
+    @media (max-width: 1180px) {
+      .docs-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .example-figure-grid, .asset-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 980px) {
+      .docs-wrap { grid-template-columns: 1fr; }
+      .docs-sidebar { position: static; }
+      .docs-grid-2, .docs-grid-3 { grid-template-columns: 1fr; }
+      .example-figure-grid { grid-template-columns: 1fr; }
+      .gallery-card, .example-summary-grid { grid-template-columns: 1fr; }
+    }
+
+    .entry h3 { overflow-wrap: anywhere; }
+    .entry p, .entry li, .docs-card p, .docs-card li { overflow-wrap: anywhere; word-break: normal; }
+    .entry .inline-code { display: inline; max-width: 100%; vertical-align: baseline; white-space: normal; overflow-wrap: anywhere; word-break: break-word; line-height: 1.8; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    </style><!-- echotime-search-metadata:start -->
+<meta name="description" content="EchoTime Python API reference for time-series comparison, rolling similarity, structural profiling, report generation, starter datasets, and agent tools.">
+<link rel="canonical" href="https://timeinfra.tech/echotime/guide/api.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EchoTime">
+<meta property="og:title" content="EchoTime docs - API Reference">
+<meta property="og:description" content="EchoTime Python API reference for time-series comparison, rolling similarity, structural profiling, report generation, starter datasets, and agent tools.">
+<meta property="og:url" content="https://timeinfra.tech/echotime/guide/api.html">
+<meta property="og:image" content="https://zipengwu.me/EchoTime/social/echotime_title_card.png">
+<meta property="og:image:alt" content="EchoTime: explainable time-series similarity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EchoTime docs - API Reference">
+<meta name="twitter:description" content="EchoTime Python API reference for time-series comparison, rolling similarity, structural profiling, report generation, starter datasets, and agent tools.">
+<meta name="twitter:image" content="https://zipengwu.me/EchoTime/social/echotime_title_card.png">
+<link rel="sitemap" type="application/xml" href="https://timeinfra.tech/sitemap.xml">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://timeinfra.tech/#website","url":"https://timeinfra.tech/","name":"TimeInfra"},{"@type":"WebPage","@id":"https://timeinfra.tech/echotime/guide/api.html#webpage","url":"https://timeinfra.tech/echotime/guide/api.html","name":"EchoTime docs - API Reference","description":"EchoTime Python API reference for time-series comparison, rolling similarity, structural profiling, report generation, starter datasets, and agent tools.","inLanguage":"en","isPartOf":{"@id":"https://timeinfra.tech/#website"},"breadcrumb":{"@id":"https://timeinfra.tech/echotime/guide/api.html#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://timeinfra.tech/echotime/guide/api.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"TimeInfra","item":"https://timeinfra.tech/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://timeinfra.tech/echotime/"},{"@type":"ListItem","position":3,"name":"EchoTime docs - API Reference","item":"https://timeinfra.tech/echotime/guide/api.html"}]}]}</script>
+<!-- echotime-search-metadata:end -->
+</head>
+<body>
+<header class='topbar'>
+  <div class='shell topbar-inner'>
+    <div class='brand' style='display: flex; align-items: center; gap: 14px;'>
+      <img src='/echotime/logo.png' alt='EchoTime logo' style='width: 140px; height: auto; object-fit: contain;'>
+      <span style='color: var(--text-600); font-size: 0.95rem; font-weight: 500;'>Explainable time-series similarity for humans and agents.</span>
+    </div>
+
+    <nav class='nav' aria-label='EchoTime navigation'>
+      <a href='https://zipengwu.me/EchoTime/index.html'>Home</a>
+      <a href='/echotime/'>Docs</a>
+      <a href='https://zipengwu.me/EchoTime/articles/index.html'>Articles</a>
+      <a href='/echotime/guide/tutorials.html'>Tutorials</a>
+      <a href='/echotime/guide/api.html'>API</a>
+      <a href='/echotime/playground.html'>Playground</a>
+      <a href='https://github.com/ZipengWu365/EchoTime'>GitHub</a>
+    </nav>
+  </div>
+  <nav class='shell nav' aria-label='Zipeng Wu projects' style='gap: 10px 20px; padding-bottom: 14px; font-size: 0.82rem;'>
+    <a href="/">TimeInfra</a> <a href='https://zipengwu.me/'>Zipeng Wu</a>
+    <a href='https://zipengwu.me/software.html'>Projects</a>
+    <a href='https://zipengwu.me/articles/'>All articles</a>
+    <a href='/detime/'>DeTime</a>
+    <a href='https://zipengwu.me/tomc/'>TOMC Memory</a>
+  </nav>
+</header>
+<main class='shell docs-wrap'>
+  <aside class='docs-sidebar'>
+    <div class='sidebar-card'>
+      <div class='sidebar-title'>Documentation</div>
+      <a class='doc-link' href='/echotime/'>Docs Home</a><a class='doc-link' href='/echotime/guide/getting-started.html'>Getting Started</a><a class='doc-link' href='/echotime/guide/tutorials.html'>Tutorials</a><a class='doc-link active' href='/echotime/guide/api.html'>API Reference</a><a class='doc-link' href='/echotime/guide/methods.html'>Methods Atlas</a><a class='doc-link' href='/echotime/guide/scenarios.html'>Scenarios</a><a class='doc-link' href='/echotime/guide/ecosystem.html'>Ecosystem</a><a class='doc-link' href='/echotime/guide/agents.html'>Agent Tools</a>
+    </div>
+    <div class='sidebar-card'>
+      <div class='sidebar-title'>Quick links</div>
+      <a class='doc-link' href='/echotime/playground.html'>Static playground</a>
+      <a class='doc-link' href='/echotime/start-here.html'>Start here</a>
+      <a class='doc-link' href='/echotime/reports/github_breakout_similarity.html'>Real-data flagship report</a>
+    </div>
+    <div class='sidebar-card'>
+      <div class='sidebar-title'>Maintainers</div>
+      <div class='toc-note' style='margin-bottom: 10px;'><strong>Zipeng Wu</strong><br>The University of Birmingham<br><a href='mailto:zxw365@student.bham.ac.uk'>zxw365@student.bham.ac.uk</a></div>
+      <div class='toc-note'><strong>Jiajun Chen</strong><br>The University of Southampton<br><a href='mailto:jc15u24@soton.ac.uk'>jc15u24@soton.ac.uk</a></div>
+    </div>
+
+  </aside>
+  <section class='docs-main'>
+    <div class='docs-hero'><div class='eyebrow'>Documentation</div><h1>API Reference</h1><p class='subhead'>The public API surface is intentionally small and role-based: compare, profile, summarize, and hand off.</p></div>
+    <div class='docs-card'><span class='pill blue'>core profiling</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>profile_dataset</span></h3><p><strong>Signature:</strong> <span class='inline-code'>profile_dataset(data, *, domain=None, timestamps=None, time_axis=0, channel_axis=-1, subject_axis=0, sampling_rate=None, tr=None, channel_names=None, roi_names=None, network_labels=None, subject_ids=None, metadata=None, bootstrap=0, random_state=None) -&gt; DatasetProfile</span></p><p><strong>Purpose:</strong> Primary entry point. Profile an entire dataset as a dataset.</p><p><strong>Why this exists:</strong> The core design choice of EchoTime is that the object of interest is the dataset, not just a single series. This function aggregates unit-level signals, multivariate structure, cohort variation, and observation characteristics into one profile.</p><p><strong>When to use it:</strong> Use when you want the ontology axes, archetypes, task hints, reliability, and dataset-card outputs for a whole dataset or cohort.</p><p><strong>Returns:</strong> DatasetProfile</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch, pandas_pipeline, neuro_stack, ml_benchmark</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>1D/2D/3D arrays</li><li>pandas DataFrame or tabular file path</li><li>FMRIInput / EEGInput</li><li>IrregularTimeSeriesInput</li><li>EventStreamInput</li><li>MNE-like or xarray-like object</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>profile.axes</li><li>profile.subdimensions</li><li>profile.archetypes</li><li>profile.task_hints</li><li>profile.reliability</li><li>profile.to_card_json()</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>profile_series</span></h3><p><strong>Signature:</strong> <span class='inline-code'>profile_series(series, *, timestamps=None, domain=None) -&gt; SeriesProfile</span></p><p><strong>Purpose:</strong> Profile a single univariate series when a full dataset object is not needed.</p><p><strong>Why this exists:</strong> Users often want a lightweight sanity-check before moving to dataset-level profiling. This function keeps the interface simple for one series while still using the same ontology machinery.</p><p><strong>When to use it:</strong> Use for quick checks, demos, or when your data truly consist of a single univariate stream.</p><p><strong>Returns:</strong> SeriesProfile</p><p><strong>Recommended environments:</strong> notebook, python_script</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>1D array-like series</li><li>optional timestamps</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>profile.axes</li><li>profile.metrics</li><li>profile.notes</li><li>profile.to_markdown()</li></ul></div></div></div></div></div><div class='docs-card'><span class='pill blue'>profile outputs</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>DatasetProfile</span></h3><p><strong>Signature:</strong> <span class='inline-code'>DatasetProfile(...)</span></p><p><strong>Purpose:</strong> Rich result object returned by profile_dataset.</p><p><strong>Why this exists:</strong> A structural profile has both machine-readable and human-readable uses. The result object keeps raw metrics, ontology scores, notes, evidence, and rendering helpers together.</p><p><strong>When to use it:</strong> Use after profiling to export reports, cards, or JSON payloads for downstream pipelines.</p><p><strong>Returns:</strong> Dataclass-like object with rendering methods</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch, ml_benchmark</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>created by profile_dataset</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>to_dict()</li><li>to_json()</li><li>to_markdown()</li><li>to_card_json()</li><li>to_card_markdown()</li><li>to_summary_card_markdown()</li><li>to_narrative_report()</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>SeriesProfile</span></h3><p><strong>Signature:</strong> <span class='inline-code'>SeriesProfile(...)</span></p><p><strong>Purpose:</strong> Result object returned by profile_series.</p><p><strong>Why this exists:</strong> Mirrors DatasetProfile for single-series inspection while keeping the same rendering ergonomics.</p><p><strong>When to use it:</strong> Use when a quick series-level inspection is enough.</p><p><strong>Returns:</strong> Dataclass-like object with rendering methods</p><p><strong>Recommended environments:</strong> notebook, python_script</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>created by profile_series</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>to_dict()</li><li>to_json()</li><li>to_markdown()</li><li>to_card_json()</li><li>to_summary_card_markdown()</li><li>to_narrative_report()</li></ul></div></div></div></div></div><div class='docs-card'><span class='pill blue'>typed semantic inputs</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>FMRIInput</span></h3><p><strong>Signature:</strong> <span class='inline-code'>FMRIInput(values, tr=None, timestamps=None, roi_names=None, network_labels=None, subject_ids=None, ...) </span></p><p><strong>Purpose:</strong> Typed wrapper for fMRI time-series collections.</p><p><strong>Why this exists:</strong> Neuroimaging arrays often lose semantic context such as TR, ROI names, and network labels. The wrapper preserves those pieces so fMRI-specific proxies and network summaries can run correctly.</p><p><strong>When to use it:</strong> Use when you have subject × time × ROI data or ROI time-series and want neuro-aware profiling.</p><p><strong>Returns:</strong> Typed input object for profile_dataset</p><p><strong>Recommended environments:</strong> notebook, python_script, neuro_stack, ml_benchmark</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>NumPy-like fMRI arrays</li><li>optional ROI names</li><li>optional network labels</li><li>optional TR</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>fmri_metrics plugin</li><li>coupling_networkedness</li><li>heterogeneity</li><li>task_hints</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>EEGInput</span></h3><p><strong>Signature:</strong> <span class='inline-code'>EEGInput(values, sampling_rate=None, timestamps=None, channel_names=None, subject_ids=None, montage_name=None, ...) </span></p><p><strong>Purpose:</strong> Typed wrapper for EEG/MEG-style multichannel recordings.</p><p><strong>Why this exists:</strong> Electrophysiology users need channel names and sampling rate to unlock bandpower and rhythmicity-aware proxies. A typed wrapper is cleaner than overloading raw arrays with ad-hoc kwargs.</p><p><strong>When to use it:</strong> Use when you have dense multichannel neural recordings and want domain-aware spectral summaries.</p><p><strong>Returns:</strong> Typed input object for profile_dataset</p><p><strong>Recommended environments:</strong> notebook, python_script, neuro_stack, ml_benchmark</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>NumPy-like EEG arrays</li><li>sampling rate</li><li>channel names</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>eeg_bandpower plugin</li><li>rhythmicity</li><li>noise_contamination</li><li>alpha_peak_prominence</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>IrregularSubjectInput / IrregularTimeSeriesInput</span></h3><p><strong>Signature:</strong> <span class='inline-code'>IrregularSubjectInput(values, timestamps, channel_names=None, metadata=None); IrregularTimeSeriesInput(subjects, domain=None, ...) </span></p><p><strong>Purpose:</strong> Represent timestamped irregular or asynchronous observations explicitly.</p><p><strong>Why this exists:</strong> Irregular data should not be silently coerced into regular grids. These wrappers preserve real timestamps, per-channel asynchrony, and missing support so irregular-aware proxies and reliability caveats can be computed honestly.</p><p><strong>When to use it:</strong> Use for ICU vitals, clinical monitoring, sparse observational cohorts, or any nonuniformly sampled series.</p><p><strong>Returns:</strong> Typed input objects for profile_dataset</p><p><strong>Recommended environments:</strong> notebook, python_script, pandas_pipeline, cli_batch</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>per-subject irregular value arrays</li><li>parallel timestamp arrays</li><li>optional channel names</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>sampling_irregularity</li><li>irregular_observation plugin</li><li>reliability notes</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>EventStreamInput</span></h3><p><strong>Signature:</strong> <span class='inline-code'>EventStreamInput(timestamps, channels=None, values=None, subjects=None, event_types=None, ...) </span></p><p><strong>Purpose:</strong> Represent sparse event streams such as alarms, coded events, transactions, or interventions.</p><p><strong>Why this exists:</strong> A stream of timestamped events is not the same as a dense sampled signal. This wrapper lets EchoTime estimate burstiness, event-type diversity, and event-stream archetypes without pretending the data are regular arrays.</p><p><strong>When to use it:</strong> Use for sparse operational events, treatment events, alarms, clicks, or transactional logs.</p><p><strong>Returns:</strong> Typed input object for profile_dataset</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch, pandas_pipeline</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>event timestamps</li><li>optional event labels/channels</li><li>optional values/marks</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>event_stream plugin</li><li>eventness_burstiness</li><li>archetypes</li></ul></div></div></div></div></div><div class='docs-card'><span class='pill blue'>ontology inspection</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>schema_dict / get_schema</span></h3><p><strong>Signature:</strong> <span class='inline-code'>schema_dict() -&gt; dict; get_schema() -&gt; tuple[AxisSpec, ...]</span></p><p><strong>Purpose:</strong> Expose the stable ontology schema programmatically.</p><p><strong>Why this exists:</strong> An ontology-driven library must make its schema inspectable and versioned. These functions let downstream tools, dataset cards, and documentation stay aligned with the real axis/subdimension/proxy map.</p><p><strong>When to use it:</strong> Use when building dashboards, validators, reports, or benchmark cards around EchoTime.</p><p><strong>Returns:</strong> Schema dictionary or typed schema tuple</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch, ml_benchmark</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>none</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>axes</li><li>subdimensions</li><li>proxy names</li><li>schema_version</li></ul></div></div></div></div></div><div class='docs-card'><span class='pill blue'>extensibility</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>register_adaptor / register_plugin / clear_custom_extensions</span></h3><p><strong>Signature:</strong> <span class='inline-code'>register_adaptor(adaptor); register_plugin(plugin); clear_custom_extensions()</span></p><p><strong>Purpose:</strong> Extend EchoTime to new data containers and domain-specific metrics.</p><p><strong>Why this exists:</strong> Cross-disciplinary infrastructure must be extensible. Adaptors let the package ingest new object types; plugins let communities add domain metrics without forking the ontology core.</p><p><strong>When to use it:</strong> Use when integrating a local data object, a lab-specific pipeline, or new domain metrics.</p><p><strong>Returns:</strong> Registry side-effects</p><p><strong>Recommended environments:</strong> python_script, neuro_stack, ml_benchmark, pandas_pipeline</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>custom adaptor objects</li><li>custom plugin objects</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>plugin_metrics</li><li>metadata[&#x27;native_adaptor&#x27;]</li><li>custom notes</li></ul></div></div></div></div></div><div class='docs-card'><span class='pill blue'>plain-language communication</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>summary_card / narrative_report / profile.to_summary_card_* / profile.to_narrative_report</span></h3><p><strong>Signature:</strong> <span class='inline-code'>summary_card(profile, audience=&#x27;general&#x27;, format=&#x27;markdown&#x27;); narrative_report(profile, audience=&#x27;general&#x27;, format=&#x27;markdown&#x27;); DatasetProfile.to_summary_card_markdown(); DatasetProfile.to_narrative_report()</span></p><p><strong>Purpose:</strong> Turn a structural profile into something a non-method user can read quickly.</p><p><strong>Why this exists:</strong> A cross-disciplinary tool must explain itself to clinicians, operators, product teams, and collaborators who do not want to inspect raw proxy metrics. These APIs convert the same profile into a summary card and a prose narrative without hiding the underlying evidence.</p><p><strong>When to use it:</strong> Use when presenting results to domain experts, attaching a profile to a dataset handoff, or writing methods-light project notes.</p><p><strong>Returns:</strong> Markdown/JSON plain-language reports</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>DatasetProfile or SeriesProfile</li><li>optional audience label such as general, clinical, product, or neuroscience</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>executive summary</li><li>top structure axes</li><li>watchouts</li><li>recommended next actions</li><li>narrative report sections</li></ul></div></div></div></div></div><div class='docs-card'><span class='pill blue'>built-in guidance</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>case_gallery</span></h3><p><strong>Signature:</strong> <span class='inline-code'>case_gallery(domain=None, audience=None, environment=None, format=&#x27;markdown&#x27;)</span></p><p><strong>Purpose:</strong> Browse high-visibility cross-disciplinary use cases where EchoTime fits naturally.</p><p><strong>Why this exists:</strong> New users often understand a tool fastest through concrete cases instead of abstract API descriptions. The case gallery shows popular time-series settings such as web traffic, retail demand, energy load, wearables, ICU monitoring, and fMRI.</p><p><strong>When to use it:</strong> Use when onboarding collaborators, choosing demos, or matching the package to a real-world workflow.</p><p><strong>Returns:</strong> Markdown/text/JSON case gallery</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>optional domain, audience, and environment filters</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>popular cases</li><li>recommended entrypoints</li><li>what to show non-method users</li><li>practical value</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>about / api_reference / scenario_guide / environment_matrix / workflow_recommendation / user_guide</span></h3><p><strong>Signature:</strong> <span class='inline-code'>about(format=&#x27;markdown&#x27;); api_reference(format=&#x27;markdown&#x27;); scenario_guide(domain=None, environment=None, scenario=None, format=&#x27;markdown&#x27;); environment_matrix(format=&#x27;markdown&#x27;); workflow_recommendation(domain=None, environment=None, scenario=None, format=&#x27;markdown&#x27;); user_guide(format=&#x27;markdown&#x27;)</span></p><p><strong>Purpose:</strong> In-package documentation and onboarding helpers.</p><p><strong>Why this exists:</strong> Community tools need a discoverable explanation layer. These functions let users ask the package itself what it does, when to use each API, and which workflows fit their domain or environment.</p><p><strong>When to use it:</strong> Use when onboarding a new lab, writing docs, teaching users, or generating scenario-specific guidance from Python or the CLI.</p><p><strong>Returns:</strong> Markdown/text/JSON guide content</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>optional domain/environment filters</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>about</li><li>API catalog</li><li>scenario playbooks</li><li>environment matrix</li><li>workflow guide</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>hot_case_gallery / similarity_playbook / project_homepage_html / project_playground_html</span></h3><p><strong>Signature:</strong> <span class='inline-code'>hot_case_gallery(...); similarity_playbook(...); project_homepage_html(version=&#x27;0.17.1&#x27;); project_playground_html(version=&#x27;0.17.1&#x27;)</span></p><p><strong>Purpose:</strong> Provide shareable, high-attention case ideas plus a static project-homepage starting point.</p><p><strong>Why this exists:</strong> Community adoption grows faster when the package already knows how to explain itself through timely examples and a reusable project page.</p><p><strong>When to use it:</strong> Use when you want demos that can travel on social, in blog posts, on GitHub Pages, or in onboarding decks.</p><p><strong>Returns:</strong> Markdown/JSON guides and a self-contained HTML string</p><p><strong>Recommended environments:</strong> python_script, cli_batch, notebook</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>optional audience/window filters</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>hot cases</li><li>similarity guidance</li><li>homepage HTML</li></ul></div></div></div></div></div><div class='docs-card'><span class='pill blue'>similarity analysis</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>compare_series</span></h3><p><strong>Signature:</strong> <span class='inline-code'>compare_series(left, right, *, left_timestamps=None, right_timestamps=None, left_name=&#x27;left&#x27;, right_name=&#x27;right&#x27;, n_points=256) -&gt; SimilarityReport</span></p><p><strong>Purpose:</strong> Compare two raw trajectories using shape, DTW, trend, derivative, and spectral similarity.</p><p><strong>Why this exists:</strong> Cross-disciplinary users often want to say &#x27;does this curve look like that one?&#x27; before they want a full forecasting or classification model. This API gives that question a structured answer.</p><p><strong>When to use it:</strong> Use for GitHub star growth, crypto or commodity price windows, launch-week traffic curves, and any pair of trajectories where shape matters.</p><p><strong>Returns:</strong> SimilarityReport</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch, pandas_pipeline</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>univariate arrays</li><li>multichannel arrays</li><li>optional timestamps</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>reference_metrics</li><li>component_mean</li><li>component_scores</li><li>to_summary_card_markdown()</li><li>to_narrative_report()</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>compare_profiles</span></h3><p><strong>Signature:</strong> <span class='inline-code'>compare_profiles(left, right, *, left_name=&#x27;left profile&#x27;, right_name=&#x27;right profile&#x27;) -&gt; SimilarityReport</span></p><p><strong>Purpose:</strong> Compare two EchoTime profiles or raw datasets at the ontology-axis level.</p><p><strong>Why this exists:</strong> Sometimes raw units and scales differ too much for direct shape matching, but the datasets are still structurally analogous. Profile similarity answers that higher-level question.</p><p><strong>When to use it:</strong> Use for cross-domain analogies, benchmark curation, or when you want to explain that two datasets are &#x27;the same kind of temporal problem&#x27;.</p><p><strong>Returns:</strong> SimilarityReport</p><p><strong>Recommended environments:</strong> notebook, python_script, ml_benchmark, pandas_pipeline</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>DatasetProfile</li><li>SeriesProfile</li><li>or raw inputs accepted by profile_dataset</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>overall_axis_similarity</li><li>dynamic_similarity</li><li>multivariate_similarity</li><li>metadata[&#x27;axis_similarity&#x27;]</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>rolling_similarity</span></h3><p><strong>Signature:</strong> <span class='inline-code'>rolling_similarity(left, right, *, window, step=1, left_timestamps=None, right_timestamps=None, n_points=128) -&gt; list[dict]</span></p><p><strong>Purpose:</strong> Track how similarity changes over aligned rolling windows.</p><p><strong>Why this exists:</strong> Many high-traffic stories are regime stories: BTC and gold are similar in some windows but not others, and launch-week growth patterns drift over time.</p><p><strong>When to use it:</strong> Use for windowed market comparisons, launch tracking, and changing relationships over time.</p><p><strong>Returns:</strong> list of per-window similarity summaries</p><p><strong>Recommended environments:</strong> notebook, python_script, pandas_pipeline</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>pair of arrays or multichannel arrays</li><li>window length</li><li>optional timestamps</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>component_mean</li><li>pearson_r</li><li>shape_similarity</li><li>trend_similarity</li><li>spectral_similarity</li></ul></div></div></div><div class='entry'><h3><span class='inline-code'>ncc_sequence / max_ncc / best_shift / sbd / independent_max_ncc / independent_sbd / acf_distance / periodogram_distance / trend_distance / ordinal_pattern_js_distance / linear_trend_model_distance / lcss_similarity / lcss_distance / edr_distance / erp_distance / twed_distance</span></h3><p><strong>Signature:</strong> <span class='inline-code'>ncc_sequence(x, y, *, normalize=True) -&gt; tuple[np.ndarray, np.ndarray]; max_ncc(...) -&gt; float; best_shift(...) -&gt; int; sbd(...) -&gt; float; independent_max_ncc(...) -&gt; float; independent_sbd(...) -&gt; float; acf_distance(x, y, *, max_lag=10) -&gt; float; periodogram_distance(x, y, *, n_coeffs=32) -&gt; float; trend_distance(x, y) -&gt; float; ordinal_pattern_js_distance(x, y, *, order=3, delay=1) -&gt; float; linear_trend_model_distance(x, y) -&gt; float; lcss_similarity(x, y, *, epsilon=1.0, window=None, mode=&#x27;exact&#x27;) -&gt; float; lcss_distance(x, y, *, epsilon=1.0, window=None, mode=&#x27;exact&#x27;) -&gt; float; edr_distance(x, y, *, epsilon=1.0, normalized=True, window=None, mode=&#x27;exact&#x27;) -&gt; float; erp_distance(x, y, *, gap_value=0.0, window=None, mode=&#x27;exact&#x27;) -&gt; float; twed_distance(x, y, *, lambda_=1.0, nu=0.001, t_x=None, t_y=None, window=None, mode=&#x27;exact&#x27;) -&gt; float</span></p><p><strong>Purpose:</strong> Expose the extracted low-level similarity primitives directly when you need one explicit metric instead of a report bundle, including a fast screening path for the elastic distances.</p><p><strong>Why this exists:</strong> EchoTime&#x27;s main surface is intentionally report-first, but advanced users still need direct access to shift-aware, rhythm-aware, and elastic distances for retrieval, thresholding, and custom pipelines.</p><p><strong>When to use it:</strong> Use when you already know which similarity family you need and want a scalar score or lag estimate to plug into downstream logic; use `mode=&#x27;fast&#x27;` for shortlist screening and `mode=&#x27;exact&#x27;` for final reporting.</p><p><strong>Returns:</strong> NumPy arrays, scalar similarities, scalar distances, or a best-lag integer depending on the function</p><p><strong>Recommended environments:</strong> notebook, python_script, ml_benchmark, pandas_pipeline</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>1D arrays</li><li>2D multichannel arrays</li><li>optional timestamps for TWED</li><li>optional gap, tolerance, or band-width hyperparameters for elastic methods</li><li>`mode=&#x27;fast&#x27;` for shortlist screening, `mode=&#x27;exact&#x27;` for final scoring</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>the returned scalar score or distance</li><li>the lag array from ncc_sequence</li><li>best_shift for lead-lag interpretation</li></ul></div></div></div></div></div><div class='docs-card'><span class='pill blue'>agent driving</span><div class='entry-stack'><div class='entry'><h3><span class='inline-code'>AgentDriver / agent_drive / agent_context</span></h3><p><strong>Signature:</strong> <span class='inline-code'>AgentDriver(goal=&#x27;understand_dataset&#x27;, budget=&#x27;lean|balanced|deep&#x27;, ...); agent_drive(data, reference=None, goal=..., budget=...); agent_context(profile_or_similarity_report, budget=&#x27;lean&#x27;)</span></p><p><strong>Purpose:</strong> Let an agent or application choose the cheapest useful EchoTime workflow and export a compact context bundle.</p><p><strong>Why this exists:</strong> LLM agents often waste tokens by running too many analyses and by carrying oversized intermediate reports. This API chooses a small workflow first, stops early when the signal is already clear, and compresses the result into a reusable context payload.</p><p><strong>When to use it:</strong> Use when EchoTime sits inside an agent loop, a notebook assistant, a retrieval pipeline, or a batch report generator that needs compact summaries.</p><p><strong>Returns:</strong> AgentDriveResult or compact context dict/markdown/json</p><p><strong>Recommended environments:</strong> notebook, python_script, cli_batch, pandas_pipeline, ml_benchmark</p><div class='docs-grid-2'><div><strong>Accepted inputs</strong><ul class='panel-list'><li>the same raw inputs accepted by profile_dataset or compare_series</li><li>optional reference trajectory for comparison goals</li><li>a goal string that explains what the agent is trying to solve</li></ul></div><div><strong>Inspect these outputs</strong><ul class='panel-list'><li>result.steps</li><li>result.compact_context</li><li>result.token_saving_rationale</li><li>result.to_context_markdown()</li></ul></div></div></div></div></div>
+  </section>
+</main>
+</body>
+</html>

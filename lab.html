@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiment Checker and Starter Recipes | TimeInfra</title>
+<meta name="description" content="Check whether your training data gives away the answer. Try a small time series experiment with a dataset, a baseline and runnable code.">
+<link rel="canonical" href="https://timeinfra.tech/lab.html">
+<meta property="og:site_name" content="TimeInfra">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeinfra.tech/lab.html">
+<meta property="og:title" content="Experiment Checker and Starter Recipes | TimeInfra">
+<meta property="og:description" content="Check whether your training data gives away the answer. Try a small time series experiment with a dataset, a baseline and runnable code.">
+<meta property="og:image" content="https://timeinfra.tech/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TimeInfra: learn and build with modern time series. Benchmark Atlas, Experiment Checker and Starter Recipes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Experiment Checker and Starter Recipes | TimeInfra">
+<meta name="twitter:description" content="Check whether your training data gives away the answer. Try a small time series experiment with a dataset, a baseline and runnable code.">
+<meta name="twitter:image" content="https://timeinfra.tech/og-cover.png">
+<link rel="icon" href="Sphere-Small.svg">
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="portal.css"><script defer src="rules_engine.js"></script><script defer src="lab_data.js"></script><script defer src="lab.js"></script><link rel="stylesheet" href="stack.css"><link rel="stylesheet" href="timeline.css"><script defer src="stack.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="topnav"><div class="wrap mast"><a href="index.html" class="wordmark"><img src="Sphere.svg" width="36" height="36" alt="">TimeInfra</a><nav aria-label="Main"><a href="index.html#start">Start Here</a><details class="dropdown" name="navigation"><summary><span class="label"><span class="wide">Core </span>Tasks</span> <span class="caret" aria-hidden="true"></span></summary><div><a href="tasks.html#forecasting">Forecasting</a><a href="tasks.html#classification">Classification</a><a href="tasks.html#clustering">Clustering</a><a href="tasks.html#anomaly-detection">Anomaly Detection</a><a href="tasks.html#imputation">Imputation</a><a href="tasks.html#similarity-search">Similarity Search</a><a href="tasks.html#exploratory-analysis">Exploratory Analysis</a></div></details><details class="dropdown" name="navigation"><summary><span class="label"><span class="wide">Real-World </span>Applications</span> <span class="caret" aria-hidden="true"></span></summary><div><a href="applications.html#wearables">Wearables &amp; HAR</a><a href="applications.html#energy">Energy &amp; Power</a><a href="applications.html#traffic">Traffic &amp; Mobility</a><a href="applications.html#healthcare">Healthcare &amp; Brain</a><a href="applications.html#finance">Finance &amp; Cloud Telemetry</a></div></details><a href="resources.html"><span class="label">Model <span class="wide">&amp; Architecture </span>Hub</span></a><a href="atlas.html"><span class="label"><span class="wide">Benchmark </span>Atlas</span></a><a href="weekly.html">Weekly</a></nav></div></header>
+<main class="wrap sheet" id="main"><div class="eyebrow">Experiment design</div>
+    <h1>Experiment <em>Checker</em></h1>
+    <p>Describe your experiment and see what could give a misleading result. Your answers stay in this browser. The checker never opens your data or runs your code.</p>
+    <div class="switchbar js-only"><label>Import design <input type="file" id="import" accept=".json"></label>
+    <a href="#recipes">Three baseline recipes ↓</a><output id="message"></output></div>
+    <div class="workbench lab js-only"><form id="design"><fieldset><legend>01 &nbsp; What you want to test</legend><label>Task<select name="goal"><option value="har">Unseen people / UCI HAR</option><option value="bike">Day-ahead bike rentals</option><option value="signal">Find trend and season in past data</option><option value="patient">Unseen patients / PTB-XL</option><option value="energy">Energy and weather forecasting</option><option value="stream">Live monitoring</option><option value="intra">Later data from a known person</option></select></label></fieldset><fieldset><legend>02 &nbsp; Preprocessing &amp; inputs</legend><label>Smoothing<select name="smoothing"><option value="none">No smoothing</option><option value="prefix">Filter that uses past data only</option><option value="global">STL or centred filter on the full series</option><option value="unspecified">Not specified</option></select></label><label>Preprocessing is fitted on<select name="fit"><option value="train">Each training fold</option><option value="full">All data, before splitting</option><option value="unit">Fixed unit conversion</option><option value="none">No fitted transform</option><option value="unspecified">Not specified</option></select></label><label>Channel and time order<select name="axes"><option value="none">No axis conversion</option><option value="swap">Swap axes and verify</option><option value="reshape">Reshape only</option><option value="mixed">Mix both orders (NCL and NLC)</option><option value="unspecified">Not specified</option></select></label><label>Future features<select name="weather"><option value="none">No future inputs</option><option value="calendar">Calendar only</option><option value="issued">Forecast issued before the start</option><option value="observed">Weather measured after the start</option><option value="unspecified">Not specified</option></select></label><label>Rental components<select name="components"><option value="none">Excluded</option><option value="lag">Earlier values already published</option><option value="same">Same-hour casual or registered</option><option value="unspecified">Not specified</option></select></label><label>Forecast start · optional UTC<input name="origin_t" placeholder="2026-01-01T00:00Z" maxlength="35"></label><label>Input available from · optional UTC<input name="available_at" placeholder="2026-01-01T00:00Z" maxlength="35"></label></fieldset><fieldset><legend>03 &nbsp; How you split the data</legend><label>Split by<select name="split"><option value="subject">Person, before making windows</option><option value="patient">Patient ID / strat_fold</option><option value="random">Random overlapping windows</option><option value="rolling">Time, with several start dates</option><option value="offline">No split, past data only</option><option value="unspecified">Not specified</option></select></label><label>Shared people across sets<select name="overlap"><option value="yes">Shared people</option><option value="no">Checked, none shared</option><option value="unspecified">Not specified</option></select></label></fieldset><fieldset><legend>04 &nbsp; Baseline &amp; scores</legend><label>Combining results<select name="protocol"><option value="separate">Keep tasks separate</option><option value="aligned">All required fields matched</option><option value="merge">Combine different horizons, start dates or scaling</option><option value="unspecified">Not specified</option></select></label><label>Are all results in?<select name="coverage"><option value="complete">Complete</option><option value="partial">Some missing or invalid</option><option value="unspecified">Not specified</option></select></label><label>If a result is missing<select name="policy"><option value="stop">Stop and recover it</option><option value="silent">Drop it without saying</option><option value="fill">Use the baseline score</option><option value="unspecified">Not specified</option></select></label><label>Forecast baselines<select name="runners"><option value="reference">Seasonal naive only</option><option value="chronos-2">Seasonal naive + Chronos-2 (draft)</option><option value="timesfm-2-5-200m">Seasonal naive + TimesFM 2.5 (draft)</option><option value="all">Seasonal naive + all seven drafts</option></select></label><p id="baseline"></p></fieldset></form>
+    <aside class="well"><div class="eyebrow">Design review</div><h2 id="diagnosis" role="status"></h2>
+    <div class="buttons"><button class="primary" id="bundle">Download design and code ↓</button>
+    <a id="focus-recipe" href="#recipes">View reference ↓</a></div>
+    <small>The download includes a script for our reference design, not yours. The checks cover only the answers you gave.</small>
+    <div id="findings"></div></aside></div>
+    <div class="well"><div class="eyebrow">Example with made-up numbers</div>
+    <h2>What happens when a result is missing?</h2>
+    <p>Models A and B are each scored on two tasks. A has a relative error of 0.5 on one task and no result on the other. B has 0.6 on both, so three of the four results exist. The table shows skill, which is one minus the geometric mean of the errors. Higher is better.</p>
+    <table><tr><th>Rule</th><th>A</th><th>B</th><th>Tasks</th></tr><tr><td>Use only the shared task</td><td>50%</td><td>40%</td><td>1/2</td></tr>
+    <tr><td>Fill the gap with 1.0</td><td>29.29%</td><td>40%</td><td>2/2 · 1 filled in</td></tr></table></div>
+    <div class="eyebrow" id="recipes">Research recipes · reference implementations</div><article id="guide-har" class="well">
+        <div class="eyebrow">CPU smoke tested · Python 3.11</div>
+        <h2>Recognise activities in unseen people</h2><h3>aeon ROCKET and tslearn DTW</h3><p>Use the split by participant that comes with the data, and check that no person appears on both sides. The quick test takes 24 windows from each side and scales them using training data. Swap the axes for DTW. Only the optional full run computes macro-F1.</p>
+        <p class="tip">Windows overlap by 50%. If you split them at random, the test can’t show that the model works on new people.</p><p><a href="https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones">UCI HAR · Human Activity Recognition Using Smartphones ↗</a> · <a href="https://pypi.org/project/aeon/">aeon ↗</a> · <a href="https://pypi.org/project/tslearn/">tslearn ↗</a></p>
+        <div class="buttons"><a href="#har" data-preset="har">Load design ↑</a><a href="https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip">Official data archive ↗</a>
+        <a href="recipes/har.py" download>Python ↓</a><a href="recipes/requirements.txt" download>Version lock ↓</a></div>
+        <pre>python -m pip install -r requirements.txt
+python har.py har.zip
+{&quot;shared_subjects&quot;:0,&quot;train_shape&quot;:[24,3,128],&quot;test_shape&quot;:[24,3,128],&quot;rocket&quot;:24,&quot;dtw&quot;:24}</pre>
+        <details><summary>View baseline code</summary><pre>&quot;&quot;&quot;Python 3.11 · python har.py har.zip [--full]. Supply the official UCI archive.&quot;&quot;&quot;
+import argparse
+import hashlib
+import io
+import json
+from pathlib import Path
+import zipfile
+
+import numpy as np
+from aeon.classification.convolution_based import RocketClassifier
+from tslearn.neighbors import KNeighborsTimeSeriesClassifier
+from sklearn.metrics import f1_score
+
+parser = argparse.ArgumentParser()
+parser.add_argument(&quot;archive&quot;, type=Path)
+parser.add_argument(&quot;--full&quot;, action=&quot;store_true&quot;, help=&quot;Use all windows (expensive DTW search)&quot;)
+args = parser.parse_args()
+assert hashlib.sha256(args.archive.read_bytes()).hexdigest() == &quot;c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031&quot;
+outer = zipfile.ZipFile(args.archive)
+source = zipfile.ZipFile(io.BytesIO(outer.read(&quot;UCI HAR Dataset.zip&quot;)))
+
+
+def load(split):
+    prefix = &quot;UCI HAR Dataset/&quot; + split + &quot;/&quot;
+    def values(key):
+        with source.open(prefix + key + &quot;_&quot; + split + &quot;.txt&quot;) as f:
+            return np.loadtxt(f)
+    subjects = values(&quot;subject&quot;).astype(int)
+    y = values(&quot;y&quot;).astype(int)
+    # Fixed small fixture, stratified for execution checks only.
+    keep = np.arange(len(y)) if args.full else np.concatenate(
+        [np.flatnonzero(y == k)[:4] for k in range(1, 7)])
+    x = np.stack([values(&quot;Inertial Signals/body_acc_&quot; + axis)[keep] for axis in &quot;xyz&quot;], axis=1)
+    return x, y[keep], set(subjects)
+
+
+x, y, train_ids = load(&quot;train&quot;)
+test, labels, test_ids = load(&quot;test&quot;)
+if train_ids &amp; test_ids:
+    raise ValueError(&quot;Participant overlap between train and test sets&quot;)
+mu, sd = x.mean((0, 2), keepdims=True), x.std((0, 2), keepdims=True)
+x, test = [(a - mu) / np.maximum(sd, 1e-8) for a in (x, test)]
+xt, zt = [np.swapaxes(a, 1, 2) for a in (x, test)]
+np.testing.assert_equal(xt.swapaxes(1, 2), x)
+assert np.shares_memory(x, xt)
+rocket = RocketClassifier(n_kernels=128 if not args.full else 10000, random_state=7, n_jobs=1)
+dtw = KNeighborsTimeSeriesClassifier(n_neighbors=1, metric=&quot;dtw&quot;, n_jobs=1)
+predictions = {&quot;rocket&quot;: rocket.fit(x, y).predict(test), &quot;dtw&quot;: dtw.fit(xt, y).predict(zt)}
+result = {&quot;shared_subjects&quot;: 0, &quot;train_shape&quot;: list(x.shape), &quot;test_shape&quot;: list(test.shape)}
+for name, pred in predictions.items():
+    assert pred.shape == labels.shape and np.isfinite(pred).all()
+    result[name] = float(f1_score(labels, pred, average=&quot;macro&quot;, labels=range(1,7), zero_division=0)) if args.full else len(pred)
+print(json.dumps(result))
+
+</pre></details></article><article id="guide-bike" class="well">
+        <div class="eyebrow">CPU smoke tested · Python 3.11</div>
+        <h2>Forecast the next 24 hours</h2><h3>StatsForecast SeasonalNaive</h3><p>Make one forecast a day from 8 to 14 December 2012, each from the 168 hours before it. The last week in the data has missing hours, so this example uses an earlier complete week. Save every predicted step before computing the mean absolute error (MAE). To compare models, give the optional draft scripts the same history.</p>
+        <p class="tip">The casual and registered counts for the same hour add up to the total. The weather that follows isn’t known when the forecast is made.</p><p><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Bike Sharing ↗</a> · <a href="https://pypi.org/project/statsforecast/">StatsForecast ↗</a> · <a href="https://huggingface.co/amazon/chronos-2">Chronos-2 ↗</a> · <a href="https://huggingface.co/google/timesfm-2.5-200m-pytorch">TimesFM 2.5 200M ↗</a></p>
+        <div class="buttons"><a href="#bike" data-preset="bike">Load design ↑</a><a href="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip">Official data archive ↗</a>
+        <a href="recipes/bike.py" download>Python ↓</a><a href="recipes/requirements.txt" download>Version lock ↓</a></div>
+        <pre>python -m pip install -r requirements.txt
+python bike.py bike.zip
+{&quot;origins&quot;:7,&quot;coverage&quot;:168,&quot;expected&quot;:168,&quot;hourly_mae&quot;:37.982143}</pre>
+        <details><summary>View baseline code</summary><pre>&quot;&quot;&quot;Python 3.11 · python bike.py bike.zip. Use the original hourly UCI archive.&quot;&quot;&quot;
+import hashlib
+import json
+import sys
+from pathlib import Path
+from zipfile import ZipFile
+
+import numpy as np
+import pandas as pd
+from statsforecast.models import SeasonalNaive
+
+archive = Path(sys.argv[1])
+assert hashlib.sha256(archive.read_bytes()).hexdigest() == &quot;b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401&quot;
+with ZipFile(archive) as z:
+    df = pd.read_csv(z.open(&quot;hour.csv&quot;))
+# The contemporaneous parts would leak the target. Only the target history is used.
+assert (df.casual + df.registered == df.cnt).all()
+clock = pd.to_datetime(df.dteday) + pd.to_timedelta(df.hr, unit=&quot;h&quot;)
+series = pd.Series(df.cnt.to_numpy(float), index=clock).sort_index()
+assert series.index.is_unique
+rows = []
+for origin in pd.date_range(start=&quot;2012-12-08&quot;, periods=7, freq=&quot;D&quot;):
+    past = series.reindex(pd.date_range(end=origin-pd.Timedelta(hours=1), periods=168, freq=&quot;h&quot;))
+    future = series.reindex(pd.date_range(origin, periods=24, freq=&quot;h&quot;))
+    if past.isna().any() or future.isna().any():
+        raise ValueError(&quot;Missing clock hours. Do not compress time or skip a failed task.&quot;)
+    assert past.index.max() &lt; origin
+    np.save(f&quot;history-{origin.date()}.npy&quot;, past.to_numpy(dtype=np.float32)[None, :], allow_pickle=False)
+    pred = SeasonalNaive(season_length=168).forecast(y=past.to_numpy(), h=24)[&quot;mean&quot;]
+    assert np.isfinite(pred).all() and pred.shape == (24,)
+    for step, (obs, estimate) in enumerate(zip(future, pred), 1):
+        rows.append([origin, step, obs, estimate, abs(obs-estimate)])
+out = pd.DataFrame(rows, columns=[&quot;origin&quot;,&quot;step&quot;,&quot;actual&quot;,&quot;forecast&quot;,&quot;absolute_error&quot;])
+out.to_csv(&quot;bike_steps.csv&quot;, index=False)
+print(json.dumps({&quot;origins&quot;:7,&quot;coverage&quot;:len(rows),&quot;expected&quot;:168,&quot;hourly_mae&quot;:round(out.absolute_error.mean(),6)}))
+
+</pre></details></article><article id="guide-signal" class="well">
+        <div class="eyebrow">CPU smoke tested · Python 3.11</div>
+        <h2>Recover components and change points</h2><h3>STL and ruptures PELT</h3><p>Generate 384 values with a known seasonal wave and two jumps. Compare STL on the full series with a filter that only looks back. Change the future values and check that the backward-looking results stay the same. A detected jump counts if it is within four steps of a real one.</p>
+        <p class="tip">Splitting the full series into trend and season uses future values. Don’t use the result as an input to a forecast.</p><p><a href="https://pypi.org/project/statsmodels/">statsmodels ↗</a> · <a href="https://pypi.org/project/ruptures/">ruptures ↗</a></p>
+        <div class="buttons"><a href="#signal" data-preset="signal">Load design ↑</a>Generated locally
+        <a href="recipes/structure.py" download>Python ↓</a><a href="recipes/requirements.txt" download>Version lock ↓</a></div>
+        <pre>python -m pip install -r requirements.txt
+python structure.py
+{&quot;offline_trend_mae&quot;:0.19961,&quot;causal_prefix_invariant&quot;:true,&quot;event_tolerance&quot;:4,&quot;matched&quot;:2,&quot;predicted&quot;:2,&quot;expected&quot;:2,&quot;event_f1&quot;:1.0}</pre>
+        <details><summary>View baseline code</summary><pre>&quot;&quot;&quot;Python 3.11 · python structure.py. Offline decomposition vs a one-sided filter.&quot;&quot;&quot;
+import json
+import numpy as np
+from statsmodels.tsa.seasonal import STL
+import ruptures as rpt
+
+rng = np.random.default_rng(7)
+t = np.arange(384)
+truth = [128, 256]
+trend = np.where(t &lt; 128, 0., np.where(t &lt; 256, 4., -2.))
+season = np.sin(2 * np.pi * t / 24)
+y = trend + season + rng.normal(0, .05, len(t))
+offline = STL(y, period=24).fit()
+causal = lambda a: np.convolve(a, np.ones(24) / 24, mode=&quot;full&quot;)[:len(a)]
+changed = y.copy()
+changed[128:] += 8
+np.testing.assert_allclose(causal(y)[:128], causal(changed)[:128])
+assert not np.allclose(offline.trend[:128], STL(changed, period=24).fit().trend[:128])
+events = rpt.Pelt(model=&quot;l2&quot;, min_size=24, jump=1).fit(y - offline.seasonal).predict(pen=15)[:-1]
+remaining = set(truth)
+for point in events:
+    candidates = [p for p in remaining if abs(p - point) &lt;= 4]
+    if candidates:
+        remaining.remove(min(candidates, key=lambda p: abs(p - point)))
+tp = len(truth) - len(remaining)
+print(json.dumps({&quot;offline_trend_mae&quot;:round(float(abs(offline.trend-trend).mean()),6),
+                  &quot;causal_prefix_invariant&quot;:True,&quot;event_tolerance&quot;:4,
+                  &quot;matched&quot;:tp,&quot;predicted&quot;:len(events),&quot;expected&quot;:len(truth),
+                  &quot;event_f1&quot;:2*tp/(len(events)+len(truth))}))
+
+</pre></details></article></main><footer class="wrap"><a href="index.html">TimeInfra</a><a href="#top">Back to top ↑</a></footer><div class="wrap utility"><a href="https://github.com/ZipengWu365/TimeInfra">GitHub</a><a href="tools.html">Tool guide</a><a href="lab.html">Experiment checker</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div></body></html>

@@ -1,0 +1,106 @@
+/* Shared navigation and research workspaces */
+:root{--ink:#181e3b;--dim:#515b74;--blue:#40539c;--line:#dde1ef;--paper:#fbfbfe;--wash:#edf0ff}
+html{scroll-padding-top:96px}
+body{overflow-wrap:anywhere}
+body .wrap{width:min(1280px,91%);margin-inline:auto}
+header .mast,.mast nav,.wordmark,.decisions,.buttons,.tokens,.switchbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .mast{min-height:74px;height:auto;justify-content:space-between;padding:10px 0}
+.mast nav{width:auto;max-width:none;margin:0;gap:clamp(14px,2vw,32px);font-size:15px}
+.mast nav a{padding:0;min-height:38px;display:flex;align-items:center;color:var(--dim)}
+.mast nav a[aria-current]{color:var(--blue)}
+.mast .wordmark{font-size:23px;font-weight:650;gap:9px;letter-spacing:-.052em;color:var(--ink)}
+.hero{padding:28px 0;grid-template-columns:1.65fr 1fr}
+.hero h1{max-width:none;font-size:clamp(46px,4.4vw,64px)}
+.hero p{margin:15px 0 18px}
+.hero .sphere{width:min(78%,285px);justify-self:center}
+.eyebrow{font:600 12px/1.55 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.09em;color:var(--blue);margin:0 0 10px}
+.sheet a,.next a{color:var(--blue);font-weight:550}
+.tip{margin:14px 0;padding-left:13px;border-left:3px solid #93a5e6}
+.sheet{padding:40px 0;min-height:78vh}
+.sheet h1{font-size:clamp(37px,4.6vw,65px);margin:7px 0 18px;max-width:100%}
+.sheet h2{font-size:26px;letter-spacing:-.03em;margin:6px 0 15px}
+.sheet h3{font-size:19px;letter-spacing:-.02em}
+.sheet p,.sheet small,.stratum small,.facts{color:var(--dim)}
+.sheet small{display:block;margin-top:4px}
+.sheet table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+.sheet th,.sheet td{vertical-align:top;border-bottom:1px solid var(--line);padding:11px 10px}
+.sheet thead th{background:var(--wash)}
+.sheet th:first-child{width:25%}
+.sheet select,.sheet input,.sheet textarea,.sheet button,.sheet .button{max-width:100%;padding:9px 12px;border:1px solid #bcc7e3;border-radius:8px;color:var(--ink);background:white;font:inherit;font-size:15px}
+.sheet button,.sheet .button{cursor:pointer;color:var(--blue);font-weight:570}
+.sheet .primary{background:var(--ink);color:white;border-color:var(--ink)}
+.sheet button:hover,.sheet .button:hover{background:#e7edff;color:var(--blue)}
+.sheet :focus-visible{outline:3px solid #7665c1;outline-offset:2px}
+.switchbar{padding:18px 0;margin:10px 0 26px;border-bottom:1px solid var(--line);font-size:15px}
+.switchbar label{max-width:100%;min-width:0}
+.switchbar select{width:min(320px,100%)}
+.workbench{display:grid;gap:26px}
+.well,.domains article{min-width:0;border-radius:15px;background:white;border:1px solid var(--line);padding:24px}
+.buttons{gap:8px;margin:16px 0}
+.facts summary{font-size:14px;color:var(--blue);padding:6px 0;justify-content:flex-start}
+.facts summary:after{content:'+'}.facts[open] summary:after{content:'−'}
+.facts dl{display:grid;grid-template-columns:minmax(85px,1fr) 2fr;gap:7px;font-size:14px}
+.facts dd{margin:0}
+.family{border-top:1px solid var(--line)}
+.family>summary{font-weight:600}
+
+html.interactive .js-only{display:flex}
+html:not(.interactive) .js-only,html:not(.interactive) .filters{display:none!important}
+.entry{min-width:0}
+@media(max-width:990px){
+ header .mast{gap:4px;display:block}
+ .mast nav{gap:6px 18px;justify-content:flex-start;font-size:14px}
+ header{position:static}html{scroll-padding-top:8px}
+ .stratum summary{grid-template-columns:42px 1fr 18px}
+ .stratum small{display:none}
+ .workbench{grid-template-columns:1fr}
+ .stackbody{padding-left:56px}
+ .hero .sphere{margin:0}
+}
+@media(max-width:760px){
+ .stackbody,.domains,.decisions{grid-template-columns:minmax(0,1fr);gap:10px}
+ .stackbody{padding:10px 0 20px}
+ .hero{display:block;position:relative;padding:18px 0}
+ .hero h1{width:72%;font-size:clamp(30px,6vw,46px)}
+ .hero .sphere{position:absolute;top:16px;right:0;width:23%;margin:0}
+ .hero p{max-width:100%;font-size:16px;margin:22px 0 13px}
+ .decisions a{padding:11px 14px;font-size:15px}
+ .mast nav{gap:1px 13px;font-size:13px}
+ .stratum strong{font-size:16px}
+ .well,.domains article{padding:13px}
+ .sheet td,.sheet th{font-size:13px;padding:9px 4px}
+ .sheet small{font-size:12px}
+ .sheet{padding:25px 0}
+ .workbench{grid-template-columns:minmax(0,1fr)}
+ .sheet h2{font-size:22px}
+ .filters{flex-wrap:wrap}
+}
+@media print{header,.buttons,.switchbar{display:none!important}}
+
+.sheet pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5fc;font:13px/1.65 ui-monospace,monospace;padding:15px;border-radius:8px}
+html.interactive .lab{display:grid;grid-template-columns:1.2fr 1fr;align-items:start}
+.lab aside{position:sticky;top:90px;max-height:calc(100vh - 106px);overflow:auto}
+.lab form,.lab fieldset{min-width:0;margin:0}
+.lab fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;padding:19px;margin-bottom:18px;border:1px solid var(--line);border-radius:12px;background:white}
+.lab label,.editor label{display:block;color:var(--dim);font-size:14px;min-width:0}
+.lab label select,.lab label input,.editor select,.editor input,.editor textarea{display:block;width:100%;margin-top:5px}
+.lab fieldset:first-child label,.lab fieldset p{grid-column:1/-1}
+.lab legend{font-weight:620;color:var(--blue)}
+.well{margin:12px 0 22px}
+.sheet details summary{background:transparent;color:var(--blue);font-weight:550;border-top:1px solid var(--line);padding:10px 0}
+.sheet details summary:after{content:'+'}.sheet details[open] summary:after{content:'−'}
+#findings{margin-top:16px}
+#findings .conflict summary{color:#a83820}
+#findings .unknown summary{color:#87520a}
+#findings .aligned summary{color:#166a59}
+#findings p{margin-bottom:12px;font-size:15px}
+@media(max-width:900px){html.interactive .lab{grid-template-columns:minmax(0,1fr)}.lab aside{position:static;max-height:none}}
+@media(max-width:600px){.lab fieldset{grid-template-columns:minmax(0,1fr);padding:12px}}
+.utility{display:flex;flex-wrap:wrap;gap:12px 24px;padding:16px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--blue)}
+.domains article a{display:inline-block;margin-top:15px}
+.sheet ul.well{padding-left:42px}.sheet li{padding:9px 0}
+html.interactive .editor{display:grid;gap:14px;max-width:740px}
+.editor label{display:grid;gap:3px}
+.editor textarea{min-height:78px}
+.entry .facts a{font-size:14px}
+#design [hidden]{display:none!important}

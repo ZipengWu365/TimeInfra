@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TimeInfra Weekly | Time Series Software and Research Tools</title>
+<meta name="description" content="Catch up on time series software releases and practical checks you can run before you compare results.">
+<link rel="canonical" href="https://timeinfra.tech/weekly.html">
+<meta property="og:site_name" content="TimeInfra">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeinfra.tech/weekly.html">
+<meta property="og:title" content="TimeInfra Weekly | Time Series Software and Research Tools">
+<meta property="og:description" content="Catch up on time series software releases and practical checks you can run before you compare results.">
+<meta property="og:image" content="https://timeinfra.tech/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TimeInfra: learn and build with modern time series. Benchmark Atlas, Experiment Checker and Starter Recipes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TimeInfra Weekly | Time Series Software and Research Tools">
+<meta name="twitter:description" content="Catch up on time series software releases and practical checks you can run before you compare results.">
+<meta name="twitter:image" content="https://timeinfra.tech/og-cover.png">
+<link rel="icon" type="image/svg+xml" href="Sphere-Small.svg">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="portal.css">
+<link rel="alternate" type="application/atom+xml" href="weekly.atom" title="TimeInfra Weekly"><link rel="stylesheet" href="stack.css"><link rel="stylesheet" href="timeline.css"><script defer src="stack.js"></script></head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="topnav"><div class="wrap mast"><a href="index.html" class="wordmark"><img src="Sphere.svg" width="36" height="36" alt="">TimeInfra</a><nav aria-label="Main"><a href="index.html#start">Start Here</a><details class="dropdown" name="navigation"><summary><span class="label"><span class="wide">Core </span>Tasks</span> <span class="caret" aria-hidden="true"></span></summary><div><a href="tasks.html#forecasting">Forecasting</a><a href="tasks.html#classification">Classification</a><a href="tasks.html#clustering">Clustering</a><a href="tasks.html#anomaly-detection">Anomaly Detection</a><a href="tasks.html#imputation">Imputation</a><a href="tasks.html#similarity-search">Similarity Search</a><a href="tasks.html#exploratory-analysis">Exploratory Analysis</a></div></details><details class="dropdown" name="navigation"><summary><span class="label"><span class="wide">Real-World </span>Applications</span> <span class="caret" aria-hidden="true"></span></summary><div><a href="applications.html#wearables">Wearables &amp; HAR</a><a href="applications.html#energy">Energy &amp; Power</a><a href="applications.html#traffic">Traffic &amp; Mobility</a><a href="applications.html#healthcare">Healthcare &amp; Brain</a><a href="applications.html#finance">Finance &amp; Cloud Telemetry</a></div></details><a href="resources.html"><span class="label">Model <span class="wide">&amp; Architecture </span>Hub</span></a><a href="atlas.html"><span class="label"><span class="wide">Benchmark </span>Atlas</span></a><a href="weekly.html" aria-current="page">Weekly</a></nav></div></header>
+<main id="main" class="wrap portal">
+  <div class="weekly-intro">
+    <h1>TimeInfra <em>Weekly</em></h1>
+    <p>What changed in the tools you use, and which experiments are worth checking again?</p>
+  </div>
+  <div class="switchbar"><a href="weekly.atom">Subscribe via Atom ↗</a><a href="atlas.html#multiverse">Multiverse membership changes →</a><a href="atlas.html#ptb-xl">Patient folds and revisions →</a></div>
+  <div class="issue" id="week-2026-12-13"><div class="issue-title"><div><h2>7–13 December 2026</h2><span>6 releases · 139 source checks</span></div><div class="week" aria-hidden="true"><span><i></i><b>M</b></span><span><i></i><b>T</b></span><span><b>W</b></span><span><i></i><b>T</b></span><span><i></i><i></i><b>F</b></span><span><i></i><b>S</b></span><span><b>S</b></span></div></div><article class="release" id="aeon-1.7.0"><div><time datetime="2026-12-12">12 December</time>
+<h3><a href="https://pypi.org/project/aeon/1.7.0/">aeon 1.7.0 ↗</a></h3><a href="https://github.com/aeon-toolkit/aeon/releases/tag/v1.7.0">Release notes ↗</a></div>
+<div><div class="tags"><span>Classification</span><span class="alert">Recheck affected runs</span><code>N-BEATS residuals</code></div>
+<h4>Check N-BEATS baselines</h4><p>aeon corrected how N-BEATS calculates residuals and seasonality. It also added SARIMA and AutoSARIMA.</p><p class="action-note"><b>Try this</b> Rerun one fixed split before comparing a new N-BEATS result with a saved forecast.</p></div></article><article class="release" id="tslearn-0.11.0"><div><time datetime="2026-12-11">11 December</time>
+<h3><a href="https://github.com/tslearn-team/tslearn/releases/tag/v0.11.0">tslearn 0.11.0 ↗</a></h3><a href="https://github.com/tslearn-team/tslearn/releases/tag/v0.11.0">Release notes ↗</a></div>
+<div><div class="tags"><span>Classification</span><span class="alert">Recheck affected runs</span><code>cdist_soft_dtw · gamma=0</code></div>
+<h4>Check soft-DTW when gamma is 0</h4><p>With gamma=0, cdist_soft_dtw now returns squared DTW. Ordinary DTW is not affected.</p><p class="action-note"><b>Try this</b> Recompute one saved distance matrix before reusing thresholds or clustering results.</p></div></article><article class="release" id="wfdb-6.3.0"><div><time datetime="2026-12-11">11 December</time>
+<h3><a href="https://pypi.org/project/wfdb/6.3.0/">WFDB 6.3.0 ↗</a></h3><a href="https://wfdb.readthedocs.io/en/latest/changes.html">Release notes ↗</a></div>
+<div><div class="tags"><span>Healthcare</span><span>File handling only</span><code>annotation export</code></div>
+<h4>Keep waveforms and annotations together</h4><p>The record writer can now save a signal and its annotations in the same archive.</p><p class="action-note"><b>Try this</b> Read a saved segment back and make sure the annotation indices still point to the right samples.</p></div></article><article class="release" id="prophet-1.6.0"><div><time datetime="2026-12-10">10 December</time>
+<h3><a href="https://pypi.org/project/prophet/1.6.0/">Prophet 1.6.0 ↗</a></h3><a href="https://github.com/meta/prophet/releases/tag/v1.6.0">Release notes ↗</a></div>
+<div><div class="tags"><span>Forecasting</span><span class="alert">Recheck affected runs</span><code>scaling=minmax</code></div>
+<h4>Recheck cross-validation with custom scaling</h4><p>Prophet now preserves the scaling option when it copies a model for cross-validation.</p><p class="action-note"><b>Try this</b> If you use minmax scaling, compare old and new predictions at the same cutoff before combining their scores.</p></div></article><article class="release" id="pyts-0.14.2"><div><time datetime="2026-12-08">8 December</time>
+<h3><a href="https://pypi.org/project/pyts/0.14.2/">pyts 0.14.2 ↗</a></h3><a href="https://pyts.readthedocs.io/en/latest/changelog.html">Release notes ↗</a></div>
+<div><div class="tags"><span>Classification</span><span class="alert">Recheck affected runs</span><code>strategy=entropy</code></div>
+<h4>Check features from low-amplitude signals</h4><p>A fix to entropy binning changes how pyts splits values that are very close together or far from zero.</p><p class="action-note"><b>Try this</b> Compare the bin edges on one training fold before reusing cached symbolic features.</p></div></article><article class="release" id="wfdb-6.2.0"><div><time datetime="2026-12-07">7 December</time>
+<h3><a href="https://pypi.org/project/wfdb/6.2.0/">WFDB 6.2.0 ↗</a></h3><a href="https://wfdb.readthedocs.io/en/latest/changes.html">Release notes ↗</a></div>
+<div><div class="tags"><span>Healthcare</span><span class="alert">Recheck affected runs</span><code>calibration fields</code></div>
+<h4>Verify imported signal values</h4><p>WFDB changed how it reads several edge cases, including records with missing calibration fields.</p><p class="action-note"><b>Try this</b> If your files omit calibration, check a few physical values against a saved import.</p></div></article></div>
+  <div class="next"><a href="resources.html#type=software">All software →</a><a href="tools.html">Choose a tool by task →</a></div>
+</main>
+<footer class="wrap">
+  <a class="wordmark" href="index.html"><img src="Sphere.svg" width="30" height="30" alt="">TimeInfra</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<div class="wrap utility"><a href="https://github.com/ZipengWu365/TimeInfra">GitHub</a><a href="tools.html">Tool guide</a><a href="lab.html">Experiment checker</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div></body>
+</html>
