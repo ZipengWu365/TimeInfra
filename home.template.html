@@ -5,18 +5,12 @@
 <meta name="description" content="Explore time series research by task or application. Compare benchmarks and foundation models, find neural architectures and run open baselines.">
 <link rel="icon" href="Sphere-Small.svg">
 <link rel="stylesheet" href="home.css"><link rel="stylesheet" href="portal.css">
-<style>
-  #benchmarks .practical strong{display:block;color:var(--ink);margin-bottom:5px}
-  #benchmarks .practical a:nth-child(3){background:#fff2e7}
-  @media(min-width:610px){#benchmarks .practical{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(min-width:1160px){#benchmarks .practical{grid-template-columns:repeat(4,minmax(0,1fr))}}
-</style>
 <script defer src="home.js"></script></head>
 <body id="top"><a href="#main" class="skip">Skip to content</a><header></header>
 <main id="main" class="wrap welcome">
   <div class="hero">
-    <div><h1>Learn and build with<br>modern <em>time series.</em></h1>
-      <p>Explore core tasks and real-world applications — with chronological benchmarks, Hugging Face foundation models, and modern neural toolkits.</p>
+    <div><h1>Learn and build with <br>modern <em>time series.</em></h1>
+      <p>Pick a task or an application. See its benchmarks, pretrained models and open-source tools, with the newest first.</p>
       <form role="search" class="finder" action="resources.html">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
         <input type="search" name="q" id="query" aria-label="Search tasks, applications and resources" placeholder="Try ECG or Chronos-3" maxlength="120" autocomplete="off">
@@ -29,19 +23,20 @@
       <button id="pause" type="button" aria-label="Pause logo animation" hidden><svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3v10m6-10v10" stroke="currentColor" stroke-width="2.4"/></svg></button>
     </div>
   </div>
-  <section id="start"><div class="band"><h2>Start Here</h2><p>What is a time series? A sequence of observations indexed by time.</p></div>
+  @@chart@@
+  <section id="start"><div class="band"><h2>Start Here</h2><p>A time series is a list of measurements in time order, like a heartbeat or hourly bike rentals.</p></div>
     <div class="concepts" id="stack">
       <details name="intro"><summary>Temporal Order &amp; Causality</summary>
         <div><svg viewBox="0 0 310 70" aria-label="A measured series with a missing interval and a future estimate" role="img"><path d="M4 45L31 20 60 33 88 10M142 36L170 24 199 44" fill="none" stroke="#5063ae" stroke-width="3"/><path d="M88 10L142 36M199 44L225 11 250 22 277 9 305 30M202 0V52" stroke="#8a97c2" stroke-dasharray="4 4" fill="none" stroke-width="2"/><text x="6" y="66">Past</text><text x="90" y="66">Gap</text><text x="220" y="66">Forecast</text></svg>
-        <p>Time fixes the order of observations. For a forecast, use only information available at the cutoff. A pattern alone cannot establish cause.</p>
-        <p>Sensor readings may be milliseconds apart, grid loads hourly and clinical visits irregular. Record gaps and sampling rates. One series may have a single target or several channels with extra inputs. Check for drift as conditions change.</p></div></details>
+        <p>The order of the measurements matters, so don’t shuffle them. A forecast may only use what was known when it was made. Two series that move together don’t prove that one causes the other.</p>
+        <p>A sensor may record every few milliseconds, a power grid every hour, and a clinic whenever a patient visits. Note how often your data is sampled and where values are missing. A series can hold one value at each time or many. Check whether its behaviour changes over the months or years.</p></div></details>
       <details name="intro"><summary>Three Eras <small>Classical → Deep Backbones → Foundation Models</small></summary>
-        <div><b>Classical statistics and alignment</b><p>Use ARIMA and ETS as forecasting baselines. Explore components with STL and shapes with DTW or a Matrix Profile.</p>
-        <b>Deep neural backbones</b><p>Train CNNs, RNNs, PatchTST, iTransformer, TimesNet, TimeMixer or SAITS on the task at hand.</p>
-        <b>Foundation models · 2024–present</b><p>Transfer a pretrained model with little or no further training. Compare Chronos-3, TimesFM 3.0, Moirai 2.0, Toto and TiRex, or extract embeddings with MOMENT and MANTIS.</p></div></details>
+        <div><b>Classical statistics and alignment</b><p>Start with ARIMA or ETS as a simple forecast to beat. STL separates trend from season. DTW compares shapes, and a Matrix Profile finds repeated patterns.</p>
+        <b>Deep neural backbones</b><p>Train a neural network on your own data. Common choices are CNNs, RNNs, PatchTST, iTransformer, TimesNet and TimeMixer, or SAITS for missing values.</p>
+        <b>Foundation models · 2024–present</b><p>Use a model that has already learned from many series, with little or no extra training. For forecasting, compare Chronos-3, TimesFM 3.0, Moirai 2.0, Toto and TiRex. MOMENT and MANTIS turn a series into features for other tasks.</p></div></details>
       <details name="intro"><summary>How to Avoid Leakage Before Training</summary><div>
-        <b>Split → fit → evaluate</b><p>Pick the person or the time boundary you want to generalise beyond. Split first, fit preprocessing on the training side, then evaluate on untouched observations.</p>
-        <p>For example, a weather forecast issued yesterday may be available today. Tomorrow’s measured temperature is not.</p><a href="lab.html">Check an experiment →</a></div></details>
+        <b>Split → fit → evaluate</b><p>Decide what the model must cope with later, such as new people or a later month. Split the data that way first. Work out scaling and other preprocessing from the training part only. Then test on data the model has never seen.</p>
+        <p>For example, you can use a weather forecast issued yesterday. You can’t use tomorrow’s measured temperature.</p><a href="lab.html">Check an experiment →</a></div></details>
     </div>
   </section>
   <section id="core-tasks"><div class="band" id="infrastructure"><h2 id="infra-heading">Explore by Core Task</h2><a id="software" href="resources.html#type=software">All architectures &amp; tools →</a></div>
@@ -52,9 +47,9 @@
   </section>
   <section id="benchmarks"><div class="band"><h2 id="bench-heading">Practical Research Tools &amp; Weekly</h2><a href="tools.html">Tool guide →</a></div>
     <div class="practical">
-      <a href="atlas.html#jena_weather-H-short">
+      <a href="atlas.html">
         <h3>Benchmark Atlas ↗</h3>
-        <p><strong>Can you compare the scores?</strong>FEV asks for a 24-hour weather forecast for Jena. GIFT-Eval uses the same data but asks for 48 hours. Open the table to see what each model had to predict.</p>
+        <p><strong>Which model should you try?</strong>Say what your data is about, how often it’s recorded and how far ahead you need to predict. See which models did best on similar public tests.</p>
       </a>
       <a href="lab.html#bike">
         <h3>Experiment Checker ↗</h3>
@@ -64,17 +59,21 @@
         <h3>Starter Recipes ↗</h3>
         <p><strong>Want to try it yourself?</strong>Can your phone tell if you’re walking or sitting? Try that example, predict tomorrow’s bike rentals or spot two jumps in a signal. Pick one and click “Python ↓” to download the code.</p>
       </a>
-      <a href="weekly.html"><h3>TimeInfra Weekly ↗</h3><p>See which upstream changes affect existing experiments.</p></a></div>
+      <a href="weekly.html"><h3>TimeInfra Weekly ↗</h3><p><strong>Did an update change your results?</strong>Each issue lists new releases of time series software, what changed, and a quick check to run on your own experiment.</p></a></div>
   </section>
   <div id="models" class="end-links"><a id="models-heading" href="resources.html#type=model">Model &amp; Architecture Hub →</a><a href="correction.html">Suggest a correction →</a></div>
   <!-- affiliation index -->
   <div class="about">
     <details id="people"><summary id="people-heading">Contributors</summary>
       <ul>
-        <li id="zipeng-wu"><a href="https://github.com/ZipengWu365">Zipeng Wu</a> leads TimeInfra and develops the platform.</li>
+        <li id="zipeng-wu"><a href="https://zipengwu.me/">Zipeng Wu</a> leads TimeInfra and develops the platform.</li>
         <li id="jiajun-chen"><a href="https://github.com/Jackson-jjc">Jiajun Chen</a> designs the interface and user interactions, and helps plan new features.</li>
+        <li id="fabian-spill"><a href="https://www.birmingham.ac.uk/staff/profiles/maths/spill-fabian">Fabian Spill</a> offers guidance and feedback on the project.</li>
+        <li id="james-andrews"><a href="https://www.birmingham.ac.uk/staff/profiles/maths/andrews-james">James Andrews</a> offers guidance and feedback on the project.</li>
       </ul>
     </details>
-    <details id="affiliated"><summary>Affiliated Open Projects</summary><ul>@@projects@@</ul></details>
+    <details id="affiliated"><summary>Affiliated Open Projects</summary>
+      <p>Projects by TimeInfra’s contributors. They follow the <a href="GOVERNANCE.md">same listing rules</a> as every other project. <a href="https://zipengwu.me/software.html">More about Zipeng’s projects ↗</a></p>
+      <ul>@@projects@@</ul></details>
   </div>
 </main></body></html>

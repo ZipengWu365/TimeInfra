@@ -21,8 +21,8 @@
         "date": "2026-12-11",
         "version": "0.11.0",
         "notes": "https://github.com/tslearn-team/tslearn/releases/tag/v0.11.0",
-        "title": "Check the zero-temperature limit of soft-DTW",
-        "change": "With gamma=0, cdist_soft_dtw now returns squared DTW. Ordinary DTW calls are outside this change.",
+        "title": "Check soft-DTW when gamma is 0",
+        "change": "With gamma=0, cdist_soft_dtw now returns squared DTW. Ordinary DTW is not affected.",
         "check": "Recompute one saved distance matrix before reusing thresholds or clustering results.",
         "impact": "Recheck affected runs",
         "parameter": "cdist_soft_dtw · gamma=0"
@@ -35,7 +35,7 @@
         "title": "Keep waveforms and annotations together",
         "change": "The record writer can now save a signal and its annotations in the same archive.",
         "check": "Read a saved segment back and make sure the annotation indices still point to the right samples.",
-        "impact": "I/O only",
+        "impact": "File handling only",
         "parameter": "annotation export"
       },
       {
@@ -45,7 +45,7 @@
         "notes": "https://github.com/meta/prophet/releases/tag/v1.6.0",
         "title": "Recheck cross-validation with custom scaling",
         "change": "Prophet now preserves the scaling option when it copies a model for cross-validation.",
-        "check": "If you use minmax scaling, compare predictions at one identical cutoff before pooling new scores with old ones.",
+        "check": "If you use minmax scaling, compare old and new predictions at the same cutoff before combining their scores.",
         "impact": "Recheck affected runs",
         "parameter": "scaling=minmax"
       },
@@ -55,7 +55,7 @@
         "date": "2026-12-08",
         "notes": "https://pyts.readthedocs.io/en/latest/changelog.html",
         "title": "Check features from low-amplitude signals",
-        "change": "A fix to entropy binning affects how pyts separates values with very small differences or large offsets.",
+        "change": "A fix to entropy binning changes how pyts splits values that are very close together or far from zero.",
         "check": "Compare the bin edges on one training fold before reusing cached symbolic features.",
         "impact": "Recheck affected runs",
         "parameter": "strategy=entropy"

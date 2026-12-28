@@ -51,7 +51,7 @@ function renderDesign(){
   }
   const recipe=recipes.find(r=>r.id===x.goal)
   el('baseline').textContent=recipe?.baseline||'Design checklist only'
-  el('bundle').textContent=recipe?'Export blueprint & baseline ↓':'Export design review ↓'
+  el('bundle').textContent=recipe?'Download design and code ↓':'Download design review ↓'
   el('focus-recipe').hidden=!recipe
   if(recipe)el('focus-recipe').href='#guide-'+recipe.id
 

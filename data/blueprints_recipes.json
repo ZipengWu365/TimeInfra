@@ -2,33 +2,33 @@
   "fields": {
     "goal": {
       "step": 1,
-      "name": "Claim and task",
+      "name": "Task",
       "options": {
         "har": "Unseen people / UCI HAR",
         "bike": "Day-ahead bike rentals",
-        "signal": "Retrospective decomposition",
+        "signal": "Find trend and season in past data",
         "patient": "Unseen patients / PTB-XL",
         "energy": "Energy and weather forecasting",
         "stream": "Live monitoring",
-        "intra": "Future of a known participant"
+        "intra": "Later data from a known person"
       }
     },
     "smoothing": {
       "step": 2,
-      "name": "Filter scope",
+      "name": "Smoothing",
       "options": {
         "none": "No smoothing",
-        "prefix": "Prefix-only filter",
-        "global": "Full-series STL / centred filter",
+        "prefix": "Filter that uses past data only",
+        "global": "STL or centred filter on the full series",
         "unspecified": "Not specified"
       }
     },
     "fit": {
       "step": 2,
-      "name": "Fit preprocessing",
+      "name": "Preprocessing is fitted on",
       "options": {
-        "train": "Inside each training fold",
-        "full": "Full data before splitting",
+        "train": "Each training fold",
+        "full": "All data, before splitting",
         "unit": "Fixed unit conversion",
         "none": "No fitted transform",
         "unspecified": "Not specified"
@@ -36,12 +36,12 @@
     },
     "axes": {
       "step": 2,
-      "name": "Tensor conversion",
+      "name": "Channel and time order",
       "options": {
         "none": "No axis conversion",
         "swap": "Swap axes and verify",
         "reshape": "Reshape only",
-        "mixed": "Mix NCL and NLC directly",
+        "mixed": "Mix both orders (NCL and NLC)",
         "unspecified": "Not specified"
       }
     },
@@ -51,8 +51,8 @@
       "options": {
         "none": "No future inputs",
         "calendar": "Calendar only",
-        "issued": "Forecast available at origin",
-        "observed": "Realised weather after origin",
+        "issued": "Forecast issued before the start",
+        "observed": "Weather measured after the start",
         "unspecified": "Not specified"
       }
     },
@@ -61,20 +61,20 @@
       "name": "Rental components",
       "options": {
         "none": "Excluded",
-        "lag": "Released historical lags",
+        "lag": "Earlier values already published",
         "same": "Same-hour casual or registered",
         "unspecified": "Not specified"
       }
     },
     "split": {
       "step": 3,
-      "name": "Partition unit",
+      "name": "Split by",
       "options": {
-        "subject": "Subject ID before windowing",
+        "subject": "Person, before making windows",
         "patient": "Patient ID / strat_fold",
         "random": "Random overlapping windows",
-        "rolling": "Chronological rolling origins",
-        "offline": "Retrospective series",
+        "rolling": "Time, with several start dates",
+        "offline": "No split, past data only",
         "unspecified": "Not specified"
       }
     },
@@ -83,36 +83,36 @@
       "name": "Shared people across sets",
       "options": {
         "yes": "Shared people",
-        "no": "Verified disjoint",
+        "no": "Checked, none shared",
         "unspecified": "Not specified"
       }
     },
     "protocol": {
       "step": 4,
-      "name": "Protocol comparison",
+      "name": "Combining results",
       "options": {
         "separate": "Keep tasks separate",
         "aligned": "All required fields matched",
-        "merge": "Pool different horizons, origins or denominators",
+        "merge": "Combine different horizons, start dates or scaling",
         "unspecified": "Not specified"
       }
     },
     "coverage": {
       "step": 4,
-      "name": "Result coverage",
+      "name": "Are all results in?",
       "options": {
         "complete": "Complete",
-        "partial": "Missing or nonfinite results",
+        "partial": "Some missing or invalid",
         "unspecified": "Not specified"
       }
     },
     "policy": {
       "step": 4,
-      "name": "Missing-result policy",
+      "name": "If a result is missing",
       "options": {
-        "stop": "Stop and recover results",
-        "silent": "Silently drop results",
-        "fill": "Replace with baseline",
+        "stop": "Stop and recover it",
+        "silent": "Drop it without saying",
+        "fill": "Use the baseline score",
         "unspecified": "Not specified"
       }
     },
@@ -695,8 +695,8 @@
       "script": "har.py",
       "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
       "baseline": "aeon ROCKET and tslearn DTW",
-      "steps": "Use the supplied participant split. Verify disjoint IDs across all records, select 24 windows per side for the smoke test and standardise from training data. Swap axes for DTW. Only the optional full run computes macro-F1.",
-      "negative": "Randomising 50% overlapping windows does not establish cross-person generalisation.",
+      "steps": "Use the split by participant that comes with the data, and check that no person appears on both sides. The quick test takes 24 windows from each side and scales them using training data. Swap the axes for DTW. Only the optional full run computes macro-F1.",
+      "negative": "Windows overlap by 50%. If you split them at random, the test can’t show that the model works on new people.",
       "output": {
         "shared_subjects": 0,
         "train_shape": [
@@ -726,8 +726,8 @@
       "script": "bike.py",
       "url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
       "baseline": "StatsForecast SeasonalNaive",
-      "steps": "Use seven daily origins on 8–14 Dec 2012. Each forecast uses exactly the preceding 168 clock hours. The final week had clock gaps, so this fixture uses a fixed complete week. Save each step before computing MAE. For model comparisons feed the same prefixes to the optional draft runners.",
-      "negative": "Same-hour rental components reconstruct the total. Realised future weather is unavailable at issue time.",
+      "steps": "Make one forecast a day from 8 to 14 December 2012, each from the 168 hours before it. The last week in the data has missing hours, so this example uses an earlier complete week. Save every predicted step before computing the mean absolute error (MAE). To compare models, give the optional draft scripts the same history.",
+      "negative": "The casual and registered counts for the same hour add up to the total. The weather that follows isn’t known when the forecast is made.",
       "output": {
         "origins": 7,
         "coverage": 168,
@@ -746,8 +746,8 @@
       "script": "structure.py",
       "url": null,
       "baseline": "STL and ruptures PELT",
-      "steps": "Generate 384 samples with a known seasonal wave and two jumps. Compare offline STL with a trailing filter. Perturb the future and verify prefix invariance. Match events once within four steps.",
-      "negative": "Full-series decomposition uses future observations. Do not reuse it across a forecasting cutoff.",
+      "steps": "Generate 384 values with a known seasonal wave and two jumps. Compare STL on the full series with a filter that only looks back. Change the future values and check that the backward-looking results stay the same. A detected jump counts if it is within four steps of a real one.",
+      "negative": "Splitting the full series into trend and season uses future values. Don’t use the result as an input to a forecast.",
       "output": {
         "offline_trend_mae": 0.19961,
         "causal_prefix_invariant": true,

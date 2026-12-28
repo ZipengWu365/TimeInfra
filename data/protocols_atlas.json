@@ -115,8 +115,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 28 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 28 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (restaurant, 28 steps, 8 windows) and GIFT-Eval (restaurant/D/short, 30 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -239,8 +239,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 28 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 28 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (hierarchical_sales_1D, 28 steps, 10 windows) and GIFT-Eval (hierarchical_sales/D/short, 30 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -363,8 +363,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 8 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 8 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (hierarchical_sales_1W, 13 steps, 10 windows) and GIFT-Eval (hierarchical_sales/W/short, 8 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -487,8 +487,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 28 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 28 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (solar_1D, 28 steps, 10 windows) and GIFT-Eval (solar/D/short, 30 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -611,8 +611,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 8 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 8 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (solar_1W, 13 steps, 1 windows) and GIFT-Eval (solar/W/short, 8 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -735,8 +735,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (LOOP_SEATTLE_5T, 288 steps, 10 windows) and GIFT-Eval (loop_seattle/5T/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -859,8 +859,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 28 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 28 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (LOOP_SEATTLE_1D, 28 steps, 10 windows) and GIFT-Eval (loop_seattle/D/short, 30 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -983,8 +983,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (LOOP_SEATTLE_1H, 168 steps, 10 windows) and GIFT-Eval (loop_seattle/H/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -1107,8 +1107,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 28 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 28 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (M_DENSE_1D, 28 steps, 10 windows) and GIFT-Eval (m_dense/D/short, 30 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -1231,8 +1231,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (M_DENSE_1H, 168 steps, 10 windows) and GIFT-Eval (m_dense/H/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -1355,8 +1355,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (SZ_TAXI_15T, 96 steps, 10 windows) and GIFT-Eval (sz_taxi/15T/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -1479,8 +1479,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (SZ_TAXI_1H, 168 steps, 2 windows) and GIFT-Eval (sz_taxi/H/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -1603,8 +1603,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 8 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 8 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (ETT_1W, 13 steps, 5 windows) and GIFT-Eval (ett2/W/short, 8 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -1727,8 +1727,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 8 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 8 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (ETT_1W, 13 steps, 5 windows) and GIFT-Eval (ett1/W/short, 8 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -1851,8 +1851,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 28 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 28 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (ETT_1D, 28 steps, 20 windows) and GIFT-Eval (ett2/D/short, 30 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -1975,8 +1975,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 28 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 28 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (ETT_1D, 28 steps, 20 windows) and GIFT-Eval (ett1/D/short, 30 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -2099,8 +2099,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (ETT_1H, 168 steps, 20 windows) and GIFT-Eval (ett2/H/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -2223,8 +2223,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (ETT_1H, 168 steps, 20 windows) and GIFT-Eval (ett1/H/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -2347,8 +2347,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (ETT_15T, 96 steps, 20 windows) and GIFT-Eval (ett1/15T/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -2471,8 +2471,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (ETT_15T, 96 steps, 20 windows) and GIFT-Eval (ett2/15T/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -2595,8 +2595,8 @@
         }
       ]
     },
-    "verdict": "Equal step counts leave frequency, sample identity and test cutoffs unresolved.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 12 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "Both predict 12 steps. Whether the frequency, samples and test cutoffs match is unresolved.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 12 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (hospital, 12 steps, 4 windows) and GIFT-Eval (hospital/M/short, 12 steps) separately. Equal step counts leave frequency, sample identity and test cutoffs unresolved. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -2719,8 +2719,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (jena_weather_10T, 144 steps, 20 windows) and GIFT-Eval (jena_weather/10T/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -2843,8 +2843,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 28 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 28 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (jena_weather_1D, 28 steps, 11 windows) and GIFT-Eval (jena_weather/D/short, 30 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -2967,8 +2967,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 24 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 24 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (jena_weather_1H, 24 steps, 20 windows) and GIFT-Eval (jena_weather/H/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -3091,8 +3091,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 24 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 24 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (bizitobs_l2c_1H, 24 steps, 20 windows) and GIFT-Eval (bizitobs_l2c/H/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",
@@ -3215,8 +3215,8 @@
         }
       ]
     },
-    "verdict": "The horizons differ.",
-    "action": "Keep aggregate results separate. Verify data revisions, targets, origins, information sets and ground truth. With aligned step predictions, rescore the first 48 steps using one loss, denominator and coverage policy. Label this a derived protocol.",
+    "verdict": "They predict a different number of steps.",
+    "action": "Don’t combine the two scores. First check that both use the same data version, target, start dates, inputs and true values. If they do, and you have predictions for each step, rescore the first 48 steps with one error measure, one scaling method and one rule for missing results. Say that this is your own comparison, not an official one.",
     "note": "We reported FEV-Bench (bizitobs_l2c_5T, 288 steps, 20 windows) and GIFT-Eval (bizitobs_l2c/5T/short, 48 steps) separately. The horizons differ. The published metrics use different scoring definitions. A new evaluation on matched windows would require identical targets and a common scoring rule.",
     "additional": [
       "https://github.com/SalesforceAIResearch/gift-eval/blob/de4e3e661b536b47ccb94090b72e76bb5c937b43/src/gift_eval/data.py#L47-L79",

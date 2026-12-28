@@ -27,3 +27,6 @@ credentials.json
 *.parquet
 *.tar.gz
 *.zip
+
+node_modules/
+/deployment-docs/

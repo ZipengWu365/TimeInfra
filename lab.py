@@ -40,7 +40,7 @@ document.querySelector('#result').textContent=count+' / '+fixtures.length+' chec
             name='open_runners/'+r['runner']
             contents[name]=read('recipes/'+name)
     form=''
-    for step,title in enumerate(['Research claim','Preprocessing & inputs','Partition & groups','Baseline & aggregation'],1):
+    for step,title in enumerate(['What you want to test','Preprocessing & inputs','How you split the data','Baseline & scores'],1):
         form+=f'<fieldset><legend>0{step} &nbsp; {e(title)}</legend>'
         for key,item in config['fields'].items():
             if item['step']!=step:
@@ -48,27 +48,27 @@ document.querySelector('#result').textContent=count+' / '+fixtures.length+' chec
             opts=''.join(f'<option value="{e(v)}">{e(n)}</option>' for v,n in item['options'].items())
             form+=f'<label>{e(item["name"])}<select name="{key}">{opts}</select></label>'
         if step==2:
-            for key,n in [('origin_t','Origin time'),('available_at','Feature release')]:
+            for key,n in [('origin_t','Forecast start'),('available_at','Input available from')]:
                 form+=f'<label>{n} · optional UTC<input name="{key}" placeholder="2026-01-01T00:00Z" maxlength="35"></label>'
         if step==4:
             form+='<p id="baseline"></p>'
         form+='</fieldset>'
     markup=f"""<div class="eyebrow">Experiment design</div>
     <h1>Experiment <em>Checker</em></h1>
-    <p>Check a declaration in your browser. No upload, code execution or raw data inspection.</p>
+    <p>Describe your experiment and see what could give a misleading result. Your answers stay in this browser. The checker never opens your data or runs your code.</p>
     <div class="switchbar js-only"><label>Import design <input type="file" id="import" accept=".json"></label>
     <a href="#recipes">Three baseline recipes ↓</a><output id="message"></output></div>
     <div class="workbench lab js-only"><form id="design">{form}</form>
     <aside class="well"><div class="eyebrow">Design review</div><h2 id="diagnosis" role="status"></h2>
-    <div class="buttons"><button class="primary" id="bundle">Export blueprint ↓</button>
+    <div class="buttons"><button class="primary" id="bundle">Download design and code ↓</button>
     <a id="focus-recipe" href="#recipes">View reference ↓</a></div>
-    <small>The exported script uses the fixed reference design. Checks apply to your declaration only.</small>
+    <small>The download includes a script for our reference design, not yours. The checks cover only the answers you gave.</small>
     <div id="findings"></div></aside></div>
-    <div class="well"><div class="eyebrow">Synthetic sensitivity example</div>
+    <div class="well"><div class="eyebrow">Example with made-up numbers</div>
     <h2>What happens when a result is missing?</h2>
-    <p>Relative errors for A are 0.5 and missing. B has 0.6 and 0.6. Coverage is 3/4. Skill equals one minus the geometric mean of relative errors.</p>
-    <table><tr><th>Policy</th><th>A</th><th>B</th><th>Tasks</th></tr><tr><td>Common only</td><td>50%</td><td>40%</td><td>1/2</td></tr>
-    <tr><td>Fill with 1.0</td><td>29.29%</td><td>40%</td><td>2/2 · 1 imputed</td></tr></table></div>
+    <p>Models A and B are each scored on two tasks. A has a relative error of 0.5 on one task and no result on the other. B has 0.6 on both, so three of the four results exist. The table shows skill, which is one minus the geometric mean of the errors. Higher is better.</p>
+    <table><tr><th>Rule</th><th>A</th><th>B</th><th>Tasks</th></tr><tr><td>Use only the shared task</td><td>50%</td><td>40%</td><td>1/2</td></tr>
+    <tr><td>Fill the gap with 1.0</td><td>29.29%</td><td>40%</td><td>2/2 · 1 filled in</td></tr></table></div>
     <div class="eyebrow" id="recipes">Research recipes · reference implementations</div>{cards}"""
     files={'recipes/'+name:text for name,text in contents.items()}
     contents['rules_engine.js']=read('assets/rules_engine.js')

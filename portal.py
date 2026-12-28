@@ -8,6 +8,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from string import Template
 
+from art import week_dots
+import atlas_page
+import atlas_scores
 import guide
 import timeline
 from model_refs import add_pin, validate_signal, validate_routes
@@ -64,44 +67,16 @@ def shell(title,content,scripts=()):
 <main class="wrap sheet" id="main">{content}</main><footer class="wrap"><a href="index.html">TimeInfra</a><a href="#top">Back to top ↑</a></footer></body></html>"""
 
 
-def atlas(records):
-    choices=''
-    pages=''
-    for r in records:
-        key=r['id']
-        goal={'ptb-xl':'patient','human-activity-recognition-using-smartphones':'har','wristharbench':'har','tsdecompose-benchmark':'signal','tsb-ad':'stream'}.get(key)
-        action_link='lab.html#'+goal if goal else ('lab.html#bike' if r['left']!=r['right'] else 'lab.html#recipes')
-        if r.get('application_path'):
-            action_link='applications.html#'+r['application_path']
-        action_label='All wrist EMG tests →' if r.get('application_path') else 'Check a design →'
-        choices+=f'<option value="{key}">{e(r["name"])}</option>'
-        rows=''
-        for label,values in r['fields'].items():
-            cells=''
-            for f in values:
-                url=f['upstream_url_with_commit_and_line']
-                if not url and f['evidence_type']!='unknown':
-                    raise ValueError(key)
-                loc=url.split('#')[-1] if url and '#' in url else 'Source'
-                cells+='<td>'+e(f['value'])+'<small>'+(link(url,loc+' ↗') if url else 'Evidence needed')+(' · '+e(f['evidence_type'].replace('_',' ')) if url else '')+'</small></td>'
-            rows+='<tr><th scope="row">'+e(label)+'</th>'+cells+'</tr>'
-        cols='<th>FEV-Bench</th><th>GIFT-Eval · short</th>' if r['left']!=r['right'] else '<th>Reference</th>'
-        refs=' '.join(link(u,'Horizon '+u.split('#')[-1]+' ↗') for u in r['additional'])
-        mode=' data-section="wrist"' if r.get('application_path') else ''
-        note_label='Sample methods text' if mode else 'Protocol note'
-        action_heading='Example' if key=='meta-gestures' else 'How to compare' if mode else 'Resolution'
-        pages+=f"""<article class="protocol" id="{key}"{mode}><div><div class="eyebrow">{e(r['basis'])}</div><h2>{e(r['name'])}</h2>
-<table><thead><tr><th>Condition</th>{cols}</tr></thead><tbody>{rows}</tbody></table><small>{refs}</small></div>
-<aside><div class="eyebrow">01 · Finding</div><h3>{e(r['verdict'])}</h3>
-<div class="eyebrow">02 · {action_heading}</div><p>{e(r['action'])}</p>
-<div class="eyebrow">03 · {note_label}</div><p class="note">{e(r['note'])}</p>
-<div class="buttons js-only"><button data-copy="md">Copy Markdown</button><button data-copy="tex">Copy LaTeX</button><button data-copy="save">Save note ↓</button></div>
-<a href="{action_link}">{action_label}</a></aside></article>"""
-    return shell('Benchmark Atlas',f"""<div class="eyebrow">Evaluation protocols</div><h1>Benchmark <em>Atlas</em></h1>
-<p id="atlas-overview">26 candidate pairs across FEV and GIFT-Eval short. 25 differ in horizon. Matching names alone cannot establish sample identity.</p>
-<div class="switchbar js-only"><label>Protocol <select id="protocol">{choices}</select></label>
-<a href="#jena_weather-H-short">Jena weather</a><a href="#hospital-M-short">Hospital</a><a href="#multiverse">Multiverse</a><a href="#meta-gestures">Wrist gestures</a>
-<a href="protocols_atlas.json" download>JSON ↓</a><output id="notice"></output></div>{pages}""",['atlas'])
+def day(iso, year=False):
+    d=date.fromisoformat(iso)
+    return f"{d.day} {d:%B}"+(f' {d.year}' if year else '')
+
+
+def span(start, end):
+    a,b=date.fromisoformat(start),date.fromisoformat(end)
+    first=str(a.day) if (a.year,a.month)==(b.year,b.month) else day(start,a.year!=b.year)
+    return first+('–' if first.isdigit() else ' – ')+day(end,True)
+
 
 def weekly(rows,by):
     html=''
@@ -110,7 +85,7 @@ def weekly(rows,by):
         start,end=issue['start'],issue['end']
         if (date.fromisoformat(end)-date.fromisoformat(start)).days!=6:
             raise ValueError('Week range')
-        html+=f'<div class="issue" id="week-{end}"><div class="issue-title"><h2>{start} – {end}</h2><span>{len(releases)} releases · {issue["checked"]} source checks</span></div>'
+        html+=f'<div class="issue" id="week-{end}"><div class="issue-title"><div><h2>{span(start,end)}</h2><span>{len(releases)} releases · {issue["checked"]} source checks</span></div>{week_dots(date.fromisoformat(start),[r["date"] for r in releases])}</div>'
         quiet=[]
         for r in releases:
             if r.get('impact')=='Routine':
@@ -121,9 +96,9 @@ def weekly(rows,by):
                 raise ValueError(key)
             name=by[key]['name']
             release_url=r['notes'] if r.get('source')=='github' else by[key].get('package_url',by[key]['url'])+ver+'/'
-            html+=f"""<article class="release" id="{key}-{ver}"><div><time>{r['date']}</time>
+            html+=f"""<article class="release" id="{key}-{ver}"><div><time datetime="{r['date']}">{day(r['date'])}</time>
 <h3>{link(release_url,name+' '+ver+' ↗')}</h3>{link(r['notes'],'Release notes ↗')}</div>
-<div><div class="eyebrow">{e(publishing.topic(by[key]))} · {e(r.get('impact','Review'))} · {e(r['parameter'])}</div>
+<div><div class="tags"><span>{e(publishing.topic(by[key]))}</span><span{' class="alert"' if r.get('impact','').startswith('Recheck') else ''}>{e(r.get('impact','Review'))}</span><code>{e(r['parameter'])}</code></div>
 <h4>{e(r['title'])}</h4><p>{e(r['change'])}</p><p class="action-note"><b>Try this</b> {e(r['check'])}</p></div></article>"""
         if quiet:
             html+='<details><summary>Routine updates</summary>'+''.join(link(r['notes'],r['id']+' '+r['version']) for r in quiet)+'</details>'
@@ -236,17 +211,19 @@ def render(community=False):
         if not re.fullmatch(r'[a-z0-9_]+\.py',r['script']) or r['id'] not in config['presets']:
             raise ValueError('Invalid recipe reference')
 
-    assets='Sphere.svg Sphere-Small.svg Sphere-Live.svg home.css portal.css stack.css site.css tools.css timeline.css home.js portal.js stack.js tools.js lab.js rules_engine.js correction.js atlas.js'.split()
+    assets='Sphere.svg Sphere-Small.svg Sphere-Live.svg home.css portal.css stack.css site.css tools.css timeline.css landing.css atlas.css home.js portal.js stack.js tools.js lab.js rules_engine.js correction.js atlas.js'.split()
     if not community:assets.extend(['examples.js','app.js','echo.svg','de.svg','neuro.svg'])
     files={name:read('assets/'+name) for name in assets}
     if not community:files['explore.html']=read('explore.template.html')
     home=timeline.home(data,by,read('home.template.html'),community)
     registry={k:v for k,v in data.items() if k!='guide'}
-    registry['pairs']={p['id']:[v['value'].split()[0] for v in p['fields']['Horizon']] for p in protocols if p['left']=='fev'}
+    scores=atlas_scores.build(json.loads(read('data/atlas_boards.json')),by,
+                              json.loads(read('data/atlas_models.json')))
     files.update({'index.html':home,'resources.html':timeline.directory(by,read('resources.template.html')),
                   'tools.html':guide.render(catalog,home,read('tools.template.html'),by),
                   'weekly.html':weekly(issues,by),'weekly.atom':publishing.feed(issues,by),
-                  'registry.js':'window.TI = '+js(registry)+';\n','atlas.html':atlas(protocols),
+                  'registry.js':'window.TI = '+js(registry)+';\n','atlas.html':atlas_page.render(protocols,by,shell,scores),
+                  'atlas_scores.js':'window.ATLAS = '+js(scores)+';\n',
                   'protocols_atlas.json':js(protocols)+'\n','catalog_v3.json':js(data)+'\n',
                   'blueprints_recipes.json':read('data/blueprints_recipes.json')})
     for category in timeline.CATEGORIES:
@@ -262,7 +239,11 @@ def render(community=False):
         if not key.endswith('.html'):continue
         v=re.sub('<header>.*?</header>',lambda m:timeline.nav(key,data),v,flags=re.S)
         v=v.replace('</head>','<link rel="stylesheet" href="stack.css"><link rel="stylesheet" href="timeline.css"><script defer src="stack.js"></script></head>')
-        links='<div class="wrap utility"><a href="tools.html">Tool guide</a><a href="lab.html">Experiment checker</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a></div>'
+        links='<div class="wrap utility"><a href="tools.html">Tool guide</a><a href="lab.html">Experiment checker</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div>'
+        if key=='index.html':
+            v=v.replace('</head>','<link rel="stylesheet" href="landing.css"></head>')
+        if key=='atlas.html':
+            v=v.replace('</head>','<link rel="stylesheet" href="atlas.css"></head>')
         files[key]=v.replace('</body>',links+'</body>')
     return files
 

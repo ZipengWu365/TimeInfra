@@ -1,9 +1,13 @@
 'use strict'
 const $=id=>document.getElementById(id)
 const all=(selector,el=document)=>Array.from(el.querySelectorAll(selector))
-const {resources,tasks,applications,pairs}=window.TI
+const {resources,tasks,applications}=window.TI
 const catalog=new Map(resources.map(r=>[r.id,r]))
 const models=new Map(resources.filter(r=>r.type==='model').map(r=>[r.id,r]))
+const trainingPairs=[...models.values()].filter(r=>r.training_peer&&r.training_data==='Real and synthetic data')
+  .sort((a,b)=>a.stored-b.stored)
+const pairHref=r=>'#type=model&q=Chronos-3&compare='+r.id+','+r.training_peer
+const isTrainingPair=rows=>rows.length===2&&rows[0].training_peer===rows[1].id
 const labels={model:'Models',software:'Architectures & tools',benchmark:'Benchmarks',dataset:'Datasets & collections',all:'All groups'}
 const paths={...tasks,...applications}
 const hub=!!$('types')
@@ -68,15 +72,38 @@ const sortLists=order=>{
     const sorted=Array.from(list.children).sort((a,b)=>a.dataset.date.localeCompare(b.dataset.date)*(order==='desc'?-1:1))
     list.append(...sorted)
     for(const container of all('.variants',list)){
-      const sortedVersions=all('.variant',container).sort((a,b)=>catalog.get(a.dataset.entry).release_date.localeCompare(catalog.get(b.dataset.entry).release_date)*(order==='desc'?-1:1))
+      const lead=catalog.get(container.closest('.resource').dataset.entry)
+      const date=v=>v.dataset.pairDate||catalog.get(v.dataset.entry).release_date
+      const sortedVersions=all('.variant',container).sort((a,b)=>{
+        if(a.dataset.entry===lead.training_peer)return -1
+        if(b.dataset.entry===lead.training_peer)return 1
+        return date(a).localeCompare(date(b))*(order==='desc'?-1:1)
+      })
       container.append(...sortedVersions)
     }
   }
 }
 for(const btn of all('[data-sort]'))btn.onclick=()=>{
   sortLists(btn.dataset.sort)
+  markYears()
   if(hub)save()
 }
+
+// Label the first visible entry of each year and end the rail at the visible entries.
+function markYears(){
+  for(const list of all('.records')){
+    let year=''
+    const rows=[...list.children].filter(row=>!row.hidden)
+    for(const row of rows){
+      row.classList.toggle('first',row===rows[0])
+      row.classList.toggle('last',row===rows.at(-1))
+      const next=row.dataset.date.slice(0,4)
+      row.classList.toggle('turn',next!==year)
+      year=next
+    }
+  }
+}
+const dots=all('[data-dot]')
 
 function viewPath() {
   const paths=all('.path')
@@ -129,6 +156,7 @@ function viewPath() {
     if(fold)fold.open=Boolean(signal&&!row.hidden&&fold.querySelectorAll('.variant').length<=2)
   }
   for(const group of all('.general-models',active))group.hidden=Boolean(signal)
+  markYears()
   const title=active.querySelector('h1').textContent
   const prefix=benchmark?benchmark.name+' benchmarks · ':signal?signals[signal].name+' models · ':''
   document.title=prefix+title+' · TimeInfra'
@@ -137,16 +165,6 @@ function viewPath() {
   for(const a of all('.dropdown a'))if(a.hash==='#'+active.id)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
 }
-if($('pair')){
-  $('pair').onchange=()=>{
-    const id=$('pair').value
-    const [a,b]=pairs[id]
-    $('pair-link').href='atlas.html#'+id
-    $('pair-note').textContent=a+' vs '+b+' steps · SQL vs CRPS proxy'+(a===b?' · check sample identity':'')
-  }
-  $('pair').onchange()
-}
-
 function element(name,text){
   const el=document.createElement(name)
   if(text!==undefined)el.textContent=text
@@ -159,6 +177,7 @@ function link(href,text){
 }
 function compareTable(box){
   const data=selected.map(id=>models.get(id))
+  const paired=isTrainingPair(data)
   const rows=[
    ['Family',r=>r.family],['Organisation',r=>r.org],['Date',r=>r.release_date+' · '+r.date_basis],
    ['Access',r=>r.access],['Size',r=>r.reported],['Context',r=>r.context_note],
@@ -189,12 +208,20 @@ function compareTable(box){
     const rank=([name])=>priority.includes(name)?priority.indexOf(name):priority.length
     rows.sort((a,b)=>rank(a)-rank(b))
   }else if(data.some(r=>r.sampling))rows.splice(6,0,['Sampling',r=>r.sampling||'—'])
+  if(data.some(r=>r.training_data)){
+    rows.unshift(['Training data',r=>r.training_source?link(r.training_source,r.training_data+' ↗'):'—'])
+  }
+  if(paired){
+    rows.splice(1,0,...[['FEV-Bench · SQL','fev_sql'],['GIFT-Eval · WQL','gift_wql'],['TIME · WQL','time_wql']]
+      .map(([name,key])=>[name,r=>r.reported_skill[key].toFixed(1)+'%']))
+    if(!data.some(r=>r.runner))rows.splice(rows.findIndex(([key])=>key==='Draft runner'))
+  }
   const heading=element('div'), close=element('button','Close ×')
   heading.className='compare-head'
   close.className='text-btn'
   close.id='close'
   close.onclick=()=>{opened=false;save();renderSelection();$('compare').focus()}
-  heading.append(element('h2','Model comparison'),close)
+  heading.append(element('h2',paired?'Chronos-3 vs. Chronos-3-Synth':'Model comparison'),close)
   const wrap=element('div'), table=element('table')
   wrap.className=specialized?'scroll-table portal signal-table':'scroll-table'
   wrap.setAttribute('aria-label','Comparison by version')
@@ -213,7 +240,26 @@ function compareTable(box){
     }
   }
   wrap.append(table)
-  box.replaceChildren(heading,wrap)
+  box.replaceChildren(heading)
+  if(paired){
+    const sizes=element('div')
+    sizes.className='training-sizes'
+    sizes.setAttribute('role','group')
+    sizes.setAttribute('aria-label','Compare the same model size')
+    for(const r of trainingPairs.filter(r=>r.family===data[0].family)){
+      const a=link(pairHref(r),r.name.split(' ').at(-1)+' · '+r.reported)
+      a.className='compare-training'
+      if(selected.includes(r.id))a.setAttribute('aria-current','true')
+      sizes.append(a)
+    }
+    const note=element('p')
+    note.className='training-note'
+    note.append(link(data[0].reported_skill.source,'Amazon’s reported scores ↗'),
+      ' show how much each model reduces forecast error compared with repeating the last season. Higher is better. Compare scores within each row.')
+    wrap.classList.add('portal','training-table')
+    box.append(sizes,note)
+  }
+  box.append(wrap)
 }
 function renderSelection(){
   if(selected.length<2)opened=false
@@ -277,7 +323,7 @@ function render(){
   const querySignal=signalQuery(term)
   // A named specialist edition wins over mentions in another edition's advice.
   const edition=term&&[...models.values()].find(r=>
-    (r.benchmark_id&&r.id===raw)||(r.signals&&normal(r.name)===term&&normal(r.family)!==term))
+    (r.benchmark_id&&r.id===raw)||((r.signals||r.training_peer)&&normal(r.name)===term&&normal(r.family)!==term))
   const score=new Map(resources.map(r=>[r.id,edition&&r.type==='model'&&edition!==r?0:relevance(r,term,raw,querySignal)]))
   const matches=resources.filter(r=>score.get(r.id)&&(!topic||r.tasks.includes(topic)||r.applications.includes(topic)||r.signals?.includes(topic)||r.benchmark_signal===topic))
   const found=new Set(matches.filter(r=>(!licence||(r.license||'').split(' OR ').includes(licence)||r.license===licence)&&(!access||r.access===access)).map(r=>r.id))
@@ -289,6 +335,13 @@ function render(){
   const route=signals[picked]
   intro.textContent=route?.featured?'Compare hand pose models →':route?'Compare '+route.name+' models →':intro.dataset.defaultText
   intro.setAttribute('href',route?'#type=model&topic='+picked+'&compare='+route.compare.join(','):intro.dataset.defaultLink)
+  const comparable=term&&!route&&['model','all'].includes(type)
+    ?trainingPairs.filter(r=>found.has(r.id)||found.has(r.training_peer)):[]
+  if(comparable.length&&matches.every(r=>r.type!=='model'||r.training_peer)){
+    const r=comparable.find(r=>r.main)||comparable[0]
+    intro.textContent='Compare Chronos-3 and Synth · '+r.reported+' →'
+    intro.setAttribute('href',pairHref(r))
+  }
   intro.hidden=Boolean((route?.featured&&!['model','all'].includes(type))||!route&&(track||topic==='healthcare'||topic==='wearables'||isHAR(term)||
     (term&&matches.some(r=>r.signals||r.walkthrough)&&!matches.some(r=>r.type==='model'&&!r.signals&&!r.walkthrough))))
   $('model-searches').hidden=Boolean(term||topic||licence||access||!['model','all'].includes(type))
@@ -357,6 +410,8 @@ function render(){
       section.dataset.rank=sorted[0]?.dataset.rank||0
     }else section.dataset.rank=0
   }
+  markYears()
+  for(const dot of dots)dot.classList.toggle('off',!found.has(dot.dataset.dot))
   const groups=all('.hub-group')
   const order=['model','software','benchmark','dataset']
   groups.sort((a,b)=>b.dataset.rank-a.dataset.rank||order.indexOf(a.dataset.kind)-order.indexOf(b.dataset.kind))
@@ -422,19 +477,21 @@ if(hub){
   const intro=$('model-intro').querySelector('a')
   intro.dataset.defaultText=intro.textContent
   intro.dataset.defaultLink=intro.getAttribute('href')
-  intro.onclick=e=>{
-    if(e.ctrlKey||e.metaKey||e.shiftKey)return
+  document.addEventListener('click',e=>{
+    const action=e.target.closest('#model-intro a,a.compare-training')
+    if(!action||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return
     e.preventDefault()
-    history.pushState(null,'',e.currentTarget.hash)
+    history.pushState(null,'',action.hash)
     readState()
+    $('comparison').focus({preventScroll:true})
     $('comparison').scrollIntoView()
-  }
+  })
 }
 window.addEventListener('hashchange',readState)
 window.addEventListener('load',()=>{
   if(!hub)requestAnimationFrame(()=>{
     if($(location.hash.slice(1))?.matches('.path,.signal-guide'))window.scrollTo(0,0)
   })
-  if(hub&&opened&&selected.some(id=>models.get(id).signals))$('comparison').scrollIntoView()
+  if(hub&&opened&&(selected.some(id=>models.get(id).signals)||isTrainingPair(selected.map(id=>models.get(id)))))$('comparison').scrollIntoView()
 })
 readState()

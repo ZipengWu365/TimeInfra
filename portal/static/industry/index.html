@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industry Quant Live · Forecasting arena</title>
+<style>
+:root{--ink:#18283e;--dim:#536580;--line:#d9e1ea;--blue:#096652;--sea:#096652;--paper:#f7f9fc}
+*{box-sizing:border-box}body{color:var(--ink);margin:0;background:var(--paper);font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+main,footer,.head{max-width:1120px;margin:auto;padding-inline:30px}.head,nav,.row,.brand,.split{display:flex;align-items:center;justify-content:space-between;gap:14px}.head{min-height:76px}.brand{font-weight:740;letter-spacing:-.7px;font-size:20px;gap:11px}.brand svg{width:34px}
+button,input,select,.action{cursor:pointer;font:inherit;color:inherit;max-width:100%}select,button,.action{border:1px solid transparent;border-radius:7px;padding:9px 15px;font-size:14px;font-weight:580;background:transparent}nav button[aria-current=true],button:hover{color:var(--blue);background:#edf2ff}nav{gap:4px}
+button.blue,.action{background:var(--blue);color:white;display:inline-block}button.blue:hover,.action:hover{background:#183e99}button:focus-visible,select:focus-visible,.action:focus-within{outline:3px solid #e3a238;outline-offset:3px}select{background:white;border-color:#ccd6e5}
+.hero{padding:43px 0 19px}.micro,th,.code,code{font:600 11px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}.code,code{font-size:13px;text-transform:none;letter-spacing:0}
+.flag{color:var(--sea);display:flex;gap:8px;align-items:center}.flag:before{content:"";height:7px;width:7px;background:#149478;border-radius:100%}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.052em;line-height:1.1;margin:12px 0}h2{font-size:23px;letter-spacing:-.65px}h3{font-size:17px;letter-spacing:-.35px}p{color:var(--dim);max-width:760px;margin:7px 0}.muted{font-size:13px;color:var(--dim)}
+.panel{border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden;margin:15px 0 28px}.pad{padding:23px 26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.time{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:22px;padding:20px 0 4px}.time div+div{padding-left:24px;border-left:1px solid var(--line)}.time b{display:block;font-size:28px;letter-spacing:-1px;line-height:1.25;font-variant-numeric:tabular-nums}.time .lock{color:#ae4d16}
+.switch{display:inline-flex;border-radius:9px;padding:4px;gap:4px;background:#eff3fa}.switch button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 3px #192e5820}
+.strip{background:#102c55;color:white;padding:24px 26px 22px}.strip .micro,.strip .muted{color:#bdcde9}.strip .row{align-items:baseline}.strip select{background:#203e67;color:white;border-color:#597494}
+#bars{display:grid;grid-template-columns:repeat(96,1fr);gap:2px;margin:20px 0 6px}#bars i{display:block;height:30px;border-radius:2px;background:#3a567d}#bars i.hot{background:#7ce5c6}#bars i:nth-child(4n+1){margin-left:1px}
+.ticks{display:flex;justify-content:space-between;color:#c9d9ee;font:12px ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid #e8edf5;padding:16px 24px}tr:last-child td{border-bottom:0}nav{flex-wrap:wrap}th{background:#f2f5fa;padding-block:11px}td:last-child,th:last-child{text-align:right}td:first-child{font-weight:620}td:nth-child(2){color:var(--dim)}.tabs{flex-wrap:wrap}.row{flex-wrap:wrap}#work{min-height:350px}
+article{padding:17px 0;border-bottom:1px solid var(--line)}article:last-child{border-bottom:none}.scroll{overflow-x:auto}.notice{background:#eaf1ff;border-radius:8px;padding:16px 19px;color:#244b93;margin-top:17px}
+pre{background:#102c55;color:#dbe9ff;padding:20px;border-radius:8px;white-space:pre-wrap;font:13px/1.65 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}footer{font-size:12px;color:var(--dim);padding-block:10px 32px}#fields{overflow-wrap:anywhere}a{color:var(--blue)}
+@media(max-width:760px){.head,main,footer{padding-inline:16px}nav#nav button{padding-inline:5px}.head{align-items:stretch;padding-block:17px 9px;display:block}nav{margin-top:14px}.brand{justify-content:flex-start}button,nav button,.action,select{padding:9px 8px;font-size:13px}.hero{padding:25px 0 8px}.hero p{font-size:14px}.hero .code{display:none}.pad,.strip{padding:17px 14px}.time div+div{padding-left:10px}.time b{font-size:22px}.time{padding-top:15px;margin-top:16px}.time .muted{font-size:11px}.micro,th{font-size:10px}.grid{display:block}.split{align-items:flex-start;flex-direction:column}h2{font-size:20px}th,td{padding:12px 10px;font-size:12px}.row{gap:10px}#bars{gap:1px}#bars i{height:24px}.ticks{font-size:10px}.main-table th:nth-child(2),.main-table td:nth-child(2){display:none}.switch{width:100%}.switch button{flex:1}.panel{margin-bottom:20px}.strip .row{align-items:center}.strip select{font-size:12px}}
+</style></head>
+<body><div style="background:#102b40;padding:10px 5%;font-size:14px"><a style="color:#a1f6de;text-decoration:none" href="../">← TimeInfra &nbsp; / &nbsp; Forecast playground</a></div>
+<header><div class="head"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#183f98"/><path d="M6 23L13 13L22 20L30 8" fill="none" stroke="#8bffce" stroke-width="3"/><path d="M6 28L14 21L22 27L30 18" fill="none" stroke="white" stroke-width="3"/></svg>Industry Quant Live</div>
+<nav id="nav" aria-label="Arena"></nav></div></header>
+<main><div class="hero"><div class="row"><span class="flag micro" id="mode">Schedule preview · Private pilot</span><span class="code">Season 02 &nbsp; / &nbsp; UTC</span></div><h1 id="title"></h1><p id="sub"></p></div><div id="work"></div></main>
+<footer>Industry Quant Live · Academic benchmark · Practice only<br>Participants source their own authorized inputs. Raw observations and model forecasts stay private.</footer>
+<script>
+const el=id=>document.getElementById(id);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const at=t=>new Date(t*1000).toISOString().slice(5,16).replace('T',' ');
+const products=[
+['Spot & futures','OHLC, volume, trades, turnover and taker activity','15 min','96'],
+['Market dynamics','Volatility, correlation, lead, volume and trade shares, buy imbalance','Window','5'],
+['BTC options','50Δ implied volatility, 25Δ risk reversal and butterfly','12 h','2'],
+['GB power','Sell price, buy price and net imbalance volume','30 min','48'],
+['EUR reference rates','One ECB observation per currency on TARGET working days','Daily','1']];
+const menu=['Challenges','Schedule','Practice'];
+let rounds=[],active=0,hour=0,board=null;
+function table(keys,rows,style=''){
+  return '<div class="scroll"><table class="'+style+'"><thead><tr>'+keys.map(x=>'<th>'+safe(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+safe(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function intro(a,b){el('title').textContent=a;el('sub').textContent=b}
+function schedule(){
+ intro('One submission, 24 hours ahead.','Forecast 96 quarter-hour bars in one batch. Two rounds per day give each model 14 submission opportunities a week.');
+ el('work').innerHTML=`<section class="panel"><div class="pad">
+ <div class="split"><h2>Round schedule <span class="micro"> &nbsp; UTC</span></h2>
+ <div class="switch" aria-label="Target start">${[0,12].map(h=>'<button aria-pressed="'+(hour===h)+'" data-hour="'+h+'">'+(h?'12:00':'00:00')+' start</button>').join('')}</div></div>
+ <div class="time"><div><span class="micro">Inputs close</span><b>${hour?'11:00':'23:00'}</b><span class="muted">${hour?'Same day':'Previous day'}</span></div>
+ <div><span class="micro">Submit by</span><b class="lock">${hour?'11:45':'23:45'}</b><span class="muted">15 min buffer</span></div>
+ <div><span class="micro">Start time</span><b>${hour?'12:00':'00:00'}</b><span class="muted">Runs for 24 h</span></div></div></div>
+ <div class="strip"><div class="row"><h3 id="count"></h3>
+ <select aria-label="Scoring window" id="horizon"><option value="24">Full 24 hours</option><option value="3">First 3 hours</option><option value="6">First 6 hours</option><option value="12">First 12 hours</option><option value="late">Last 12 hours</option></select></div>
+ <div id="bars" aria-hidden="true"></div><div class="ticks">${[0,6,12,18,24].map(h=>'<span>+'+h+'h</span>').join('')}</div></div></section>
+ <div class="row"><h2>Forecasting challenges</h2><button class="blue" id="enter">Get a template ↗</button></div>
+ <section class="panel">${table(['Track','What to forecast','Interval','Rows'],products,'main-table')}</section>
+ <p class="muted">Each horizon has a separate score. Power and FX run at 00:00 UTC only. Option snapshots are measured 12 and 24 hours from the input reference time.</p>`;
+ function paint(){
+   const h=el('horizon').value, a=h==='late'?48:0, b=h==='late'?96:Number(h)*4;
+   el('count').textContent=(b-a)+' of 96 bars scored';
+   el('bars').innerHTML=Array.from({length:96},(_,i)=>'<i class="'+(i>=a&&i<b?'hot':'')+'"></i>').join('');
+ }
+ el('horizon').onchange=paint;paint();
+ document.querySelectorAll('[data-hour]').forEach(b=>b.onclick=()=>{hour=+b.dataset.hour;schedule()});
+ el('enter').onclick=()=>show(2);
+}
+function list(){
+ intro('Rounds','The full request must arrive before the cutoff. Identical retries return the original receipt.');
+ el('work').innerHTML=rounds.length?'<div class="panel">'+table(['Start UTC','Cutoff UTC','Tasks scored','Status'],rounds.map(r=>[at(r.start),at(r.cutoff),r.done+' / '+Object.keys(r.schema).length,r.status]))+'</div>':
+ '<div class="panel pad"><h2>Daily schedule</h2><p>The pilot runs privately. This preview shows the planned schedule.</p>'+table(['Target UTC','Cutoff UTC','End UTC'],[['00:00','23:45 prior day','00:00 next day'],['12:00','11:45 same day','12:00 next day']])+'</div>';
+}
+function enter(){
+ const r=rounds.find(x=>x.status==='open'&&Date.now()<x.cutoff*1000);
+ const schema=r?r.schema:{'spot.BTCUSDT':{rows:96,step:900,columns:'open high low close volume trades quote_volume taker_base taker_quote'.split(' ')},
+ 'quant.BTCUSDT':{rows:5,windows:['3h','6h','12h','24h','12-24h'],columns:'spot_rv_bp perp_rv_bp correlation spot_lead spot_volume_share spot_trade_share spot_buy_imbalance perp_buy_imbalance'.split(' ')}};
+ intro('Practice a submission','Download an empty JSON template and fill in the forecast values locally. The pilot is invitation only. This page accepts no submissions.');
+ el('work').innerHTML=`<section class="panel pad"><div class="row"><h2>${r?'Current round':'Practice template'}</h2><select id="choice" aria-label="Choose task">${Object.keys(schema).map(x=>'<option>'+safe(x)+'</option>').join('')}</select></div>
+ <article><h3 id="shape"></h3><p class="code" id="fields"></p><p id="windows"></p><button class="blue" id="download">Download JSON</button></article>
+ <div class="notice">${r?'Deadline '+safe(at(r.cutoff))+' UTC.':'No open round loaded. Practice files cannot enter the ranking.'}</div></section>`;
+ function fill(){
+  const key=el('choice').value,c=schema[key];
+  el('shape').textContent=c.rows+' rows × '+c.columns.length+' fields';
+  el('fields').textContent=c.columns.join('  ·  ');
+  el('windows').textContent=c.windows?'Row order • '+c.windows.join(' / '):c.offsets?'Two snapshots at +12h and +24h from the input reference time.':c.step?'Rows in chronological order every '+c.step/60+' minutes.':'One observation per currency.';
+  el('download').onclick=()=>{
+   const payload={id:r?r.id:'practice',forecast:{[key]:Array.from({length:c.rows},()=>Array(c.columns.length).fill(null))}};
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));
+   a.download='IQL-'+key+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  };
+ }
+ el('choice').onchange=fill;fill();
+}
+function show(i){
+ active=i;el('nav').innerHTML=menu.map((x,j)=>'<button aria-current="'+(i===j)+'">'+x+'</button>').join('');
+ [...el('nav').children].forEach((b,j)=>b.onclick=()=>show(j));[schedule,list,enter][i]();
+}
+show(0);
+</script></body></html>

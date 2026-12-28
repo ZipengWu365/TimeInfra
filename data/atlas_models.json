@@ -1,0 +1,204 @@
+{
+ "checked": "2026-12-23",
+ "source": "Hugging Face model pages",
+ "models": {
+  "abel-lab/Simons-178M": {
+   "revision": "53a9a1c8459edbde6ef32471ddbe5a99cee7ad55",
+   "size": "178M",
+   "licence": "OpenMDW 1.1",
+   "weights": true
+  },
+  "abel-lab/Simons-25M": {
+   "revision": "fe2d94f7c609d98a42a599f72a4456c040e79eee",
+   "size": "25.1M",
+   "licence": "OpenMDW 1.1",
+   "weights": true
+  },
+  "abel-lab/Simons-297M": {
+   "revision": "0a888f99c999740f85e6437915b0a5055eb99ed7",
+   "size": "297M",
+   "licence": "OpenMDW 1.1",
+   "weights": true
+  },
+  "abel-lab/Simons-60M": {
+   "revision": "ec5fb70bf0b620f3666af9d782ade484b6da2051",
+   "size": "60.3M",
+   "licence": "OpenMDW 1.1",
+   "weights": true
+  },
+  "anishsaha/iAmTime-base-forecast": {
+   "revision": "05d3b6f2469945e4da13a5f6d831ce9f9102077e",
+   "size": "302M",
+   "licence": "Apache 2.0",
+   "weights": true
+  },
+  "autogluon/pathfm-125m": {
+   "revision": "18038c93c5188de3323c036c902821102d9e4179",
+   "size": "125M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "autogluon/pathfm-300m": {
+   "revision": "7a365c501033584acae524dc5fb7331306cf7156",
+   "size": "295M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "bytedance-research/Timer-S1": {
+   "revision": "8911430cc7f32add5c8913afe12e3b05742f5bb2",
+   "size": "8.3B",
+   "licence": "Apache 2.0",
+   "weights": true
+  },
+  "ContinuousIntelligence/ci-proto": {
+   "revision": "6e348e9dfa343723b655ca892d1d495598b30409",
+   "size": "",
+   "licence": "Own licence, commercial use allowed",
+   "weights": true
+  },
+  "DecisionIntelligence/QiYao-M": {
+   "revision": "375b87506ca19aa05360a28cf63abb5085e1dafb",
+   "size": "",
+   "licence": "MIT",
+   "weights": false
+  },
+  "FlowVortex/LiteSpecFormer-1.0-36M": {
+   "revision": "835f401045d4f80fffc90678b762d3ea80a6b94a",
+   "size": "36.7M",
+   "licence": "Apache 2.0",
+   "weights": true
+  },
+  "h2oai/timeh2o-v1": {
+   "revision": "3d7b0af511437aa57eb234db77d7be336731f430",
+   "size": "109M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "h2oai/timeh2o-v1-tiny": {
+   "revision": "ea88a7837310518fe04f1a9984331d1013a5e7d4",
+   "size": "5.8M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "hitachi-nlp/citras-fm": {
+   "revision": "8633940936e1a401aa9d97d92cc0784fd6129ca6",
+   "size": "7.2M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "ibm-research/patchtst-fm-r1": {
+   "revision": "67dc5f9a1d26bbc782b3ac45bcdb899ce957e681",
+   "size": "258M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "Lefei/VisionTSpp": {
+   "revision": "8e0e8e578b5616e055afdc2cf3e6a1d022b32546",
+   "size": "",
+   "licence": "MIT",
+   "weights": true
+  },
+  "mistralai/Timestral-123M": {
+   "revision": "5a147287addda85f6acd8da3fb8858fe9af7e8f7",
+   "size": "123M",
+   "licence": "Free below $20M monthly revenue",
+   "weights": true
+  },
+  "mistralai/Timestral-209M": {
+   "revision": "9874d252ab0aae16f7f7c999f98f98d6ad7d8365",
+   "size": "209M",
+   "licence": "Free below $20M monthly revenue",
+   "weights": true
+  },
+  "mistralai/Timestral-28M": {
+   "revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+   "size": "27.8M",
+   "licence": "Free below $20M monthly revenue",
+   "weights": true
+  },
+  "mistralai/Timestral-5M": {
+   "revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f",
+   "size": "5.2M",
+   "licence": "Free below $20M monthly revenue",
+   "weights": true
+  },
+  "mldi-lab/Kairos_23m": {
+   "revision": "5123edcc9d6ee6f495bef78ec9fb63bb00ce878d",
+   "size": "23M",
+   "licence": "Apache 2.0",
+   "weights": true
+  },
+  "paris-noah/Tabby": {
+   "revision": "6c6034321b3c811e24c8729fb6e274dded68fa31",
+   "size": "147M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "paris-noah/Tabby-Pretrain": {
+   "revision": "b26c277bf96087712ea3ae65740947ffe276ae61",
+   "size": "146M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "Prior-Labs/TabPFN-v2-reg": {
+   "revision": "02a44705ff7790b50cded404bc59adb94da456a1",
+   "size": "",
+   "licence": "Own licence",
+   "weights": true
+  },
+  "Prior-Labs/tabpfn_3": {
+   "revision": "24a16a89d245878b846555110985634aa2e656d7",
+   "size": "",
+   "licence": "Own licence",
+   "weights": true
+  },
+  "Tafsut-FM/tafsut-fev": {
+   "revision": "176b961ecd09407e723a5ed4f5c4a29cc45f2c74",
+   "size": "103M",
+   "licence": "MIT",
+   "weights": true
+  },
+  "taharnbl/TS-ICL": {
+   "revision": "b0d7120547010c4d5f8ac1a4dc0217575dad0ba7",
+   "size": "",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "theforecastingcompany/t0-beta": {
+   "revision": "941e522547ec63f0f2aad57089fa0f5b8498bdf8",
+   "size": "256M",
+   "licence": "Apache 2.0",
+   "weights": true
+  },
+  "theforecastingcompany/t0-gamma": {
+   "revision": "fef67abad3eed4f227c7b536a6e8ee4e9ab1080d",
+   "size": "256M",
+   "licence": "Apache 2.0",
+   "weights": true
+  },
+  "tomcupr/Zitra-Core-3.5": {
+   "revision": "08916dc99abaca2e96d09dcedc99a242bfe6d584",
+   "size": "256M",
+   "licence": "Apache 2.0",
+   "weights": true
+  },
+  "tomcupr/Zitra-Titan-3.5": {
+   "revision": "7d55973c215958d8423292f304938f21f48f0cdf",
+   "size": "3.5B",
+   "licence": "Apache 2.0",
+   "weights": true
+  },
+  "yhatlabs/ChakraTS-OS-10M": {
+   "revision": "f2ccd2b4c4bfacb53799799402a2751d0731ec30",
+   "size": "10.6M",
+   "licence": "Non-commercial",
+   "weights": true
+  },
+  "ztxtech/fracast-0": {
+   "revision": "661413d561cf6ad60b8304e789f3fabc75a3b936",
+   "size": "85K",
+   "licence": "Apache 2.0",
+   "weights": true
+  }
+ }
+}

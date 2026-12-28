@@ -59,6 +59,7 @@ with sync_playwright() as engine:
             page.wait_for_selector('#'+url.split('#')[1]+':visible')
     routes=[cat+'.html#'+key for cat in ('tasks','applications') for key in data[cat]]
     paths=sorted(p.name for p in site.glob('*.html'))+routes+['resources.html#type=model&compare=chronos-2,timesfm-2-5-200m,moirai-2-0-small','resources.html#type=software','resources.html#type=dataset','resources.html#type=benchmark']
+    paths.append('resources.html#type=model&q=Chronos-3&compare=chronos-3-base,chronos-3-synth-base')
     for width in [320,390,768,1280,1440,1728,1920]:
         page.set_viewport_size({'width':width,'height':940})
         for file in paths:
@@ -67,7 +68,7 @@ with sync_playwright() as engine:
             scan(page)
             if width==1440 and file.split('.')[0] in ['index','atlas','lab','resources','weekly','applications','tasks']:
                 if '#' not in file:capture(file[:-5])
-                elif 'compare=' in file:capture('compare')
+                elif 'compare=' in file:capture('compare-training' if 'synth' in file else 'compare')
     print('Views',len(paths)*7,errors[:5])
     if (site/'explore.html').is_file():
         projects = [
@@ -152,11 +153,8 @@ with sync_playwright() as engine:
         chronological(sel,True)
         scan(page)
     go('tasks.html#forecasting')
-    assert page.locator('#pair option').count()==26
-    page.select_option('#pair','hospital-M-short')
-    assert '12 vs 12' in page.inner_text('#pair-note')
-    page.click('#pair-link')
-    page.wait_for_selector('#hospital-M-short:visible')
+    page.click('.inline-atlas a[href="atlas.html"]')
+    page.wait_for_selector('#picker')
     go('tasks.html#forecasting')
     for family in ('chronos-3-base','timesfm-3-0'):
         page.click('#forecasting .resource[data-entry="'+family+'"] .variants > summary')
@@ -167,7 +165,7 @@ with sync_playwright() as engine:
     scan(page)
     go('resources.html')
     page.wait_for_selector('[data-kind=model]:visible')
-    assert page.locator('.resource[data-entry="chronos-3-base"] .variant').count()==16
+    assert page.locator('.resource[data-entry="chronos-3-base"] .variant').count()==21
     assert page.locator('.variant:visible').count()==0
     for term,expected in [('UCI HAR','human-activity-recognition-using-smartphones'),('patient','ptb-xl'),('DTW','tslearn'),('STL','statsmodels'),('FEV','fev'),('rolling origin','sktime'),('group split','ptb-xl'),('TSLib','time-series-library'),('Energy-Arena','energy-arena'),('MANTIS','mantis-v2'),('PyPOTS','pypots'),('Chronos-2','chronos-2'),('Chronos-T5 Tiny','chronos-t5-tiny')]:
         page.fill('#query',term)
@@ -175,9 +173,14 @@ with sync_playwright() as engine:
         scan(page)
     def result_ids():
         return set(page.locator('.resource h4:visible').evaluate_all("nodes=>nodes.map(h=>h.closest('[data-entry]').dataset.entry)"))
-    gen3={'chronos-3-'+s for s in ('tiny','mini','small','base','large')}
+    sizes=('tiny','mini','small','base','large')
+    synth3={'chronos-3-synth-'+s for s in sizes}
+    gen3={'chronos-3-'+s for s in sizes}|synth3
     for term,want in [('Chronos-3',gen3),('chronos 3',gen3),('chronos3',gen3),('CHRONOS‑3',gen3),
-                      ('Chronos-3 25M',{'chronos-3-tiny'}),('Chronos-3 Tiny',{'chronos-3-tiny'}),('amazon/chronos-3-tiny',{'chronos-3-tiny'}),
+                      ('Chronos-3-Synth',synth3),('Chronos 3 synth',synth3),('Chronos3Synth',synth3),
+                      ('amazon/chronos-3-synth-tiny',{'chronos-3-synth-tiny'}),('Chronos-3-Synth Mini',{'chronos-3-synth-mini'}),
+                      ('Chronos-3 25M',{'chronos-3-tiny','chronos-3-synth-tiny'}),
+                      ('Chronos-3 Tiny',{'chronos-3-tiny'}),('amazon/chronos-3-tiny',{'chronos-3-tiny'}),
                       ('amazon/chronos-2',{'chronos-2'}),('autogluon/chronos-2',{'chronos-2'}),
                       ('Chronos-2',{'chronos-2','chronos-2-small','chronos-2-synth'}),
                       ('TimesFM 3.0',{'timesfm-3-0'}),('timesfm3',{'timesfm-3-0'}),
@@ -192,7 +195,7 @@ with sync_playwright() as engine:
     page.get_by_text('Did you mean Chronos-3?').click()
     page.wait_for_function("document.getElementById('query').value==='Chronos-3'")
     assert result_ids()==gen3
-    assert '1 family · 5 versions' in page.inner_text('#status')
+    assert '1 family · 10 versions' in page.inner_text('#status')
     assert 'Related software' in page.inner_text('#related')
     page.reload()
     assert result_ids()==gen3
@@ -229,8 +232,38 @@ with sync_playwright() as engine:
     page.click('#model-searches a:first-of-type')
     page.wait_for_function("document.getElementById('query').value==='Chronos-3'")
     assert result_ids()==gen3
+    for order in ('asc','desc'):
+        page.click('[data-sort='+order+']')
+        listed=page.locator('.resource h4:visible').evaluate_all("nodes=>nodes.map(h=>h.closest('[data-entry]').dataset.entry)")
+        for size in sizes:
+            assert listed[listed.index('chronos-3-'+size)+1]=='chronos-3-synth-'+size
+    assert page.locator('.training-data.synth:visible').all_text_contents()==['Trained on synthetic data only']*5
+    assert page.locator('.training-data.mixed:visible').all_text_contents()==['Trained on real and synthetic data']*5
+    page.click('#model-intro a')
+    assert page.locator('.training-sizes a[aria-current]').inner_text()=='Base · 473M'
+    by={r['id']:r for r in data['resources']}
+    for index,size in enumerate(sizes):
+        page.locator('.training-sizes a').nth(index).click()
+        pair=[by[prefix+size] for prefix in ('chronos-3-','chronos-3-synth-')]
+        assert page.locator('#comparison thead th').all_text_contents()==['Version']+[r['name'] for r in pair]
+        assert page.locator('.training-note a').get_attribute('href')==pair[1]['reported_skill']['source']
+        rows=page.locator('.training-table tbody tr')
+        assert rows.first.locator('a').all_text_contents()==['Real and synthetic data ↗','Synthetic data only ↗']
+        for n,key in enumerate(('fev_sql','gift_wql','time_wql'),1):
+            assert rows.nth(n).locator('td').all_text_contents()==[f"{r['reported_skill'][key]:.1f}%" for r in pair]
+    page.reload()
+    assert page.locator('.training-sizes a[aria-current]').inner_text()=='Large · 1.5B'
+    page.click('#clear')
+    page.fill('#query','Chronos-3-Synth')
+    assert result_ids()==synth3
+    page.click('[data-entry=chronos-3-synth-mini] a.compare-training')
+    assert page.locator('.training-sizes a[aria-current]').inner_text()=='Mini · 46M'
+    page.click('#clear')
+    go('resources.html#type=model')
+    page.wait_for_function("document.getElementById('query').value===''")
     page.click('#model-intro a')
     assert 'TimesFM Non-Commercial' in page.inner_text('#comparison')
+    assert not page.locator('.training-sizes').count()
     assert 'Chronos-3 Base' in page.inner_text('#comparison')
     assert page.locator('#comparison table').is_visible()
     page.click('#close')
@@ -245,11 +278,21 @@ with sync_playwright() as engine:
         assert '1–8,192 observations' in page.inner_text('#comparison')
         assert 'one row per hour' in page.inner_text('#comparison')
     page.goto(base+'atlas.html')
-    for key in page.locator('#protocol option').evaluate_all('a=>a.map(o=>o.value)'):
-        page.select_option('#protocol',key)
-        assert page.is_visible('#'+key)
-    page.select_option('#protocol','hospital-M-short')
-    assert 'unresolved' in download('.protocol:visible [data-copy=save]').read_text()
+    for key in page.locator('.protocol').evaluate_all('a=>a.map(o=>o.id)'):
+        page.evaluate('key=>{location.hash=key}',key)
+        page.wait_for_selector('#'+key+'[open] .detail')
+    page.goto('about:blank')
+    page.goto(base+'atlas.html#fev-gift')
+    for term,want in [('ETTh1','ett1-H-short'),('ett1/H','ett1-H-short'),('jena hourly','jena_weather-H-short')]:
+        page.fill('#find',term)
+        assert page.locator('#fev-gift .protocol:visible').evaluate_all('a=>a.map(o=>o.id)')==[want],term
+        assert page.locator('#'+want+' .detail').is_visible()
+    page.fill('#find','no such dataset')
+    assert not page.locator('#fev-gift .protocol:visible').count()
+    assert page.locator('#found a').get_attribute('href').endswith('q=no%20such%20dataset')
+    page.goto(base+'atlas.html#hospital-M-short')
+    page.wait_for_selector('#hospital-M-short[open]')
+    assert 'unresolved' in download('#hospital-M-short [data-copy=save]').read_text()
     page.goto(base+'lab.html')
     for key in ('har','bike','signal'):
         page.select_option('[name=goal]', key)
@@ -295,7 +338,7 @@ with sync_playwright() as engine:
     assert patch[0]['value']=='ptb-xl' and patch[2]['op']=='replace'
     plain=b.new_page(java_script_enabled=False)
     check(plain)
-    for filename,selector,count in [('resources','[data-entry]',110),('index','.path-card',12),('tasks','.path',7),('applications','.path',5),('atlas','.protocol',30),('lab','[id^=guide-]',3)]:
+    for filename,selector,count in [('resources','[data-entry]',len(data['resources'])),('index','.path-card',12),('tasks','.path',7),('applications','.path',5),('atlas','.protocol',30),('lab','[id^=guide-]',3)]:
         plain.goto(base+filename+'.html')
         assert plain.locator(selector).count()>=count
         scan(plain)

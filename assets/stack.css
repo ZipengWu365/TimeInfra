@@ -34,10 +34,8 @@ header .mast{min-height:74px;height:auto;justify-content:space-between;padding:1
 .switchbar{padding:18px 0;margin:10px 0 26px;border-bottom:1px solid var(--line);font-size:15px}
 .switchbar label{max-width:100%;min-width:0}
 .switchbar select{width:min(320px,100%)}
-.protocol,.workbench{display:grid;gap:26px}
-.protocol{grid-template-columns:1.4fr 1fr;margin-bottom:30px}
-.protocol>div,.protocol aside,.well,.domains article{min-width:0;border-radius:15px;background:white;border:1px solid var(--line);padding:24px}
-.protocol aside .eyebrow:not(:first-child){margin-top:20px}
+.workbench{display:grid;gap:26px}
+.well,.domains article{min-width:0;border-radius:15px;background:white;border:1px solid var(--line);padding:24px}
 .buttons{gap:8px;margin:16px 0}
 .facts summary{font-size:14px;color:var(--blue);padding:6px 0;justify-content:flex-start}
 .facts summary:after{content:'+'}.facts[open] summary:after{content:'−'}
@@ -55,7 +53,7 @@ html:not(.interactive) .js-only,html:not(.interactive) .filters{display:none!imp
  header{position:static}html{scroll-padding-top:8px}
  .stratum summary{grid-template-columns:42px 1fr 18px}
  .stratum small{display:none}
- .protocol,.workbench{grid-template-columns:1fr}
+ .workbench{grid-template-columns:1fr}
  .stackbody{padding-left:56px}
  .hero .sphere{margin:0}
 }
@@ -69,11 +67,11 @@ html:not(.interactive) .js-only,html:not(.interactive) .filters{display:none!imp
  .decisions a{padding:11px 14px;font-size:15px}
  .mast nav{gap:1px 13px;font-size:13px}
  .stratum strong{font-size:16px}
- .protocol>div,.protocol aside,.well,.domains article{padding:13px}
+ .well,.domains article{padding:13px}
  .sheet td,.sheet th{font-size:13px;padding:9px 4px}
  .sheet small{font-size:12px}
  .sheet{padding:25px 0}
- .protocol,.workbench{grid-template-columns:minmax(0,1fr)}
+ .workbench{grid-template-columns:minmax(0,1fr)}
  .sheet h2{font-size:22px}
  .filters{flex-wrap:wrap}
 }

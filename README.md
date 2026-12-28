@@ -4,52 +4,55 @@
 
 [Explore TimeInfra](https://timeinfra.tech/) · [Model Zoo](https://timeinfra.tech/resources.html#type=model) · [Applications](https://timeinfra.tech/applications.html) · [Weekly](https://timeinfra.tech/weekly.html)
 
-Start with a question about your data. Find a tool, check what a model expects, or see whether two benchmark results can be compared. Every entry points to something you can use or inspect. We leave out paper lists and citation rankings.
+TimeInfra helps you find models, datasets and tools for your data, check an experiment design and compare published benchmark results. Each catalog entry links to its sources.
 
 ## Try it
 
 | Your question | Where to start |
 | --- | --- |
-| Can I compare two forecasting scores? | [Benchmark Atlas](https://timeinfra.tech/atlas.html) shows the forecast horizon, split and metric side by side. |
-| Did my test data leak into training? | [Experiment Checker](https://timeinfra.tech/lab.html) flags choices such as splitting overlapping windows at random. |
-| How do I get a first result on my own machine? | Choose a [starter recipe](https://timeinfra.tech/lab.html#recipes), review its inputs and download the example. |
-| Which models work with wrist muscle signals? | [Wearables and human activity](https://timeinfra.tech/applications.html#wearables-semg) links models, datasets and gesture recognition tasks. |
+| Which forecasting model should I try? | In [Benchmark Atlas](https://timeinfra.tech/atlas.html), choose your domain, sampling frequency and forecast horizon to see results on similar tests. |
+| Did my test data leak into training? | [Experiment Checker](https://timeinfra.tech/lab.html) flags problems such as random splits of overlapping windows. |
+| How can I run a first experiment? | Choose a [starter recipe](https://timeinfra.tech/lab.html#recipes), check its inputs and download the Python example. |
+| Which models work with wrist muscle signals? | [Wearables and human activity](https://timeinfra.tech/applications.html#wearables-semg) connects models and datasets to gesture recognition tasks. |
 
-## Build locally
+## Build and preview
 
-Use Python 3.11. The static site builds offline with the standard library.
+The static site builds offline with Python 3.11 or later and the standard library. Run these commands from the repository root.
 
 ```sh
 python3 -B build.py
 python3 -B build.py --check
-python3 -B tests/offline.py
-python3 -B tests/test_discovery.py
+python3 -m http.server 8770 --bind 127.0.0.1 --directory build
 ```
 
-Open `build/index.html` in your browser. The build uses the reviewed catalog in this repository. It downloads no model weights and publishes nothing. Project documentation and live services are maintained separately. The preview leaves out deployment settings and site ownership checks.
+Open [the home page](http://127.0.0.1:8770/), [NeuroTime](http://127.0.0.1:8770/neurotime/) or [Industry Quant Live](http://127.0.0.1:8770/industry/). The server exposes only the generated site on your computer. Press Ctrl+C to stop it.
 
-To check the catalog with all affiliated projects removed, build into an empty directory.
+The build uses the reviewed data in this repository. It downloads no model weights and publishes nothing. The [maintenance guide](docs/maintaining.md) covers optional DeTime and EchoTime documentation, browser tests and release checks.
+
+## Check a change
+
+```sh
+python3 -B tests/test_public.py
+python3 -B tests/offline.py
+python3 -B tests/test_discovery.py
+node tests/rules.cjs
+```
+
+The discovery tests use the Unix `fcntl` module. The last command uses Node.js to check the rules behind the Experiment Checker.
+
+To review the catalog with affiliated projects excluded, use a new or empty output directory.
 
 ```sh
 python3 -B build.py --community-only --site build-community
 python3 -B build.py --community-only --site build-community --check
 ```
 
-Optional checks use Node.js or Python Playwright with Chromium installed.
+## Contribute
 
-```sh
-node tests/rules.cjs
-python3 -B tests/preview.py build
-python3 -B tests/signals.py build
-python3 -B tests/wrist_emg.py build
-```
-
-## Work on the catalog
-
-The [catalog](data/catalog_v3.json) connects each resource to its tasks and applications. The [protocols](data/protocols_atlas.json) record which settings matter for a comparison. [Recipes](recipes/) have their own dependencies.
+The [catalog](data/catalog_v3.json) connects resources to tasks and applications. The [protocols](data/protocols_atlas.json) document which settings affect a comparison. The [recipes](recipes/) list their own dependencies.
 
 To suggest a correction, include the resource ID, the field to change and a link to the official release. Disclose any connection to the project. The same review rules apply to every submission.
 
 [Contributing](CONTRIBUTING.md) · [Review policy](GOVERNANCE.md) · [Maintainer guide](docs/maintaining.md)
 
-Linked software, datasets and models retain their upstream terms.
+[Zipeng Wu](https://zipengwu.me/) leads TimeInfra. See the [contributors](https://timeinfra.tech/#people) for project roles. Linked software, datasets and models retain their upstream terms.

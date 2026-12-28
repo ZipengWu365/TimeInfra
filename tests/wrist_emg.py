@@ -59,12 +59,12 @@ with sync_playwright() as pw:
         assert '25%' in page.inner_text('#meta-gestures')
         if width in (1440,390):screen('gestures-atlas-'+str(width))
         for key,metric in tests.items():
-            page.select_option('#protocol',key)
+            page.evaluate('key=>{location.hash=key}',key)
+            page.wait_for_selector('#'+key+'[open] .detail')
             assert metric in page.inner_text('#'+key),(key,metric)
-            assert page.locator('.protocol:visible').count()==1
-            assert 'Wrist EMG' in page.inner_text('#atlas-overview')
+            assert page.locator('.group:has(#'+key+') > h3').inner_text()=='Wrist EMG'
             check()
-        page.click('.protocol:visible a[href="applications.html#wearables-semg"]')
+        page.click('#'+key+' a[href="applications.html#wearables-semg"]')
         page.wait_for_selector('#wearables-semg:visible')
         page.click('#wearables .path-controls a[href$="-datasets"]')
         page.reload()

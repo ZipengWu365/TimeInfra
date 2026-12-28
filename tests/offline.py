@@ -60,7 +60,22 @@ def verify(community):
     by = {r['id']:r for r in rows}
     models = [r for r in rows if r['type']=='model']
     sizes={'tiny','mini','small','base','large'}
-    assert {m['id'] for m in models if m['id'].startswith('chronos-3-')}=={'chronos-3-'+s for s in sizes}
+    assert {m['id'] for m in models if m['id'].startswith('chronos-3-')}=={
+        prefix+s for s in sizes for prefix in ('chronos-3-','chronos-3-synth-')}
+    for size in sizes:
+        regular,synth=by['chronos-3-'+size],by['chronos-3-synth-'+size]
+        assert regular['training_data']=='Real and synthetic data'
+        assert synth['training_data']=='Synthetic data only' and not synth['main']
+        assert regular['training_peer']==synth['id'] and synth['training_peer']==regular['id']
+        assert regular['revision']!=synth['revision'] and synth['repo']=='amazon/'+synth['id']
+        assert synth['context']==regular['context']==32768 and synth['stored']==regular['stored']
+        for group in ('tasks','applications'):
+            for key in regular[group]:
+                ids=items[group][key]['models']
+                assert ids[ids.index(regular['id'])+1]==synth['id']
+        for model in (regular,synth):
+            assert model['reported_skill']['source']==synth['training_source']+'#benchmark-results'
+            assert model['training_source'].endswith('/'+model['revision']+'/README.md')
     assert by['timesfm-3-0']['license']=='timesfm-non-commercial-license-v1.0'
     assert by['timesfm-3-0']['context']==15360 and by['chronos-3-base']['context']==32768
     if not community:
@@ -106,9 +121,16 @@ def verify(community):
             assert set(ids.split()) <= docs[name+'.html'].ids,(name,set(ids.split())-docs[name+'.html'].ids)
         people = files['index.html'].split('<details id="people">', 1)[1].split('</details>', 1)[0]
         assert re.findall(r'<li id="([^"]+)"><a [^>]+>([^<]+)</a> [^<]+</li>', people) == [
-            ('zipeng-wu', 'Zipeng Wu'), ('jiajun-chen', 'Jiajun Chen')]
-        assert people.count('<li') == 2
+            ('zipeng-wu', 'Zipeng Wu'), ('jiajun-chen', 'Jiajun Chen'),
+            ('fabian-spill', 'Fabian Spill'), ('james-andrews', 'James Andrews')]
+        assert people.count('<li') == 4
+        assert '<li id="zipeng-wu"><a href="https://zipengwu.me/">' in people
+        note = files['index.html'].split('<details id="affiliated">', 1)[1].split('<ul>', 1)[0]
+        assert 'href="GOVERNANCE.md"' in note and 'href="https://zipengwu.me/software.html"' in note
+        site = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', portal.load('portal/metadata')['index.html'])[1])
+        assert site['@id'] == 'https://timeinfra.tech/#website' and site['creator']['@id'] == 'https://zipengwu.me/#person'
     for src,doc in docs.items():
+        assert files[src].count('Led by <a href="https://zipengwu.me/">Zipeng Wu</a>') == 1, src
         assert not JARGON.search(' '.join(doc.words)),(src,JARGON.findall(' '.join(doc.words)))
         for url in doc.links:
             u=urlsplit(url)
@@ -125,6 +147,24 @@ def verify(community):
     pairs=[r for r in cross if r['left']=='fev' and r['right']=='gift-eval']
     assert len(pairs)==26
     assert [r['id'] for r in pairs if len({v['value'] for v in r['fields']['Horizon']})==1]==['hospital-M-short']
+    # Every drawn length and dot stands for the real settings.
+    atlas=files['atlas.html']
+    assert set(re.findall(r'<details class="protocol (?:pair|rule)" id="([^"]+)"',atlas))=={r['id'] for r in cross}
+    for r in pairs:
+        row=atlas.split(f'id="{r["id"]}"',1)[1].split('</summary>',1)[0]
+        steps=[int(v['value'].split()[0]) for v in r['fields']['Horizon']]
+        widths=[sum(map(float,re.findall(r'width:([\d.]+)%',bar))) for bar in row.split('class="bar"')[1:]]
+        assert len(widths)==2 and all(abs(w-n*100/max(steps))<.02 for w,n in zip(widths,steps)),r['id']
+    for key,text in {'loop_seattle-5T-short':('1 day','4 hours'),'ett1-H-short':('7 days','2 days'),'jena_weather-10T-short':('1 day','8 hours'),
+                     'solar-W-short':('13 weeks','8 weeks'),'restaurant-D-short':('28 steps','30 days'),'hospital-M-short':('12 steps','12 months')}.items():
+        row=atlas.split(f'id="{key}"',1)[1].split('</summary>',1)[0]
+        assert tuple(re.findall(r'class="span">([^<]+)<',row))==text,key
+    scores=json.loads(files['atlas_scores.js'][len('window.ATLAS = '):-2])
+    assert [(b['id'],len(b['tests']),len(b['models'])) for b in scores['boards']]==[('FEV',100,68),('TIME',98,50)]
+    assert all(len(m['r'])==len(b['tests']) for b in scores['boards'] for m in b['models'])
+    assert {t[1] for b in scores['boards'] for t in b['tests'] if t[2]=='energy'}.isdisjoint({'redset'})
+    assert not next(m for m in scores['models'] if m['name']=='QiYao-M')['open']
+    assert sorted(re.findall(r'data-dot="([^"]+)"',files['resources.html']))==sorted(m['id'] for m in models)
     for r in cross:
         for row in r['fields'].values():
             for cell in row:

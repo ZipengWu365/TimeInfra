@@ -4,40 +4,30 @@ from urllib.parse import quote
 from collections import defaultdict
 import re
 
+from art import drawing, opening_chart, release_dots
+
 GROUPS = {'benchmarks':'Benchmarks & Leaderboards', 'models':'Hugging Face Foundation Models',
           'tools':'Neural Architectures & Open-Source Toolkits', 'datasets':'Datasets & Collections'}
 KINDS = {'models':'model','tools':'software','benchmarks':'benchmark','datasets':'dataset'}
 CATEGORIES = {'tasks':'Core Tasks', 'applications':'Real-World Applications'}
-# Each miniature shows a specific operation on the same sequence of observations.
-GLYPHS = {
- 'forecasting':'<path d="M2 26L12 20 21 24 30 11 39 15 50 7 58 12"/><path stroke-dasharray="3 4" d="M58 12L67 18 75 10 86 14 95 4"/><path opacity=".15" fill="currentColor" d="M58 12L67 12 75 5 86 6 95 1V13L86 22 75 17 67 22Z"/>',
- 'classification':'<path d="M2 21H12L18 5 25 27 33 13 40 21H49M56 25Q65 5 73 17T93 10"/><path opacity=".35" d="M2 32H46M56 32H93"/>',
- 'clustering':'<g fill="currentColor" stroke="none">'+''.join(f'<circle cx="{x}" cy="{y}" r="3" opacity="{o}"/>' for x,y,o in [(9,19,1),(20,15,.7),(13,9,.6),(25,7,1),(36,28,.45),(52,25,1),(43,21,.7),(64,9,.5),(71,17,.8),(79,6,1),(87,13,.6)])+'</g>',
- 'anomaly-detection':'<path d="M2 23L14 18 25 24 35 20 44 24 54 6 63 23 73 20 83 24 94 19"/><circle cx="54" cy="6" r="5" fill="white"/><circle cx="54" cy="6" r="1.4" fill="currentColor"/>',
- 'imputation':'<path d="M2 24L12 16 22 25 33 18M64 15L75 9 86 17 95 5"/><path stroke-dasharray="2 4" d="M33 18L45 9 55 22 64 15"/><circle cx="45" cy="9" r="3" fill="white"/><circle cx="55" cy="22" r="3" fill="white"/>',
- 'similarity-search':'<path opacity=".16" fill="currentColor" d="M9 3H34V30H9ZM58 3H83V30H58Z"/><path d="M2 21H11L19 7 25 25 32 17 43 21 51 16 60 21 68 7 74 25 81 17 94 21"/>',
- 'exploratory-analysis':'<path d="M2 24Q10 8 18 19T34 16 50 13 66 11 82 10L94 4"/><path stroke-dasharray="4 4" opacity=".55" d="M2 30L94 14"/>',
- 'wearables':'<path d="M3 18H20L28 12 34 23 43 3 52 30 60 14 68 18H93"/>',
- 'energy':'<path d="M2 28H13L20 17 26 23 34 7 44 9 52 21 60 13 68 28H94"/><path opacity=".45" d="M2 29Q44 -20 93 28"/>',
- 'traffic':'<path d="M3 25L30 9 57 24 87 8M3 12L26 23 50 6 90 26"/><g fill="white"><circle cx="30" cy="9" r="4"/><circle cx="57" cy="24" r="4"/><circle cx="50" cy="6" r="4"/></g>',
- 'healthcare':'<path d="M2 10H16L21 5 26 15 30 8 39 11H50L56 5 60 16 66 8H94M2 24Q10 13 18 24T34 24 50 24 66 24 82 24L92 22"/>',
- 'finance':'<path d="M2 28L14 21 24 25 31 12 41 17 49 15 59 24 70 9 80 17 94 3"/><path opacity=".35" d="M14 13V29M31 5V18M49 9V21M70 3V17M80 11V24"/>',
-}
-
-
-def mini(key):
-    return f'<svg class="wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{GLYPHS[key]}</svg>'
 
 
 def nav(page, data):
     def item(name, url):
         current = ' aria-current="page"' if page==url.split('#')[0] else ''
-        return f'<a href="{url}"{current}>{e(name)}</a>'
+        return f'<a href="{url}"{current}>{label(name)}</a>'
+    def label(name):
+        # Phones drop the first words so that every section still fits.
+        for words in ('Core ','Real-World ','& Architecture ','Benchmark '):
+            if words in name:
+                before,after=name.split(words)
+                return f'<span class="label">{e(before)}<span class="wide">{e(words)}</span>{e(after)}</span>'
+        return e(name)
     links = item('Start Here','index.html#start')
     for category, title in CATEGORIES.items():
         items=''.join(f'<a href="{category}.html#{slug}">{e(p["name"])}</a>' for slug,p in data[category].items())
         active=' active' if page==category+'.html' else ''
-        links+=f'<details class="dropdown{active}" name="navigation"><summary>{title} <span aria-hidden="true">▾</span></summary><div>{items}</div></details>'
+        links+=f'<details class="dropdown{active}" name="navigation"><summary>{label(title)} <span class="caret" aria-hidden="true"></span></summary><div>{items}</div></details>'
     links+=item('Model & Architecture Hub','resources.html')+item('Benchmark Atlas','atlas.html')+item('Weekly','weekly.html')
     logo='<img src="Sphere.svg" width="36" height="36" alt="">'
     if page=='explore.html':
@@ -64,11 +54,12 @@ def home(data, by, template, community):
         for slug,p in data[category].items():
             sentence=''
             if category=='applications':
-                guard={'wearables':'Explore motion sensors and wrist EMG gesture tests.', 'energy':'Use forecasts available at gate closure.', 'traffic':'Keep the target’s components out of inputs.', 'healthcare':'Find models for brain scans, heart signals and sleep.', 'finance':'Step forward using only data available then.'}
+                guard={'wearables':'Recognise activities from motion, or hand gestures from wrist muscle signals.', 'energy':'Forecast demand, prices, and wind or solar output.', 'traffic':'Forecast road speed, traffic flow and bike rentals.', 'healthcare':'Find models for brain scans, heart signals and sleep.', 'finance':'Forecast market swings and server metrics.'}
                 sentence=f'<p>{e(guard[slug])}</p>'
-            cards+=f"""<a href="{category}.html#{slug}" class="path-card {slug}"><div>{mini(slug)}<span aria-hidden="true">↗</span></div>
-<h3>{e(p['name'])}</h3>{sentence}<small>{e(' · '.join(p['tags']))}</small></a>"""
+            cards+=f"""<a href="{category}.html#{slug}" class="path-card {slug}"><div class="art">{drawing(slug,520 if slug=='forecasting' else 240)}<span aria-hidden="true">→</span></div>
+<h3>{e(p['name'])}</h3>{sentence}<small>{''.join(f'<span>{e(tag)}</span>' for tag in p['tags'])}</small></a>"""
         template=template.replace('@@'+category+'@@',cards)
+    template=template.replace('@@chart@@',opening_chart())
     if community:
         return template.split('<!-- affiliation index -->')[0]+'</main></body></html>'
     projects=''
@@ -91,8 +82,11 @@ def home(data, by, template, community):
 
 def order():
     return """<div class="order js-only" role="group" aria-label="Timeline order">
-<button data-sort="desc" aria-pressed="true">Newest → Classic</button>
-<button data-sort="asc" aria-pressed="false">Classic → 2026</button></div>"""
+<button data-sort="desc" aria-pressed="true">Newest first</button>
+<button data-sort="asc" aria-pressed="false">Oldest first</button></div>"""
+
+
+MONTHS='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 
 def by_date(records):
@@ -100,7 +94,9 @@ def by_date(records):
 
 
 def stamp(r):
-    return f'<time datetime="{r["release_date"]}" title="{e(r["date_basis"])}">{r["release_date"][:7].replace("-",".")}</time>'
+    year,*rest=r['release_date'].split('-')
+    month=f'<span>{MONTHS[int(rest[0])-1]}</span> ' if rest else ''
+    return f'<time datetime="{r["release_date"]}" title="{e(r["date_basis"])}">{month}<b>{year}</b></time>'
 
 
 def link(url,label):
@@ -117,6 +113,8 @@ def facts(r):
         if r['id'] in ('aeon','tslearn'):
             fields.append(('Axis view','<code>y = np.swapaxes(x, 1, 2)<br>assert np.shares_memory(x, y)<br>np.testing.assert_equal(y.swapaxes(1, 2), x)</code>'))
     if r['type']=='model':
+        if r.get('training_source'):
+            fields.append(('Training data',link(r['training_source'],r['training_data']+' ↗')))
         if r.get('checkpoint'):
             if r.get('package_name'):
                 fields.append(('Release package',e(r['package_name'])))
@@ -256,15 +254,24 @@ def model_body(r):
     if r['id']=='zip-5m':extra=link('explore.html#forecast','Playground →')+github_star(r)
     licence=e(r.get('license_name',r['license']))
     sampling=f'<span class="sampling"><b>Sampling</b> {e(r["sampling"])}</span>' if r.get('sampling') else ''
+    training=''
+    if r.get('training_peer'):
+        synth=r['training_data']=='Synthetic data only'
+        versions=(r['training_peer'],r['id']) if synth else (r['id'],r['training_peer'])
+        target='resources.html#type=model&amp;q=Chronos-3&amp;compare='+','.join(versions)
+        action='Compare with Chronos-3' if synth else 'Compare with Synth'
+        tone='synth' if synth else 'mixed'
+        training=f'<span class="training-data {tone}">Trained on {e(r["training_data"].lower())}</span>'
+        extra=f'<a class="compare-training js-only" href="{target}">{action} {e(r["reported"])} →</a>'+extra
     return f"""<div class="identity-line"><span>{e(r['org'])}</span> · {e(r['access'])} · {licence}</div>
-<div class="headline"><h4>{link(r['url'],r['name'])}</h4><span class="pill">{e(r['reported'])}</span></div>
+<div class="headline"><h4>{link(r['url'],r['name'])}</h4><span class="pill">{e(r['reported'])}</span>{training}</div>
 <div class="contract"><span><b>Context</b> {e(r['context_note'])}</span><span><b>Output</b> {e(r['output_head'])}</span>
 <span><b>Past inputs</b> {e(r['past_covariates'])}</span><span><b>Known future</b> {e(r['future_covariates'])}</span>{sampling}</div>
 <div class="resource-actions"><label class="pick js-only"><input type="checkbox" data-model="{r['id']}" aria-label="Compare {e(r['name'])}"> Compare</label>
 {link(r['url'],label)}{extra}{facts(r)}</div>"""
 
 
-def card(r,versions=()):
+def card(r,versions=(),place=''):
     key=r['id']
     affiliated='<span class="affiliation" title="Affiliated with TimeInfra"><span aria-hidden="true">★</span> Affiliated</span>' if r['affiliated'] else ''
     marker=' data-affiliated' if r['affiliated'] else ''
@@ -273,7 +280,20 @@ def card(r,versions=()):
         contents=model_body(r)
         if others:
             chips=''.join(f'<span class="pill" data-version="{v["id"]}" title="{e(v["name"])}">{e(v["reported"])}</span>' for v in others)
-            variants=''.join(f'<div class="variant" data-entry="{v["id"]}">{stamp(v)}{model_body(v)}</div>' for v in others)
+            members={v['id']:v for v in versions}
+            variants=''
+            seen={key}
+            # Pair neighbours share a sorting date, while each visible date stays accurate.
+            for v in [r,*others]:
+                peer=members.get(v.get('training_peer'))
+                pair=[v] if not peer else sorted([v,peer],key=lambda item:item['training_data']=='Synthetic data only')
+                for item in pair:
+                    vid=item['id']
+                    if vid in seen:continue
+                    seen.add(vid)
+                    group_date=max(x['release_date'] for x in pair)
+                    order=f' data-pair-date="{group_date}"' if peer else ''
+                    variants+=f'<div class="variant" data-entry="{vid}"{order}>{stamp(item)}{model_body(item)}</div>'
             if len(others)>6:
                 chips=''
             contents+=f'<details class="variants"><summary>All {len(versions)} versions <span class="chips">{chips}</span></summary>{variants}</details>'
@@ -292,7 +312,7 @@ def card(r,versions=()):
                 else:
                     actions+=link('resources.html#type=model&topic='+r['benchmark_signal']+'&compare='+','.join(ids),'Compare trained models →')
             actions+=link(r['examples']['Data and split'],'Dataset ↗')
-        elif r.get('atlas'):actions+=link('atlas.html#'+r['atlas'],'Compare protocol in Atlas →')
+        elif r.get('atlas'):actions+=link('atlas.html#'+r['atlas'],'Compare test settings in Atlas →')
         if r.get('recipe'):actions+=link('lab.html#guide-'+r['recipe'],'Runnable baseline recipe →')
         if r.get('package_url'):actions+=link(r['package_url'],'PyPI ↗')
         star=github_star(r)
@@ -304,7 +324,7 @@ def card(r,versions=()):
             methods=f'<div class="benchmark-score"><span><b>Score</b> {e(r["metric"])}</span><span><b>Split</b> {e(r["official_split"])}</span></div>'
         contents=f"""<div class="identity-line">{e(kind)}</div><h4>{link(r['url'],title)}</h4>
 <p>{e(r['summary'])}</p>{methods}<div class="resource-actions">{actions}{facts(r)}</div>"""
-    return f"""<article class="resource"{marker} data-entry="{key}" data-date="{r['release_date']}"><div class="when">{stamp(r)}{affiliated}</div><div>{contents}</div></article>"""
+    return f"""<article class="resource{place}"{marker} data-entry="{key}" data-date="{r['release_date']}"><div class="when">{stamp(r)}{affiliated}</div><div>{contents}</div></article>"""
 
 
 def group(section,records):
@@ -313,7 +333,14 @@ def group(section,records):
     for r in ordered:
         if r['type']=='model':
             families[r['family']].append(r)
-    cards=[card(r,families.get(r.get('family'),[])) for r in ordered if r.get('main',True)]
+    # Mark both ends and the first entry of each year. portal.js repeats this after sorting.
+    rows=[r for r in ordered if r.get('main',True)]
+    cards=[]
+    for i,r in enumerate(rows):
+        place=' first' if i==0 else ''
+        if i==0 or rows[i-1]['release_date'][:4]!=r['release_date'][:4]:place+=' turn'
+        if i==len(rows)-1:place+=' last'
+        cards.append(card(r,families.get(r.get('family'),[]),place))
     return '<div class="records" data-group="'+section+'">'+''.join(cards)+'</div>'
 
 
@@ -327,10 +354,10 @@ def path_page(category,paths,by,shell,protocols):
     for key,info in paths.items():
         actions=''
         if info['recipe']:
-            actions+=link('lab.html#'+info['recipe'],'Check design & download recipe →')
+            actions+=link('lab.html#'+info['recipe'],'Check your design and get the code →')
         if info['action']:
             url=info['action']
-            actions+=link(url,{'tools':'Open tool guide →','lab':'Check experiment design →','atlas':'Compare protocol in Atlas →'}[url.split('.')[0]])
+            actions+=link(url,{'tools':'Open tool guide →','lab':'Check experiment design →','atlas':'Compare test settings in Atlas →'}[url.split('.')[0]])
         parts=''
         toc=''
         sequence=('models','benchmarks','tools','datasets') if info.get('signals') else GROUPS
@@ -346,17 +373,15 @@ def path_page(category,paths,by,shell,protocols):
             toc+=link('#'+tag,section.capitalize())
             extra=''
             if section=='benchmarks' and key=='forecasting':
-                choices=''.join(f'<option value="{r["id"]}" {"selected" if r["id"]=="jena_weather-H-short" else ""}>{e(r["name"])}</option>' for r in protocols if r['left']=='fev' and r['right']=='gift-eval')
-                extra=f"""<div class="inline-atlas"><b>FEV vs GIFT-Eval</b><span>25 of 26 pairs differ in horizon.</span>
-<select class="js-only" aria-label="Forecast protocol pair" id="pair">{choices}</select><span id="pair-note">24 vs 48 steps · SQL vs CRPS proxy</span>
-<a id="pair-link" href="atlas.html#jena_weather-H-short">Compare protocol in Atlas →</a></div>"""
+                extra='''<div class="inline-atlas"><b>Which model fits your data?</b><span>See which models did best on public tests like yours.</span>
+<a href="atlas.html">Choose in the Atlas →</a><a href="atlas.html#fev-gift">FEV vs GIFT-Eval settings →</a></div>'''
             if section=='models':
-                note={'exploratory-analysis':'Inspect changes in window embeddings alongside trend and seasonal estimates. These encoders do not estimate trend components directly.',
-                      'similarity-search':'Embed fixed windows, then search by cosine similarity. Verify neighbours against the original waveforms.',
-                      'clustering':'Pool embeddings for each series and fit K-Means or spectral clustering. Keep labels out of representation selection.',
-                      'anomaly-detection':'Use reconstruction error or score forecast residuals. Fix the alert threshold before testing.',
-                      'imputation':'Check which values are masked. The BRITS checkpoint is a third-party PyPOTS example. SAITS and CSDI training recipes are in TSI-Bench.',
-                      'classification':'Compare a frozen encoder and a trained classifier on the same folds.',
+                note={'exploratory-analysis':'These models turn each window into a set of features (an embedding). Look at how it changes over time next to your trend and seasonal estimates. The models don’t estimate a trend themselves.',
+                      'similarity-search':'Turn windows of a fixed length into embeddings, then search by cosine similarity. Check each match against the original signal.',
+                      'clustering':'Combine the embeddings of each series into one, then run K-Means or spectral clustering. Don’t use labels to choose the embedding.',
+                      'anomaly-detection':'Score each point by how far the model’s reconstruction or forecast is from the real value. Fix the alert threshold before testing.',
+                      'imputation':'Check which values the model treats as missing. The BRITS checkpoint is a third-party PyPOTS example. TSI-Bench has recipes for training SAITS and CSDI.',
+                      'classification':'Compare two approaches on the same data folds. One adds a classifier to a frozen pretrained model, the other is trained for the task.',
                       'healthcare':'Check sensor modality and patient separation before transferring a general-purpose encoder.'}.get(key)
                 if note:extra=f'<p class="explain">{e(note)}</p>'
             if section=='models' and info.get('signals'):
@@ -373,7 +398,7 @@ def path_page(category,paths,by,shell,protocols):
                 extra='<p class="explain">Start with '+link(lead.get('code',lead['url']),lead['name']+' ↗')+' · '+e(lead['algorithms'])+'</p>'
             parts+=f'<div class="track" id="{tag}"><h2>{e(title)}</h2>{extra}{listing}</div>'
         guide=card(by[info['resource_guide']]) if info.get('resource_guide') else ''
-        body+=f"""<div class="path {key}" id="{key}"><div class="path-title"><h1>{e(info['name'])}</h1>{mini(key)}</div>
+        body+=f"""<div class="path {key}" id="{key}"><div class="path-title"><h1>{e(info['name'])}</h1>{drawing(key)}</div>
 <p class="definition">{e(info['summary'])}</p>{application_example(key,info,by)}{signal_menu(key,info,by)}<div class="guard"><b>Before you start</b> {e(info['guard'])}</div><div class="links-row">{actions}</div>
 {guide}<div class="path-controls"><div>{toc}</div>{order()}</div>{parts}</div>"""
     return shell(CATEGORIES[category],body+'</div></div>'+TRAY,['registry','portal'])
@@ -385,5 +410,6 @@ def directory(by,template):
         entries=[r for r in by.values() if r['type']==kind or (kind=='dataset' and r['type']=='project')]
         title='Model Zoo' if kind=='model' else GROUPS[section]
         cards+=f'<div class="hub-group" data-kind="{kind}"><h2>{e(title)}</h2>{group(section,entries)}</div>'
-    return template.replace('@@CARDS@@',cards).replace('@@ORDER@@',order()).replace('@@TRAY@@',TRAY)
+    releases=release_dots([r for r in by.values() if r['type']=='model'])
+    return template.replace('@@RELEASES@@',releases).replace('@@CARDS@@',cards).replace('@@ORDER@@',order()).replace('@@TRAY@@',TRAY)
 

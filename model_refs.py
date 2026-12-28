@@ -79,7 +79,27 @@ def validate_walkthroughs(apps, by):
                 raise ValueError('Unverified example link for '+name)
 
 
+def validate_training_pairs(by):
+    """A comparison must name two different checkpoints of the same size."""
+    for row in by.values():
+        if 'training_peer' not in row:
+            continue
+        other=by.get(row['training_peer'],{})
+        scores=row.get('reported_skill',{})
+        if (row['type']!='model' or other.get('training_peer')!=row['id']
+                or any(row.get(k)!=other.get(k) for k in ('family','reported','stored','tasks','applications'))
+                or {row.get('training_data'),other.get('training_data')}!={'Synthetic data only','Real and synthetic data'}
+                or row.get('training_source')!=row['url']+'/blob/'+row['revision']+'/README.md'):
+            raise ValueError('Invalid training data pair for '+row['id'])
+        synth=row if row['training_data']=='Synthetic data only' else other
+        if (scores.get('source')!=synth.get('training_source','')+'#benchmark-results'
+                or any(type(scores.get(k)) not in (int,float) or not -float('inf')<scores[k]<=100
+                       for k in ('fev_sql','gift_wql','time_wql'))):
+            raise ValueError('Invalid reported skill for '+row['id'])
+
+
 def validate_routes(apps,by):
+    validate_training_pairs(by)
     validate_walkthroughs(apps,by)
     keys=set()
     for app in apps.values():

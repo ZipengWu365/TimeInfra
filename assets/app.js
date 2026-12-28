@@ -7,7 +7,7 @@ const examples = (window.TIMEINFRA_EXAMPLES?.examples || []).filter(a=>valid(a)&
 const live = !!window.TIMEINFRA_API;
 let selected = 0, current, request;
 const num = v => Number(v.toPrecision(5)).toLocaleString('en-US',{maximumSignificantDigits:5});
-const colors={history:'#16374b',p50:'#315ae2',actual:'#007965',naive:'#b45020'};
+const colors={history:'#4a5fa8',p50:'#e0603c',actual:'#171f3c',naive:'#7d6bbd'};
 const revealed = () => el('reveal').getAttribute('aria-pressed') === 'true';
 const mae = name => current.actual.reduce((acc,v,i)=>acc+Math.abs(v-current[name][i]),0)/64;
 
@@ -30,24 +30,24 @@ function drawChart() {
   const cut=x(0);
   const line=(arr,start=1)=>arr.map((v,i)=>x(i+start).toFixed(2)+','+y(v).toFixed(2)).join(' ');
   const curve=(key,points,dash='')=>'<polyline fill="none" stroke="'+colors[key]+'" stroke-width="'+(key==='history'?1.8:2.35)+'" stroke-linecap="round" stroke-linejoin="round" '+dash+' points="'+points+'"/>';
-  const label=(txt,xx,yy,anchor='middle',color='#52697a')=>'<text x="'+xx+'" y="'+yy+'" font-family="system-ui,sans-serif" font-size="11" text-anchor="'+anchor+'" fill="'+color+'">'+txt+'</text>';
+  const label=(txt,xx,yy,anchor='middle',color='#505d76')=>'<text x="'+xx+'" y="'+yy+'" font-family="system-ui,sans-serif" font-size="11" text-anchor="'+anchor+'" fill="'+color+'">'+txt+'</text>';
   const f = v => (Math.abs(v)>99999 || (v && Math.abs(v)<.001))?v.toExponential(1):Number(v.toPrecision(4)).toString();
-  let svg='<rect fill="#f2f6ff" x="'+cut+'" y="'+top+'" width="'+(right-cut)+'" height="'+(bot-top)+'"/>';
+  let svg='<rect fill="#fdf5f1" x="'+cut+'" y="'+top+'" width="'+(right-cut)+'" height="'+(bot-top)+'"/>';
   for(let i=0;i<=4;i++){
     const yy=top+(bot-top)*i/4,v=max+pad-(max-min+2*pad)*i/4;
-    svg+='<path stroke="#dae3eb" d="M'+left+' '+yy+'H'+right+'"/>'+label(f(v),left-7,yy+4,'end');
+    svg+='<path stroke="#dce1ef" d="M'+left+' '+yy+'H'+right+'"/>'+label(f(v),left-7,yy+4,'end');
   }
-  svg+=label('HISTORY',left,15,'start')+label('FORECAST',right,15,'end','#315ae2');
-  svg+='<path stroke="#6787c8" stroke-dasharray="4 4" d="M'+cut+' '+top+'V'+bot+'"/>';
+  svg+=label('HISTORY',left,15,'start')+label('FORECAST',right,15,'end','#b8431f');
+  svg+='<path stroke="#171f3c" stroke-dasharray="4 4" d="M'+cut+' '+top+'V'+bot+'"/>';
   svg+=label('−'+(n-1),left,bot+20,'start')+label('0',cut,bot+20)+label('+64',right,bot+20,'end');
   if(cut-left>200) svg+=label('−'+n/2,x(-n/2),bot+20);
   if(right-cut>130) svg+=label('+32',x(32),bot+20);
-  svg+='<polygon fill="#b2c9ff" fill-opacity=".62" points="'+line(current.p10)+' '+line(current.p90).split(' ').reverse().join(' ')+'"/>';
+  svg+='<polygon fill="#f2ab93" fill-opacity=".45" points="'+line(current.p10)+' '+line(current.p90).split(' ').reverse().join(' ')+'"/>';
   svg+=curve('history',line(hist,1-n));
   if(showBase) svg+=curve('naive',line(current.naive),'stroke-dasharray="5 5"');
   svg+=curve('p50',line([hist.at(-1),...current.p50],0));
   if(showTruth) svg+=curve('actual',line([hist.at(-1),...current.actual],0));
-  el('chart').innerHTML=svg+'<line id="marker" stroke="#6c889f" y1="'+top+'" y2="'+bot+'" opacity="0"/>';
+  el('chart').innerHTML=svg+'<line id="marker" stroke="#7484b1" y1="'+top+'" y2="'+bot+'" opacity="0"/>';
   el('tip').hidden=true;
   let cursor=1;
   function inspect(i){

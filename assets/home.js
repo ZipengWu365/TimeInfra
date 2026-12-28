@@ -44,3 +44,38 @@ document.querySelector('.finder').onsubmit=event=>{
   const target=paths.find(a=>a.hash.slice(1)===shortcuts[name] || a.querySelector('h3').textContent.toLowerCase().replace(/[- &]+/g,' ')===name)
   location.href=target?.href||'resources.html'+(term?'#q='+encodeURIComponent(term):'')
 }
+
+// Move the forecast start in the opening chart.
+const strip=document.getElementById('strip'), cutoff=document.getElementById('cutoff')
+const hours=192
+function showCutoff(){
+  const hour=Number(cutoff.value)
+  const start=new Date(Date.UTC(2012,11,3,hour))
+  const when=start.toLocaleString('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})
+  strip.style.setProperty('--cut',hour/hours*100+'%')
+  cutoff.setAttribute('aria-valuetext',when+'. '+hour+' hours known, '+(hours-hour)+' to predict.')
+}
+function fitCutoff(){
+  // On a narrow screen the first days are off to the left. Keep the line in view.
+  const plot=cutoff.parentElement.getBoundingClientRect(), view=cutoff.closest('.strip-view').getBoundingClientRect()
+  cutoff.min=Math.max(24,Math.ceil((view.left-plot.left)/plot.width*hours)+8)
+  showCutoff()
+}
+// The native thumb travels less than the full width, so place the line from the pointer.
+function dragCutoff(event){
+  const plot=cutoff.parentElement.getBoundingClientRect()
+  const hour=Math.round((event.clientX-plot.left)/plot.width*hours)
+  cutoff.value=Math.min(cutoff.max,Math.max(cutoff.min,hour))
+  showCutoff()
+}
+cutoff.hidden=false
+cutoff.addEventListener('input',showCutoff)
+cutoff.addEventListener('pointerdown',event=>{
+  event.preventDefault()
+  cutoff.focus({preventScroll:true})
+  cutoff.setPointerCapture(event.pointerId)
+  dragCutoff(event)
+})
+cutoff.addEventListener('pointermove',event=>{if(cutoff.hasPointerCapture(event.pointerId))dragCutoff(event)})
+window.addEventListener('resize',fitCutoff)
+fitCutoff()
