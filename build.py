@@ -39,6 +39,11 @@ def validate_path(name):
 def validate(files):
     for name, data in files.items():
         validate_path(name)
+        # A reference can be a survey paper. Ignore just this JSON classification
+        # in the two literature exports, retaining all path and link checks.
+        if name in ('echotime/assets/literature.json',
+                    'echotime/references/time-series-similarity-literature.json'):
+            data = data.replace(b'"source_type": "survey"', b'"source_type": "paper"')
         if Path(name).suffix.lower() in {
             '.html', '.md', '.css', '.js', '.svg', '.xml', '.atom', '.json', '.txt', '.py'
         } and RESTRICTED.search(data):

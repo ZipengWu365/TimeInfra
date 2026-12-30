@@ -30,6 +30,18 @@ class PublicSite(unittest.TestCase):
             self.assertEqual(urls.count(build.BASE + path), 1)
             self.assertIn(path + 'index.html' if not path or path.endswith('/') else path, self.files)
 
+    def test_literature_classification_and_restricted_links(self):
+        record = b'{"source_type": "survey"}'
+        for name in ('echotime/assets/literature.json',
+                     'echotime/references/time-series-similarity-literature.json'):
+            files = {name: record}
+            build.validate(files)
+            self.assertEqual(files[name], record)
+            with self.assertRaises(ValueError):
+                build.validate({name: b'{"source_type": "survey", "href": "/survey' b'/"}'})
+        with self.assertRaises(ValueError):
+            build.validate({'other.json': record})
+
     def test_community_subset(self):
         community = build.assemble(community=True)
         build.validate(community)

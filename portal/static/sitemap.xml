@@ -110,6 +110,20 @@
   <url><loc>https://timeinfra.tech/detime/tutorials/visual-univariate/</loc></url>
   <url><loc>https://timeinfra.tech/detime/why/</loc></url>
   <url><loc>https://timeinfra.tech/echotime/</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/about.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/api.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/articles/</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/articles/time-series-similarity-guide.en.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/articles/what-time-series-similarity-measures.en.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/atlas.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/blog/btc_vs_gold_under_shocks.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/blog/github_breakout_analogs.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/blog/heatwave_vs_grid_load.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/datasets.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/examples.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/getting-started.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/guide.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/guide/</loc></url>
   <url><loc>https://timeinfra.tech/echotime/guide/agents.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/guide/api.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/guide/ecosystem.html</loc></url>
@@ -124,11 +138,21 @@
   <url><loc>https://timeinfra.tech/echotime/guide/scenarios.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/guide/similarity-lab.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/guide/tutorials.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/industrial.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/installation.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/library.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/local_demo.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/metrics.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/performance.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/playground.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/references/time-series-similarity-literature.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/releases.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/reports/btc_vs_gold_similarity.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/reports/energy_load_heatwave_report.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/reports/github_breakout_similarity.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/reports/irregular_patient_vitals_report.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/reports/weekly_website_traffic_report.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/research.html</loc></url>
   <url><loc>https://timeinfra.tech/echotime/start-here.html</loc></url>
+  <url><loc>https://timeinfra.tech/echotime/tutorials.html</loc></url>
 </urlset>
