@@ -168,54 +168,226 @@ def application_example(app,info,by):
 <div class="links-row">{link('resources.html#type=model&q='+model['id'],model['name']+' →')}{walkthrough_links(model)}</div></section>"""
 
 
-def signal_menu(app,info,by):
-    """Keep the examples and all checkpoint links readable without scripting."""
-    if not info.get('signals'):return ''
-    choices=''
-    guides=''
-    for slug,s in info['signals'].items():
-        key=app+'-'+slug
-        count=len({by[i]['family'] for i in info['models'] if slug in by[i].get('signals',[])})
-        dataset=by[s['dataset']]
-        demo=walkthrough_links(by[s['example_model']],False) if s.get('example_model') else ''
-        model_url='resources.html#type=model&topic='+slug
-        compare=model_url+'&compare='+','.join(s['compare'])
-        choices+=f"""<a data-filter-signal="{slug}" href="#{key}"><strong>{e(s['name'])}<span aria-hidden="true">↘</span></strong>
-<span>{e(s['caption'])}</span><small>{e(s['example'])}</small></a>"""
-        guides+=f"""<div class="signal-guide" data-signal="{slug}" id="{key}">
-<h3>{e(s['question'])}</h3><p>{e(s['note'])}</p>
-<div class="links-row"><a class="js-only" href="{e(compare)}">Compare inputs →</a>
-<a href="{e(model_url)}">{count} {'family' if count==1 else 'families'} in Model Zoo →</a>{demo}
-<a href="{e(dataset['url'])}">Example data · {e(dataset['name'])} ↗</a></div></div>"""
-    for slug,s in info.get('benchmark_paths',{}).items():
-        key=app+'-'+slug
-        test=by[s['featured']]
-        dataset=by[test['dataset']]
-        models=''
-        if s.get('compare'):
-            count=sum(slug in by[i].get('signals',[]) for i in info['models'])
-            models=link('resources.html#type=model&topic='+slug,f'{count} trained models →')
-            models+=link(by[test['trained_models'][0]]['checkpoint_url'],'Get the gesture model ↗')
-        choices+=f'''<a data-filter-signal="{slug}" href="#{key}"><strong>{e(s['name'])}<span aria-hidden="true">↘</span></strong>
-<span>{e(s['caption'])}</span><small>{e(s['example'])}</small></a>'''
-        guides+=f'''<div class="signal-guide" data-signal="{slug}" id="{key}">
-<h3>{e(s['question'])}</h3><p>{e(s['note'])}</p>
-<div class="links-row">{models}{link('atlas.html#'+test['atlas'],'How the gesture test works →')}
-{link(test['url'],'Evaluation notebook ↗')}{link(dataset['examples']['Data instructions'],'Get the data ↗')}</div></div>'''
-    title='What did you record?' if app=='wearables' else 'Which signal do you have?'
-    return f"""<section class="signal-menu" aria-labelledby="{app}-choose">
-<div class="signal-heading"><h2 id="{app}-choose">{title}</h2><a class="js-only" href="#{app}" data-filter-signal="">Show all</a></div>
-<div class="signal-options">{choices}</div><div aria-live="polite">{guides}</div></section>"""
+def plural(n, singular, plural_word=None):
+    word = singular if n == 1 else (plural_word or singular + 's')
+    return f'{n} {word}'
 
 
-def specialized_listing(app,records):
-    specific=[r for r in records if r.get('signals')]
-    general=[r for r in records if not r.get('signals')]
-    noun='activity recognition' if app=='wearables' else 'physiology and brain signals'
-    return (f'<div class="signal-models">{group("models",specific)}</div>'
-            f'<div class="general-models"><h3 class="subgroup">General models to try for {noun}</h3>'
-            '<p class="explain">Use these as baselines. Check how they handle your channels and sampling rate.</p>'
-            +group('models',general)+'</div>')
+def app_categories(info, by):
+    """Unify signals, benchmark paths, and dataset types into one ordered category list."""
+    cats = []
+    for slug, s in info.get('signals', {}).items():
+        datasets = [i for i in s.get('datasets', []) if i in by]
+        benchmarks = [i for i in s.get('benchmarks', []) if i in by]
+        model_families = len({by[i]['family'] for i in info['models'] if i in by and slug in by[i].get('signals', [])})
+        cats.append({
+            'slug': slug, 'kind': 'signal', 'name': s['name'], 'caption': s['caption'],
+            'question': s['question'], 'note': s['note'], 'datasets': datasets,
+            'benchmarks': benchmarks, 'model_families': model_families, 'raw': s,
+        })
+    for slug, s in info.get('benchmark_paths', {}).items():
+        datasets = [i for i in info['datasets'] if i in by and by[i].get('benchmark_signal') == slug]
+        benchmarks = [i for i in info['benchmarks'] if i in by and by[i].get('benchmark_signal') == slug]
+        model_families = len({by[i]['family'] for i in info['models'] if i in by and slug in by[i].get('signals', [])})
+        model_versions = sum(slug in by[i].get('signals', []) for i in info['models'] if i in by)
+        cats.append({
+            'slug': slug, 'kind': 'benchmark_path', 'name': s['name'], 'caption': s['caption'],
+            'question': s['question'], 'note': s['note'], 'datasets': datasets,
+            'benchmarks': benchmarks, 'model_families': model_families,
+            'model_versions': model_versions, 'raw': s,
+        })
+    for slug, s in info.get('data_types', {}).items():
+        datasets = [i for i in s.get('datasets', []) if i in by]
+        benchmarks = [i for i in s.get('benchmarks', []) if i in by]
+        model_ids = [i for i in s.get('models', []) if i in by]
+        model_families = len({by[i]['family'] for i in model_ids})
+        cats.append({
+            'slug': slug, 'kind': 'data_type', 'name': s['name'], 'caption': s['caption'],
+            'question': s['question'], 'note': s['note'], 'datasets': datasets,
+            'benchmarks': benchmarks, 'models': model_ids, 'model_families': model_families, 'raw': s,
+        })
+    return cats
+
+
+def category_count_line(cat):
+    parts = []
+    if cat['datasets']:
+        parts.append(plural(len(cat['datasets']), 'dataset'))
+    if cat['benchmarks']:
+        parts.append(plural(len(cat['benchmarks']), 'benchmark'))
+    if cat['model_families']:
+        parts.append(plural(cat['model_families'], 'model family', 'model families'))
+    return ' · '.join(parts)
+
+
+def category_maps(cats, info, by):
+    """Map dataset, benchmark, and category-specific model IDs to their (slug, name) list."""
+    ds_map = defaultdict(list)
+    bm_map = defaultdict(list)
+    model_map = defaultdict(list)
+    family_cats = defaultdict(list)
+    for cat in cats:
+        pair = (cat['slug'], cat['name'])
+        for i in cat['datasets']:
+            if pair not in ds_map[i]:
+                ds_map[i].append(pair)
+        for i in cat['benchmarks']:
+            if pair not in bm_map[i]:
+                bm_map[i].append(pair)
+        for i in cat.get('models', []):
+            fam = by[i]['family']
+            if pair not in family_cats[fam]:
+                family_cats[fam].append(pair)
+    by_slug = {c['slug']: c['name'] for c in cats}
+    for i in info['models']:
+        if i not in by:
+            continue
+        r = by[i]
+        for s in r.get('signals', []):
+            if s in by_slug:
+                pair = (s, by_slug[s])
+                if pair not in model_map[i]:
+                    model_map[i].append(pair)
+        for pair in family_cats.get(r['family'], []):
+            if pair not in model_map[i]:
+                model_map[i].append(pair)
+    return ds_map, bm_map, model_map
+
+
+def dataset_type_menu(app, info, by, cats):
+    """Render the interactive dataset-type chooser and no-JS overview panels."""
+    if not cats:
+        return ''
+    choices = ''
+    guides = ''
+    for cat in cats:
+        slug = cat['slug']
+        s = cat['raw']
+        key = app + '-' + slug
+        counts = category_count_line(cat)
+        choices += (
+            f'<a data-filter-signal="{slug}" href="#{key}">'
+            f'<strong>{e(cat["name"])}<span aria-hidden="true">↘</span></strong>'
+            f'<span>{e(cat["caption"])}</span><small>{e(counts)}</small></a>'
+        )
+        links = ''
+        if cat['kind'] == 'signal':
+            dataset = by[s['dataset']]
+            demo = walkthrough_links(by[s['example_model']], False) if s.get('example_model') else ''
+            model_url = 'resources.html#type=model&topic=' + slug
+            compare = model_url + '&compare=' + ','.join(s['compare'])
+            n_fam = cat['model_families']
+            links += f'<a class="js-only" href="{e(compare)}">Compare inputs →</a>'
+            links += f'<a href="{e(model_url)}">{plural(n_fam, "family", "families")} in Model Zoo →</a>{demo}'
+            links += f'<a href="{e(dataset["url"])}">Example data · {e(dataset["name"])} ↗</a>'
+        elif cat['kind'] == 'benchmark_path':
+            test = by[s['featured']]
+            dataset = by[test['dataset']]
+            if s.get('compare'):
+                links += link('resources.html#type=model&topic=' + slug, f'{cat["model_versions"]} trained models →')
+                links += link(by[test['trained_models'][0]]['checkpoint_url'], 'Get the gesture model ↗')
+            links += link('atlas.html#' + test['atlas'], 'How the gesture test works →')
+            links += link(test['url'], 'Evaluation notebook ↗')
+            links += link(dataset['examples']['Data instructions'], 'Get the data ↗')
+        else:
+            if cat['datasets']:
+                links += f'<a data-jump-track="datasets" href="#{app}-datasets">See {plural(len(cat["datasets"]), "dataset")} ↓</a>'
+            if cat['benchmarks']:
+                links += f'<a data-jump-track="benchmarks" href="#{app}-benchmarks">See {plural(len(cat["benchmarks"]), "benchmark")} ↓</a>'
+            if s.get('atlas'):
+                links += link('atlas.html#' + s['atlas'], (s.get('atlas_label') or 'Compare settings in Atlas') + ' →')
+            if s.get('recipe'):
+                links += link('lab.html#' + s['recipe'], (s.get('recipe_label') or 'Try starter recipe') + ' →')
+            if cat['model_families']:
+                links += f'<a data-jump-track="models" href="#{app}-models">See domain weights ↓</a>'
+        attrs = ''
+        if s.get('dataset_note'):
+            attrs += f' data-dataset-note="{e(s["dataset_note"])}"'
+        if s.get('benchmark_note'):
+            attrs += f' data-benchmark-note="{e(s["benchmark_note"])}"'
+        guides += (
+            f'<div class="signal-guide" data-signal="{slug}" data-name="{e(cat["name"])}" id="{key}"{attrs}>'
+            f'<h3>{e(cat["question"])}</h3><p>{e(cat["note"])}</p>'
+            f'<div class="links-row">{links}</div></div>'
+        )
+    return (
+        f'<section class="signal-menu" aria-labelledby="{app}-choose">'
+        f'<div class="signal-heading"><h2 id="{app}-choose">Explore by dataset type</h2>'
+        f'<a class="js-only" href="#{app}" data-filter-signal="">Show all</a></div>'
+        f'<div class="signal-options" data-count="{len(cats)}">{choices}</div>'
+        f'<div aria-live="polite">{guides}</div></section>'
+    )
+
+
+def specialized_listing(app, app_name, records, model_map):
+    specific = [r for r in records if model_map.get(r['id'])]
+    general = [r for r in records if not model_map.get(r['id'])]
+    # Keep single-group listing unless both specific and general groups have at least 2 main entries.
+    if (sum(r.get('main', True) for r in specific) < 2
+            or sum(r.get('main', True) for r in general) < 2):
+        return group('models', records, model_map, app)
+    return (
+        '<div class="signal-models">'
+        '<h3 class="subgroup" data-default-title="Domain-specific pretrained weights">Domain-specific pretrained weights</h3>'
+        + group('models', specific, model_map, app)
+        + '</div>'
+        f'<div class="general-models"><h3 class="subgroup">General foundation models for {e(app_name)}</h3>'
+        f'<p class="explain">General-purpose time series models applicable across {e(app_name)} tasks. '
+        'Check channel handling and sampling rates before fine-tuning.</p>'
+        + group('models', general) + '</div>'
+    )
+
+
+def application_updates(app, info, by, issues):
+    """Render research notes, curated guides, interactive examples, and Weekly software updates."""
+    blocks = [f'<div class="guard"><b>Before you start</b> {e(info["guard"])}</div>']
+    actions = ''
+    if info.get('recipe'):
+        actions += link('lab.html#' + info['recipe'], 'Check your design and get the code →')
+    if info.get('action'):
+        url = info['action']
+        actions += link(url, {'tools': 'Open tool guide →', 'lab': 'Check experiment design →',
+                              'atlas': 'Compare test settings in Atlas →'}[url.split('.')[0]])
+    actions += link('resources.html#type=all&topic=' + app, f'All {info["name"]} entries in Hub →')
+    actions += link('weekly.html', 'TimeInfra Weekly →')
+    actions += link('correction.html', 'Suggest a dataset or correction →')
+    blocks.append(f'<div class="links-row">{actions}</div>')
+    if info.get('resource_guide') and info['resource_guide'] in by:
+        blocks.append(
+            '<div class="guide-feature"><h3 class="subgroup">Curated field guide</h3>'
+            + card(by[info['resource_guide']], place=' first last') + '</div>'
+        )
+    walk = application_example(app, info, by)
+    if walk:
+        blocks.append(walk)
+    releases = []
+    for issue in issues:
+        for rel in issue.get('releases', []):
+            if rel.get('impact') == 'Routine':
+                continue
+            rid = rel['id']
+            if rid in by and app in by[rid].get('applications', []):
+                releases.append(rel)
+    if releases:
+        items = ''
+        for rel in releases:
+            res = by[rel['id']]
+            items += (
+                f'<li><time datetime="{e(rel["date"])}">{e(rel["date"])}</time>'
+                f'<div><strong>{link("weekly.html#" + rel["id"] + "-" + rel["version"], res["name"] + " " + rel["version"] + " · " + rel["title"] + " →")}</strong>'
+                f'<p>{e(rel["change"])}</p></div></li>'
+            )
+        blocks.append(
+            '<div class="update-box"><h3 class="subgroup">Recent software &amp; field updates</h3>'
+            f'<ul class="update-list">{items}</ul></div>'
+        )
+    else:
+        blocks.append(
+            '<div class="update-box"><h3 class="subgroup">Field news &amp; release tracking</h3>'
+            '<p class="explain">Track package releases, breaking parameter fixes, and reproduction checks across time series libraries in '
+            + link('weekly.html', 'TimeInfra Weekly →') + '</p></div>'
+        )
+    return f'<div class="track field-updates" id="{app}-updates"><h2>Guides, Research Notes &amp; Updates</h2>{"".join(blocks)}</div>'
 
 
 def signal_card(r):
@@ -271,10 +443,11 @@ def model_body(r):
 {link(r['url'],label)}{extra}{facts(r)}</div>"""
 
 
-def card(r,versions=(),place=''):
+def card(r,versions=(),place='',cats=(),app_slug=''):
     key=r['id']
     affiliated='<span class="affiliation" title="Affiliated with TimeInfra"><span aria-hidden="true">★</span> Affiliated</span>' if r['affiliated'] else ''
     marker=' data-affiliated' if r['affiliated'] else ''
+    cat_attr=' data-categories="'+' '.join(slug for slug,_ in cats)+'"' if cats else ''
     if r['type']=='model':
         others=[v for v in versions if v['id']!=key]
         contents=model_body(r)
@@ -300,6 +473,8 @@ def card(r,versions=(),place=''):
     else:
         kind=r.get('format',r['type'].title())
         if r.get('version'):kind+=' · '+r['version']
+        cat_links=' · '.join(link('#'+app_slug+'-'+slug,name) for slug,name in cats) if cats and app_slug else ''
+        identity=(cat_links+' · '+e(kind)) if cat_links else e(kind)
         actions=''
         if r.get('example_model'):
             actions+=link('resources.html#type=model&q='+r['example_model'],'See the model →')
@@ -322,12 +497,12 @@ def card(r,versions=(),place=''):
         methods=f'<p class="methods">{e(r["algorithms"])}</p>' if r.get('algorithms') else ''
         if r.get('metric'):
             methods=f'<div class="benchmark-score"><span><b>Score</b> {e(r["metric"])}</span><span><b>Split</b> {e(r["official_split"])}</span></div>'
-        contents=f"""<div class="identity-line">{e(kind)}</div><h4>{link(r['url'],title)}</h4>
+        contents=f"""<div class="identity-line">{identity}</div><h4>{link(r['url'],title)}</h4>
 <p>{e(r['summary'])}</p>{methods}<div class="resource-actions">{actions}{facts(r)}</div>"""
-    return f"""<article class="resource{place}"{marker} data-entry="{key}" data-date="{r['release_date']}"><div class="when">{stamp(r)}{affiliated}</div><div>{contents}</div></article>"""
+    return f"""<article class="resource{place}"{marker}{cat_attr} data-entry="{key}" data-date="{r['release_date']}"><div class="when">{stamp(r)}{affiliated}</div><div>{contents}</div></article>"""
 
 
-def group(section,records):
+def group(section,records,cat_map=None,app_slug=''):
     families=defaultdict(list)
     ordered=by_date(records)
     for r in ordered:
@@ -340,7 +515,8 @@ def group(section,records):
         place=' first' if i==0 else ''
         if i==0 or rows[i-1]['release_date'][:4]!=r['release_date'][:4]:place+=' turn'
         if i==len(rows)-1:place+=' last'
-        cards.append(card(r,families.get(r.get('family'),[]),place))
+        cats=cat_map.get(r['id'],()) if cat_map else ()
+        cards.append(card(r,families.get(r.get('family'),[]),place,cats,app_slug))
     return '<div class="records" data-group="'+section+'">'+''.join(cards)+'</div>'
 
 
@@ -348,10 +524,49 @@ TRAY="""<div class="tray" hidden><span id="trayCount" role="status"></span>
 <button id="clear">Clear</button><button id="compare" class="ink-btn">Compare →</button></div>"""
 
 
-def path_page(category,paths,by,shell,protocols):
+def application_path(key,info,by,issues):
+    cats=app_categories(info,by)
+    ds_map,bm_map,model_map=category_maps(cats,info,by)
+    sections=[
+        ('datasets','Datasets','Datasets & Collections',ds_map),
+        ('benchmarks','Benchmarks','Benchmarks & Leaderboards',bm_map),
+        ('models','Model weights','Model Weights & Foundation Models',model_map),
+        ('tools','Methods & toolkits','Methods & Open-Source Toolkits',None),
+    ]
+    toc=''
+    parts=''
+    for section,toc_label,title,cmap in sections:
+        records=[by[i] for i in info[section] if i in by]
+        if not records:
+            continue
+        tag=key+'-'+section
+        toc+=link('#'+tag,toc_label)
+        if section=='models':
+            parts+=f'<div class="field-divider"><span>Models, methods &amp; updates in {e(info["name"])}</span></div>'
+            listing=specialized_listing(key,info['name'],records,model_map)
+            parts+=f'<div class="track" id="{tag}"><h2>{e(title)}</h2>{listing}</div>'
+        elif section in ('datasets','benchmarks'):
+            listing=group(section,records,cmap,key)
+            parts+=f'<div class="track" id="{tag}"><h2>{e(title)}</h2><p class="empty-track" hidden></p>{listing}</div>'
+        else:
+            listing=group(section,records)
+            parts+=f'<div class="track" id="{tag}"><h2>{e(title)}</h2>{listing}</div>'
+    toc+=link('#'+key+'-updates','Guides & updates')
+    parts+=application_updates(key,info,by,issues)
+    return (
+        f'<div class="path {key}" id="{key}"><div class="path-title"><h1>{e(info["name"])}</h1>{drawing(key)}</div>'
+        f'<p class="definition">{e(info["summary"])}</p>{dataset_type_menu(key,info,by,cats)}'
+        f'<div class="path-controls"><div>{toc}</div>{order()}</div>{parts}</div>'
+    )
+
+
+def path_page(category,paths,by,shell,protocols,issues=()):
     jump=''.join(f'<a href="#{key}">{e(p["name"])}</a>' for key,p in paths.items())
     body=f'<div class="path-layout"><aside class="path-side"><div class="eyebrow">{CATEGORIES[category]}</div>{jump}</aside><div class="paths">'
     for key,info in paths.items():
+        if category=='applications':
+            body+=application_path(key,info,by,issues)
+            continue
         actions=''
         if info['recipe']:
             actions+=link('lab.html#'+info['recipe'],'Check your design and get the code →')
@@ -360,8 +575,7 @@ def path_page(category,paths,by,shell,protocols):
             actions+=link(url,{'tools':'Open tool guide →','lab':'Check experiment design →','atlas':'Compare test settings in Atlas →'}[url.split('.')[0]])
         parts=''
         toc=''
-        sequence=('models','benchmarks','tools','datasets') if info.get('signals') else GROUPS
-        for section in sequence:
+        for section in GROUPS:
             title=GROUPS[section]
             records=[by[i] for i in info[section] if i in by]
             if not records:continue
@@ -381,15 +595,9 @@ def path_page(category,paths,by,shell,protocols):
                       'clustering':'Combine the embeddings of each series into one, then run K-Means or spectral clustering. Don’t use labels to choose the embedding.',
                       'anomaly-detection':'Score each point by how far the model’s reconstruction or forecast is from the real value. Fix the alert threshold before testing.',
                       'imputation':'Check which values the model treats as missing. The BRITS checkpoint is a third-party PyPOTS example. TSI-Bench has recipes for training SAITS and CSDI.',
-                      'classification':'Compare two approaches on the same data folds. One adds a classifier to a frozen pretrained model, the other is trained for the task.',
-                      'healthcare':'Check sensor modality and patient separation before transferring a general-purpose encoder.'}.get(key)
+                      'classification':'Compare two approaches on the same data folds. One adds a classifier to a frozen pretrained model, the other is trained for the task.'}.get(key)
                 if note:extra=f'<p class="explain">{e(note)}</p>'
-            if section=='models' and info.get('signals'):
-                title='Models for your signal' if key=='healthcare' else 'Activity recognition models'
-                extra=''
-                listing=specialized_listing(key,records)
-            else:
-                listing=group(section,records)
+            listing=group(section,records)
             if section=='tools' and info.get('tool_groups'):
                 listing=''.join('<h3 class="subgroup">'+e(label)+'</h3>'+group(section,[by[i] for i in ids])
                                 for label,ids in info['tool_groups'].items())
@@ -399,7 +607,7 @@ def path_page(category,paths,by,shell,protocols):
             parts+=f'<div class="track" id="{tag}"><h2>{e(title)}</h2>{extra}{listing}</div>'
         guide=card(by[info['resource_guide']]) if info.get('resource_guide') else ''
         body+=f"""<div class="path {key}" id="{key}"><div class="path-title"><h1>{e(info['name'])}</h1>{drawing(key)}</div>
-<p class="definition">{e(info['summary'])}</p>{application_example(key,info,by)}{signal_menu(key,info,by)}<div class="guard"><b>Before you start</b> {e(info['guard'])}</div><div class="links-row">{actions}</div>
+<p class="definition">{e(info['summary'])}</p><div class="guard"><b>Before you start</b> {e(info['guard'])}</div><div class="links-row">{actions}</div>
 {guide}<div class="path-controls"><div>{toc}</div>{order()}</div>{parts}</div>"""
     return shell(CATEGORIES[category],body+'</div></div>'+TRAY,['registry','portal'])
 

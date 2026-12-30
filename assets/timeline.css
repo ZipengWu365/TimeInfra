@@ -82,7 +82,7 @@
 .resource.last .when:before{bottom:auto;height:30px}
 .resource.first.last .when:before,.path>.resource .when:before{display:none}
 .resource .when:after{content:"";position:absolute;left:103px;top:28px;width:12px;height:12px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px var(--paper)}
-body .path h3.subgroup{font-size:17px;color:var(--dim);margin:24px 0 12px}
+body .path h3.subgroup{font-size:17px;font-weight:610;color:var(--dim);margin:24px 0 12px}
 .resource .when{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:23px}
 .resource time{font-size:14px;line-height:22px;color:var(--ink);font-weight:560;font-variant-numeric:tabular-nums}
 .resource time b{font-weight:450;color:var(--dim)}
@@ -256,38 +256,59 @@ a.github-star:hover,a.github-star:focus-visible{background:#ffefbf;border-color:
 @media(max-width:480px){
 }
 
-/* Inputs that determine whether a specialist model is usable. */
+/* Dataset-type explorer and domain resource sections on Real-World Applications. */
 .signal-menu{margin:22px 0 18px}
 .signal-heading,.signal-options strong{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .signal-heading{margin:0 0 10px}
-.sheet .signal-heading h2{font-size:19px;line-height:1.3;letter-spacing:-.025em;margin:0}
+.sheet .signal-heading h2{font-size:19px;font-weight:610;line-height:1.3;letter-spacing:-.025em;margin:0}
 .signal-heading a{font-size:14px;white-space:nowrap}
 .signal-heading a[aria-current]{visibility:hidden}
-.signal-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.wearables .signal-options{grid-template-columns:repeat(3,minmax(0,1fr))}
-.sheet .signal-options a{display:block;padding:13px 15px 12px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px}
-.signal-options strong{font-size:17px;line-height:1.35;letter-spacing:-.025em}
+.signal-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.signal-options[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.signal-options[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sheet .signal-options a{display:flex;flex-direction:column;padding:13px 15px 12px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:0}
+.signal-options strong{font-size:17px;font-weight:610;line-height:1.35;letter-spacing:-.025em}
 .signal-options strong span{color:var(--tone);font-size:16px}
-.signal-options a>span{display:block;color:var(--dim);font-weight:430;font-size:14px;margin-top:4px}
-.signal-options a>small{display:block;font-size:13px;color:var(--tone);margin:8px 0 0;line-height:1.35}
+.signal-options a>span{display:block;color:var(--dim);font-weight:400;font-size:14px;margin-top:4px;line-height:1.4}
+.signal-options a>small{display:block;font-size:13px;font-weight:550;color:var(--tone);margin-top:auto;padding-top:8px;line-height:1.35}
 .sheet .signal-options a:hover,.sheet .signal-options a[aria-current]{text-decoration:none;border-color:var(--tone);box-shadow:inset 0 0 0 1px var(--tone)}
 .sheet .signal-options a[aria-current],.signal-guide{background:var(--wash)}
-.finance .application-example{margin-bottom:18px}
 .signal-guide{margin-top:12px;padding:15px 18px;border-radius:12px;scroll-margin-top:16px}
-.sheet .signal-guide h3{font-size:18px;line-height:1.35;margin:0 0 6px}
-.sheet .signal-guide p{color:#364362;font-size:15px;line-height:1.5}
+.sheet .signal-guide h3{font-size:18px;font-weight:610;line-height:1.35;letter-spacing:-.025em;margin:0 0 6px}
+.sheet .signal-guide p{color:#364362;font-size:15px;line-height:1.55}
 .signal-guide .links-row{margin:10px 0 0;gap:6px 22px}
 .signal-guide .links-row a,.signal-heading a{color:var(--tone)}
-.signal-menu+.guard{font-size:14px;padding:11px 16px}
-.signal-menu~.links-row{margin:10px 0 3px}
+.field-divider{display:flex;align-items:center;gap:14px;margin:52px 0 -22px;color:var(--blue);font-size:14px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none}
+.field-divider:before,.field-divider:after{content:"";height:1px;background:var(--line);flex:1}
+.field-divider:before{flex:0 0 22px}
+.empty-track{margin:0 0 10px;padding:15px 20px;border-radius:12px;background:var(--wash);color:#354462;font-size:15px;line-height:1.6}
+.empty-track a{color:var(--blue);font-weight:560}
+.field-updates .guard{margin:0 0 14px}
+.field-updates .application-example{margin:18px 0 4px}
+.guide-feature{margin:18px 0 6px}
+.guide-feature .resource .when:before{display:none}
+.update-box{margin-top:22px}
+.update-box .explain{margin-top:0}
+.update-box .explain a{color:var(--blue);font-weight:560}
+.update-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.update-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 34px;padding:18px 0;border-bottom:1px solid var(--line)}
+.update-list time{font-size:14px;font-weight:560;line-height:22px;color:var(--ink);font-variant-numeric:tabular-nums;padding-top:2px}
+.update-list strong{display:block;font-size:18px;font-weight:610;letter-spacing:-.025em;line-height:1.35}
+.update-list strong a{color:var(--ink);font-weight:610}
+.update-list strong a:hover{color:var(--blue)}
+.update-list p{margin:5px 0 0;font-size:15px;line-height:1.55;color:var(--dim);max-width:74ch}
 .resource .signal-tip{line-height:1.5;margin:4px 0 13px;font-size:15px;color:#354561;max-width:80ch}
 .resource .identity-line a{font-weight:600}
 .resource .sources code,#comparison td a{overflow-wrap:anywhere}
 .general-models .explain{margin-top:0}
 @media(max-width:1120px){
-  .signal-options{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sheet .signal-options a{padding:10px 13px}
-  .signal-options a>small{margin-top:4px}
+  .signal-options,.signal-options[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .signal-options[data-count="3"]>a:last-child,.signal-options[data-count="5"]>a:last-child{grid-column:1/-1}
+  .sheet .signal-options a{padding:11px 13px}
+  .signal-options a>small{padding-top:5px}
+}
+@media(max-width:740px){
+  .update-list li{grid-template-columns:minmax(0,1fr);gap:4px}
 }
 @media(max-width:600px){
   .signal-options{gap:8px}
@@ -300,6 +321,7 @@ a.github-star:hover,a.github-star:focus-visible{background:#ffefbf;border-color:
   .signal-guide{padding:12px}
   .sheet .signal-guide h3{font-size:16px}
   .signal-guide .links-row{gap:8px 16px}
+  .field-divider{margin:42px 0 -14px;font-size:13px}
 }
 
 #comparison .signal-table{min-height:0;padding:0 0 10px}
@@ -314,17 +336,8 @@ a.github-star:hover,a.github-star:focus-visible{background:#ffefbf;border-color:
   .signal-table tbody th:first-child{background:#edf1ff}
 }
 
-/* Task-specific benchmark links use the same signal chooser as model cards. */
-.benchmark-view>.guard,.benchmark-view>.links-row,.benchmark-view>.resource{display:none}
 .benchmark-score{display:flex;gap:6px 24px;flex-wrap:wrap;color:var(--dim);font-size:14px;margin:8px 0 14px}
 .benchmark-score b{color:var(--ink);margin-right:4px}
-@media(max-width:910px){
-  .wearables .signal-options{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wearables [data-filter-signal="semg"]{grid-column:1/-1}
-}
-
-.benchmark-view .signal-guide{scroll-margin-top:80vh}
-.benchmark-view .path-controls{margin-top:4px}
 
 /* Dots that count weekly releases. */
 .week{display:flex;gap:9px}

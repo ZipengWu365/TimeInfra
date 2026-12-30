@@ -94,9 +94,9 @@ with sync_playwright() as engine:
                 check_project(page.locator('#'+guide+' .identity[data-affiliated]'),'strong a',docs,repo)
                 scan(page)
             go('applications.html#wearables')
-            featured=page.locator('#wearables > [data-entry="wearable"]')
+            featured=page.locator('#wearables-updates [data-entry="wearable"]')
             assert page.locator('#wearables [data-entry="wearable"]').count()==1
-            assert featured.bounding_box()['y'] < page.locator('#wearables .path-controls').bounding_box()['y']
+            assert featured.bounding_box()['y'] > page.locator('#wearables-tools').bounding_box()['y']
             check_project(featured,'h4 a','https://wearable.timeinfra.tech/','ZipengWu365/awesome-wearable-ai')
             scan(page)
             if width==1440:capture('wearable-guide')

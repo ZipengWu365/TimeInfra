@@ -108,7 +108,7 @@ const dots=all('[data-dot]')
 function viewPath() {
   const paths=all('.path')
   const hash=location.hash.slice(1)
-  const match=hash.match(/^(healthcare|wearables)-([a-z]+)-(models|benchmarks|tools|datasets)$/)
+  const match=hash.match(/^(wearables|energy|traffic|healthcare|finance)-([a-z-]+)-(datasets|benchmarks|models|tools|updates)$/)
   const guide=match&&$(match[1]+'-'+match[2])
   const target=guide?.dataset.signal?$(match[1]+'-'+match[3]):$(hash)
   const active=target?.closest('.path')||paths[0]
@@ -118,31 +118,56 @@ function viewPath() {
     else a.removeAttribute('aria-current')
   }
   const signal=guide?.dataset.signal||target?.dataset.signal||''
-  const benchmark=benchmarkPaths[signal]
-  active.classList.toggle('benchmark-view',Boolean(benchmark))
-  if(applications[active.id]?.benchmark_paths){
-    const heading=$(active.id+'-benchmarks').querySelector('h2')
-    if(!heading.dataset.title)heading.dataset.title=heading.textContent
-    heading.textContent=benchmark?benchmark.name+' benchmarks':heading.dataset.title
-    const modelList=$(active.id+'-models'),benchmarks=$(active.id+'-benchmarks')
-    const modelHeading=modelList.querySelector('h2')
-    if(!modelHeading.dataset.title)modelHeading.dataset.title=modelHeading.textContent
-    modelHeading.textContent=benchmark?benchmark.name+' models':modelHeading.dataset.title
-    modelList.hidden=Boolean(benchmark&&!benchmark.compare)
-    $(active.id+'-tools').hidden=Boolean(benchmark)
-    if(benchmark)modelList.before(benchmarks)
-    else benchmarks.before(modelList)
-    for(const item of all('.track .resource',active)){
-      const key=catalog.get(item.dataset.entry).benchmark_signal
-      if(key)item.hidden=Boolean(signal&&signal!==key)
-      else if(item.closest('[data-group="benchmarks"],[data-group="datasets"]'))item.hidden=Boolean(benchmark)
-    }
-  }
+  const activeGuide=signal?$(active.id+'-'+signal):null
+  const catName=activeGuide?.dataset.name||''
   if(active.querySelector('.signal-menu')){
+    for(const section of ['datasets','benchmarks']){
+      const track=$(active.id+'-'+section)
+      if(!track)continue
+      const heading=track.querySelector('h2')
+      if(!heading.dataset.title)heading.dataset.title=heading.textContent
+      heading.textContent=signal?catName+' · '+(section==='datasets'?'Datasets':'Benchmarks'):heading.dataset.title
+      let visible=0
+      for(const item of all('.records > .resource',track)){
+        const cats=(item.dataset.categories||'').split(' ').filter(Boolean)
+        item.hidden=Boolean(signal&&!cats.includes(signal))
+        if(!item.hidden)visible++
+      }
+      const empty=track.querySelector('.empty-track')
+      if(empty){
+        if(signal&&visible===0){
+          const custom=section==='datasets'?activeGuide?.dataset.datasetNote:activeGuide?.dataset.benchmarkNote
+          if(custom)empty.textContent=custom
+          else if(section==='datasets'){
+            empty.replaceChildren('No standalone dataset is catalogued for '+catName+' yet — ',link('correction.html','suggest a dataset →'))
+          }else{
+            empty.replaceChildren('No standalone benchmark protocol is catalogued for '+catName+' yet — see the datasets and pretrained models below, or ',link('correction.html','suggest a benchmark →'))
+          }
+          empty.hidden=false
+        }else empty.hidden=true
+      }
+    }
+    const specWrap=active.querySelector('.signal-models')
+    if(specWrap){
+      let visibleModels=0
+      for(const row of all('.resource',specWrap)){
+        const cats=(row.dataset.categories||'').split(' ').filter(Boolean)
+        row.hidden=Boolean(signal&&!cats.includes(signal))
+        if(!row.hidden)visibleModels++
+        const fold=row.querySelector('.variants')
+        if(fold)fold.open=Boolean(signal&&!row.hidden&&fold.querySelectorAll('.variant').length<=2)
+      }
+      const sub=specWrap.querySelector('h3.subgroup')
+      if(sub)sub.textContent=signal?'Pretrained weights for '+catName:sub.dataset.defaultTitle
+      specWrap.hidden=Boolean(signal&&visibleModels===0)
+    }
     for(const a of all('.path-controls>div:first-child a',active)){
       const section=a.hash.split('-').pop()
-      a.hidden=Boolean(benchmark&&(section==='tools'||(section==='models'&&!benchmark.compare)))
       a.href='#'+active.id+'-'+(signal?signal+'-':'')+section
+    }
+    for(const a of all('.signal-guide [data-jump-track]',active)){
+      const slug=a.closest('.signal-guide').dataset.signal
+      a.href='#'+active.id+'-'+slug+'-'+a.dataset.jumpTrack
     }
   }
   for(const item of all('[data-signal]',active))item.hidden=item.dataset.signal!==signal
@@ -150,17 +175,10 @@ function viewPath() {
     if(button.dataset.filterSignal===signal)button.setAttribute('aria-current','true')
     else button.removeAttribute('aria-current')
   }
-  for(const row of all('.signal-models .resource',active)){
-    row.hidden=Boolean(signal&&!models.get(row.dataset.entry).signals.includes(signal))
-    const fold=row.querySelector('.variants')
-    if(fold)fold.open=Boolean(signal&&!row.hidden&&fold.querySelectorAll('.variant').length<=2)
-  }
-  for(const group of all('.general-models',active))group.hidden=Boolean(signal)
   markYears()
   const title=active.querySelector('h1').textContent
-  const prefix=benchmark?benchmark.name+' benchmarks · ':signal?signals[signal].name+' models · ':''
-  document.title=prefix+title+' · TimeInfra'
-  if(target?.classList.contains('track'))target.scrollIntoView()
+  document.title=(catName?catName+' · ':'')+title+' · TimeInfra'
+  if(target?.classList.contains('track')||target?.classList.contains('application-example'))target.scrollIntoView()
   else window.scrollTo(0,0)
   for(const a of all('.dropdown a'))if(a.hash==='#'+active.id)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')

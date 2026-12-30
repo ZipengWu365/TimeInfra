@@ -44,10 +44,11 @@ with sync_playwright() as pw:
         page.wait_for_selector('#wearables-semg:visible')
         assert ids('#wearables-benchmarks')==set(tests)
         assert ids('#wearables-datasets')==datasets
-        assert not page.locator('#wearables-tools:visible').count()
-        assert page.locator('#wearables-models:visible .resource:visible').count()==3
+        assert page.locator('#wearables-tools:visible').count()==1
+        assert page.locator('#wearables-models .signal-models:visible .resource:visible').count()==3
+        assert page.locator('#wearables-models .general-models:visible').count()==1
         assert page.locator('#wearables-semg a[href*="topic=semg"]').is_visible()
-        assert page.locator('#wearables-models [data-model]:visible').count()==7
+        assert page.locator('#wearables-models .signal-models [data-model]:visible').count()==7
         assert page.locator('#wearables-benchmarks .resource:visible').first.get_attribute('data-entry')=='meta-gestures'
         page.reload()
         page.wait_for_selector('#wearables-semg:visible')
@@ -75,7 +76,7 @@ with sync_playwright() as pw:
         assert not ids('#wearables-benchmarks')&set(tests)
         assert page.locator('[data-entry=harnet-10]:visible').count()
         page.click('#wearables .signal-heading a')
-        page.wait_for_selector('#wearables .general-models:visible')
+        page.wait_for_function("document.querySelectorAll('#wearables .signal-guide:not([hidden])').length===0")
         assert {'uci-har-split','wisdm-split'}|set(tests)<=ids('#wearables-benchmarks'),(page.url,ids('#wearables-benchmarks'))
         check()
     for query in ('Meta EMG','sEMG','hand gesture recognition','wrist EMG'):

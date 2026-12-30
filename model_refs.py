@@ -102,19 +102,28 @@ def validate_routes(apps,by):
     validate_training_pairs(by)
     validate_walkthroughs(apps,by)
     keys=set()
-    for app in apps.values():
+    for app_slug,app in apps.items():
+        covered_datasets,covered_benchmarks=set(),set()
         for key,route in app.get('signals',{}).items():
             ids=route['compare']
             if (not re.fullmatch('[a-z-]+',key) or key in keys or route['dataset'] not in app['datasets']
                     or len(set(ids))!=len(ids) or not 2<=len(ids)<=3 or any(
                         i not in app['models'] or key not in by[i].get('signals',[]) for i in ids)):
                 raise ValueError('Broken signal route '+key)
+            ds=route.get('datasets',[])
+            bm=route.get('benchmarks',[])
+            if not set(ds)<=set(app['datasets']) or not set(bm)<=set(app['benchmarks']):
+                raise ValueError('Invalid dataset or benchmark list for '+key)
+            covered_datasets.update(ds)
+            covered_benchmarks.update(bm)
             keys.add(key)
         for key,path in app.get('benchmark_paths',{}).items():
             ids=path.get('compare',[])
             if key in keys or not re.fullmatch('[a-z-]+',key):
                 raise ValueError('Invalid benchmark signal '+key)
             keys.add(key)
+            covered_datasets.update(i for i in app['datasets'] if by[i].get('benchmark_signal')==key)
+            covered_benchmarks.update(i for i in app['benchmarks'] if by[i].get('benchmark_signal')==key)
             if not ids:continue
             if (not 2<=len(ids)<=3 or len(set(ids))!=len(ids) or
                 any(i not in app['models'] or key not in by[i]['signals'] for i in ids) or
@@ -126,6 +135,20 @@ def validate_routes(apps,by):
                 actual={i for i in app['models'] if by[i].get('benchmark_id')==test and key in by[i]['signals']}
                 if not actual or actual!=set(b['trained_models']):
                     raise ValueError('Invalid model links for '+test)
+        for key,dt in app.get('data_types',{}).items():
+            if key in keys or not re.fullmatch('[a-z-]+',key):
+                raise ValueError('Invalid data type '+key)
+            ds=dt.get('datasets',[])
+            bm=dt.get('benchmarks',[])
+            ms=dt.get('models',[])
+            if (not set(ds)<=set(app['datasets']) or not set(bm)<=set(app['benchmarks'])
+                    or not set(ms)<=set(app['models'])):
+                raise ValueError('Invalid dataset type membership for '+key)
+            covered_datasets.update(ds)
+            covered_benchmarks.update(bm)
+            keys.add(key)
+        if covered_datasets!=set(app['datasets']) or covered_benchmarks!=set(app['benchmarks']):
+            raise ValueError('Uncovered datasets or benchmarks on '+app_slug)
         for model in app['models']:
             r=by[model]
             if r.get('signals') and not any(by[m]['main'] and r['family']==by[m]['family']
