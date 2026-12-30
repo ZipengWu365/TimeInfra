@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Install EchoTime for Python</title><meta name="description" content="Install the EchoTime release wheel, check the package and choose optional dependencies.">
+<title>Install EchoTime for Python</title><meta name="description" content="Install EchoTime from PyPI with pip, upgrade an existing environment and check that the tutorial data and optional CPU kernels are available.">
 <meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://timeinfra.tech/echotime/installation.html"><meta property="og:url" content="https://timeinfra.tech/echotime/installation.html">
 <meta property="og:type" content="website"><meta property="og:title" content="Install EchoTime for Python">
-<meta property="og:description" content="Install the EchoTime release wheel, check the package and choose optional dependencies.">
+<meta property="og:description" content="Install EchoTime from PyPI with pip, upgrade an existing environment and check that the tutorial data and optional CPU kernels are available.">
 <meta property="og:site_name" content="EchoTime">
 <meta property="og:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
 <meta property="og:image:alt" content="EchoTime: explainable time-series similarity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image:alt" content="EchoTime: explainable time-series similarity">
 <meta name="twitter:title" content="Install EchoTime for Python">
-<meta name="twitter:description" content="Install the EchoTime release wheel, check the package and choose optional dependencies.">
+<meta name="twitter:description" content="Install EchoTime from PyPI with pip, upgrade an existing environment and check that the tutorial data and optional CPU kernels are available.">
 <meta name="twitter:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=916fc1199359"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://timeinfra.tech/echotime/installation.html#webpage", "name": "Install EchoTime for Python", "url": "https://timeinfra.tech/echotime/installation.html", "description": "Install the EchoTime release wheel, check the package and choose optional dependencies.", "inLanguage": "en", "isPartOf": {"@id": "https://timeinfra.tech/echotime/#website"}, "about": {"@id": "https://timeinfra.tech/echotime/#software"}, "breadcrumb": {"@id": "https://timeinfra.tech/echotime/installation.html#breadcrumbs"}}, {"@type": "WebSite", "@id": "https://timeinfra.tech/echotime/#website", "url": "https://timeinfra.tech/echotime/", "name": "EchoTime"}, {"@type": "SoftwareSourceCode", "@id": "https://timeinfra.tech/echotime/#software", "name": "EchoTime", "codeRepository": "https://github.com/ZipengWu365/EchoTime", "programmingLanguage": "Python", "version": "0.18.0", "author": {"@type": "Person", "name": "Zipeng Wu"}, "license": "https://opensource.org/license/mit", "url": "https://timeinfra.tech/echotime/"}, {"@type": "BreadcrumbList", "@id": "https://timeinfra.tech/echotime/installation.html#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "EchoTime", "item": "https://timeinfra.tech/echotime/"}, {"@type": "ListItem", "position": 2, "name": "Installation", "item": "https://timeinfra.tech/echotime/installation.html"}]}]}</script><script defer src="assets/search.js?v=13bb39bdf4ae"></script><script defer src="assets/site.js?v=33385476e315"></script>
+<link rel="stylesheet" href="assets/site.css?v=916fc1199359"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://timeinfra.tech/echotime/installation.html#webpage", "name": "Install EchoTime for Python", "url": "https://timeinfra.tech/echotime/installation.html", "description": "Install EchoTime from PyPI with pip, upgrade an existing environment and check that the tutorial data and optional CPU kernels are available.", "inLanguage": "en", "isPartOf": {"@id": "https://timeinfra.tech/echotime/#website"}, "about": {"@id": "https://timeinfra.tech/echotime/#software"}, "breadcrumb": {"@id": "https://timeinfra.tech/echotime/installation.html#breadcrumbs"}}, {"@type": "WebSite", "@id": "https://timeinfra.tech/echotime/#website", "url": "https://timeinfra.tech/echotime/", "name": "EchoTime"}, {"@type": "SoftwareSourceCode", "@id": "https://timeinfra.tech/echotime/#software", "name": "EchoTime", "codeRepository": "https://github.com/ZipengWu365/EchoTime", "programmingLanguage": "Python", "version": "0.18.0", "author": {"@type": "Person", "name": "Zipeng Wu"}, "license": "https://opensource.org/license/mit", "url": "https://timeinfra.tech/echotime/"}, {"@type": "BreadcrumbList", "@id": "https://timeinfra.tech/echotime/installation.html#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "EchoTime", "item": "https://timeinfra.tech/echotime/"}, {"@type": "ListItem", "position": 2, "name": "Installation", "item": "https://timeinfra.tech/echotime/installation.html"}]}]}</script><script defer src="assets/search.js?v=1abc9794d083"></script><script defer src="assets/site.js?v=33385476e315"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap mast-row">
@@ -35,19 +35,19 @@
 <nav id="mobile" aria-label="All pages" class="wrap rail" hidden><div><strong>Start here</strong><a href="getting-started.html">Getting started</a><a href="installation.html" aria-current="page">Installation</a><a href="local_demo.html">Local demo</a></div><div><strong>Analysis</strong><a href="industrial.html">Industrial diagnostics</a><a href="guide.html">User guide</a><a href="metrics.html">Similarity metrics</a><a href="datasets.html">Dataset comparison</a><a href="tutorials.html">Tutorials</a><a href="examples.html">Interactive examples</a><a href="atlas.html">Method atlas</a><a href="library.html">Articles and case studies</a></div><div><strong>Reference</strong><a href="api.html">API reference</a><a href="performance.html">Performance</a><a href="research.html">Research and citation</a><a href="releases.html">Release notes</a><a href="about.html">About EchoTime</a></div></nav>
 </header>
 <dialog id="finder" aria-label="Search EchoTime"><div class="query"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input aria-label="Search EchoTime" placeholder="Find a method, guide or Python function" type="search" autocomplete="off"><button type="button" aria-label="Close search">×</button></div><div id="matches"></div></dialog><main id="main" class="wrap doc"><nav class="rail" aria-label="Documentation"><div><strong>Start here</strong><a href="getting-started.html">Getting started</a><a href="installation.html" aria-current="page">Installation</a><a href="local_demo.html">Local demo</a></div><div><strong>Analysis</strong><a href="industrial.html">Industrial diagnostics</a><a href="guide.html">User guide</a><a href="metrics.html">Similarity metrics</a><a href="datasets.html">Dataset comparison</a><a href="tutorials.html">Tutorials</a><a href="examples.html">Interactive examples</a><a href="atlas.html">Method atlas</a><a href="library.html">Articles and case studies</a></div><div><strong>Reference</strong><a href="api.html">API reference</a><a href="performance.html">Performance</a><a href="research.html">Research and citation</a><a href="releases.html">Release notes</a><a href="about.html">About EchoTime</a></div></nav><article class="prose"><div class="crumb"><a href="index.html">EchoTime</a> <span>/</span> Start here</div><h1>Installation</h1>
-<p class="lead">Use Python 3.10 or newer. The <a href="https://github.com/ZipengWu365/EchoTime/releases/tag/v0.18.0">0.18.0 release</a> includes the tutorial data and runs without a C++ compiler.</p>
+<p class="lead">Install EchoTime from <a href="https://pypi.org/project/echotime/0.18.0/">PyPI</a> with Python 3.10 or newer. The standard wheel includes the tutorial data and works without a C++ compiler.</p>
 <h2 id="install">Install in a clean environment</h2>
-<p>If <a href="https://pypi.org/project/echotime/">PyPI</a> still shows 0.17.1, use the wheel below. The older package can fail on import. Once your index lists 0.18.0, the shorter command <code>pip install echotime</code> also works in a new environment.</p>
-<pre><code class="language-bash">pip install https://github.com/ZipengWu365/EchoTime/releases/download/v0.18.0/echotime-0.18.0-py3-none-any.whl</code></pre>
+<p>Check <code>python --version</code> first. Python 3.9 can select an older package that fails on import. In a fresh Python 3.10 or later environment, run</p>
+<pre><code class="language-bash">pip install echotime</code></pre>
 <p>To keep the dependencies separate from other projects, create a virtual environment first. On macOS and Linux the full sequence is</p>
 <pre><code class="language-bash">python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install https://github.com/ZipengWu365/EchoTime/releases/download/v0.18.0/echotime-0.18.0-py3-none-any.whl
+python -m pip install echotime
 python -m pip check</code></pre>
 <p>On Windows, create the environment with <code>py -m venv .venv</code> and activate it in PowerShell with <code>.\.venv\Scripts\Activate.ps1</code>. Then run the two pip commands above.</p>
 <h2 id="upgrade">Upgrade an existing installation</h2>
-<pre><code class="language-bash">python -m pip install --upgrade https://github.com/ZipengWu365/EchoTime/releases/download/v0.18.0/echotime-0.18.0-py3-none-any.whl</code></pre>
-<p>Restart Python after upgrading. Version 0.18.0 resolves the missing tutorial file in 0.17.1. Once 0.18.0 is available from your index, you can upgrade with <code>python -m pip install --upgrade echotime</code>. See the <a href="releases.html">release notes</a> for changes to timestamp handling.</p>
+<pre><code class="language-bash">python -m pip install --upgrade echotime</code></pre>
+<p>Restart Python or the notebook kernel after upgrading. Version 0.18.0 fixes the missing tutorial file in 0.17.1. To reproduce an analysis with this release, use <code>python -m pip install echotime==0.18.0</code>. See the <a href="releases.html">release notes</a> for numerical and API changes.</p>
 <h2 id="verify">Check the installation</h2>
 <pre><code class="language-python">import echotime as et
 
@@ -63,7 +63,7 @@ python -m pip install "echotime[search]"</code></pre>
 <p>The Parquet extra includes pandas and PyArrow. FAISS availability depends on the platform. Pin extras with the version after the bracket, for example <code>"echotime[io]==0.18.0"</code>.</p>
 <h2 id="native">Build optional CPU kernels</h2>
 <p>For the native implementation, use a fresh environment with a C++17 compiler. Build only EchoTime from source, leaving its dependencies eligible for prebuilt wheels.</p>
-<pre><code class="language-bash">python -m pip install --no-cache-dir https://github.com/ZipengWu365/EchoTime/releases/download/v0.18.0/echotime-0.18.0.tar.gz</code></pre>
+<pre><code class="language-bash">python -m pip install --no-cache-dir --no-binary=echotime echotime==0.18.0</code></pre>
 <p>Repeat the <a href="#verify">installation check</a>. If the extension compiled successfully, the effective backend is <code>native</code>. A failed optional build can leave the Python implementation active. Check the <a href="performance.html">performance guide</a> before comparing timings.</p>
 <h2 id="clock">Check the time unit in CSV data</h2>
 <p>Some earlier builds interpreted microsecond timestamps as nanoseconds with pandas 3. A 1 Hz recording then appeared to run at about 1,000 Hz. This revision reads the unit returned by pandas. To check an earlier analysis, compare the inferred sampling rate with a known interval. Here is an independent calculation in seconds.</p>
