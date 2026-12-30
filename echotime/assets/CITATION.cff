@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use EchoTime in research, benchmarks, or reports, please cite the software record below.
+title: EchoTime
+type: software
+authors:
+  - family-names: Wu
+    given-names: Zipeng
+    email: zxw365@student.bham.ac.uk
+    affiliation: The University of Birmingham
+abstract: Explainable structural similarity for time series and time-series datasets, with shareable HTML reports and agent-ready JSON outputs.
+version: 0.18.0
+license: MIT
+repository-code: https://github.com/ZipengWu365/EchoTime
+repository-artifact: https://pypi.org/project/echotime/
+url: https://timeinfra.tech/echotime/
+keywords:
+  - time-series
+  - similarity
+  - dataset-similarity
+  - structural-similarity
+  - longitudinal-data
+  - explainable-ai

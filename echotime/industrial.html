@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industrial sensor time series comparison · EchoTime</title><meta name="description" content="Compare simulated sensor signals from chillers, valves and pumps. Examine drift, time lags, scaling and missing readings in seven examples.">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://timeinfra.tech/echotime/industrial.html"><meta property="og:url" content="https://timeinfra.tech/echotime/industrial.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Industrial sensor time series comparison · EchoTime">
+<meta property="og:description" content="Compare simulated sensor signals from chillers, valves and pumps. Examine drift, time lags, scaling and missing readings in seven examples.">
+<meta property="og:site_name" content="EchoTime">
+<meta property="og:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
+<meta property="og:image:alt" content="EchoTime: explainable time-series similarity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="EchoTime: explainable time-series similarity">
+<meta name="twitter:title" content="Industrial sensor time series comparison · EchoTime">
+<meta name="twitter:description" content="Compare simulated sensor signals from chillers, valves and pumps. Examine drift, time lags, scaling and missing readings in seven examples.">
+<meta name="twitter:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=916fc1199359"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://timeinfra.tech/echotime/industrial.html#webpage", "name": "Industrial sensor time series comparison \u00b7 EchoTime", "url": "https://timeinfra.tech/echotime/industrial.html", "description": "Compare simulated sensor signals from chillers, valves and pumps. Examine drift, time lags, scaling and missing readings in seven examples.", "inLanguage": "en", "isPartOf": {"@id": "https://timeinfra.tech/echotime/#website"}, "about": {"@id": "https://timeinfra.tech/echotime/#software"}, "breadcrumb": {"@id": "https://timeinfra.tech/echotime/industrial.html#breadcrumbs"}}, {"@type": "WebSite", "@id": "https://timeinfra.tech/echotime/#website", "url": "https://timeinfra.tech/echotime/", "name": "EchoTime"}, {"@type": "SoftwareSourceCode", "@id": "https://timeinfra.tech/echotime/#software", "name": "EchoTime", "codeRepository": "https://github.com/ZipengWu365/EchoTime", "programmingLanguage": "Python", "version": "0.18.0", "author": {"@type": "Person", "name": "Zipeng Wu"}, "license": "https://opensource.org/license/mit", "url": "https://timeinfra.tech/echotime/"}, {"@type": "BreadcrumbList", "@id": "https://timeinfra.tech/echotime/industrial.html#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "EchoTime", "item": "https://timeinfra.tech/echotime/"}, {"@type": "ListItem", "position": 2, "name": "Industrial diagnostics", "item": "https://timeinfra.tech/echotime/industrial.html"}]}]}</script><script defer src="assets/search.js?v=13bb39bdf4ae"></script><script defer src="assets/site.js?v=33385476e315"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-row">
+<div class="brand-lockup">
+<a class="ti-brand" href="https://timeinfra.tech/" aria-label="TimeInfra portal" title="Part of TimeInfra"><picture><source srcset="assets/Sphere-Live.svg" media="(prefers-reduced-motion:no-preference)"><img src="assets/Sphere.svg" alt="" width="30" height="30"></picture><span>TimeInfra</span></a>
+<span class="brand-divider" aria-hidden="true">/</span>
+<a class="brand" href="index.html" aria-label="EchoTime home"><img class="et-logo" src="assets/logo.png" alt="EchoTime" width="136" height="23"></a>
+</div>
+<nav aria-label="Main" class="mainlinks"><a href="getting-started.html">Documentation</a><a href="examples.html">Examples</a><a href="atlas.html">Methods</a><a href="api.html">API</a><a href="research.html">Research</a><a href="library.html">Library</a></nav>
+<div class="actions">
+<button class="find" aria-label="Search site" aria-keyshortcuts="Meta+k Control+k" type="button" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<a class="repo" href="https://github.com/ZipengWu365/EchoTime" aria-label="EchoTime on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" width="23" height="23" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.10.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="mobile" aria-label="Menu"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 7h20M2 16h20"/></svg></button>
+</div></div>
+<nav id="mobile" aria-label="All pages" class="wrap rail" hidden><div><strong>Start here</strong><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="local_demo.html">Local demo</a></div><div><strong>Analysis</strong><a href="industrial.html" aria-current="page">Industrial diagnostics</a><a href="guide.html">User guide</a><a href="metrics.html">Similarity metrics</a><a href="datasets.html">Dataset comparison</a><a href="tutorials.html">Tutorials</a><a href="examples.html">Interactive examples</a><a href="atlas.html">Method atlas</a><a href="library.html">Articles and case studies</a></div><div><strong>Reference</strong><a href="api.html">API reference</a><a href="performance.html">Performance</a><a href="research.html">Research and citation</a><a href="releases.html">Release notes</a><a href="about.html">About EchoTime</a></div></nav>
+</header>
+<dialog id="finder" aria-label="Search EchoTime"><div class="query"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input aria-label="Search EchoTime" placeholder="Find a method, guide or Python function" type="search" autocomplete="off"><button type="button" aria-label="Close search">×</button></div><div id="matches"></div></dialog><main id="main" class="wrap doc"><nav class="rail" aria-label="Documentation"><div><strong>Start here</strong><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="local_demo.html">Local demo</a></div><div><strong>Analysis</strong><a href="industrial.html" aria-current="page">Industrial diagnostics</a><a href="guide.html">User guide</a><a href="metrics.html">Similarity metrics</a><a href="datasets.html">Dataset comparison</a><a href="tutorials.html">Tutorials</a><a href="examples.html">Interactive examples</a><a href="atlas.html">Method atlas</a><a href="library.html">Articles and case studies</a></div><div><strong>Reference</strong><a href="api.html">API reference</a><a href="performance.html">Performance</a><a href="research.html">Research and citation</a><a href="releases.html">Release notes</a><a href="about.html">About EchoTime</a></div></nav><article class="prose"><div class="crumb"><a href="index.html">EchoTime</a> <span>/</span> Analysis</div><h1>Industrial diagnostics</h1>
+<p class="lead">A chiller can follow the same daily load cycle while its temperature rises. A valve response can run several hours late and still have the same spectrum. Which comparison would reveal each change?</p>
+
+<h2 id="overview">What does a similarity score leave out?</h2>
+<p>Start with the question you want to answer. If you need to compare temperatures in degrees, retain the original scale. If you need to check when cooling peaks occur, retain the timestamps. Normalization and alignment can remove exactly the difference you are looking for.</p>
+<p>The three interactive examples use <strong>synthetic hourly recordings</strong>. Their scores describe the signals in the demonstration. They cannot establish the cause of a fault or justify a maintenance decision on their own.</p>
+
+<h2 id="catalog">Seven questions for industrial sensor comparisons</h2>
+<p>The first three examples open in the 3D explorer. The remaining four are scenarios for designing a comparison with your own data.</p>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Sensor comparison questions">
+<div class="scroller" tabindex="0" role="region" aria-label="Scrollable table"><table>
+  <thead><tr><th scope="col">Question</th><th scope="col">Signal</th><th scope="col">Comparison to check</th></tr></thead>
+  <tbody>
+    <tr><td><a href="#angle-fouling">1. Is the baseline drifting?</a></td><td>Chiller temperature</td><td>Daily rhythm and slow trend</td></tr>
+    <tr><td><a href="#angle-lag">2. Are the peaks late?</a></td><td>Air handler</td><td>Pointwise and lagged agreement</td></tr>
+    <tr><td><a href="#angle-onset">3. When did the signals diverge?</a></td><td>Pump power</td><td>Overlapping time windows</td></tr>
+    <tr><td><a href="#angle-multirate">4. Which channel dominates?</a></td><td>Hydraulic system</td><td>Raw and scaled residuals</td></tr>
+    <tr><td><a href="#angle-vibration">5. Has the spectrum changed?</a></td><td>Motor vibration</td><td>Frequency content and phase</td></tr>
+    <tr><td><a href="#angle-load-offset">6. Are the loads comparable?</a></td><td>Peer chillers</td><td>Output relative to setpoint</td></tr>
+    <tr><td><a href="#angle-telemetry">7. Is the signal reliable?</a></td><td>Sensor register</td><td>Gaps and constant runs</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<h3 id="angle-fouling">1. Slow drift under a daily cooling cycle</h3>
+<p>Both traces contain daily and half-day cycles. The second also gains 5.2 °C of drift over six days. Inspect the slow trend alongside the spectrum. In a real plant, changes in operating conditions could also explain a rising temperature.</p>
+<p><a href="index.html?case=chiller_fouling&amp;layer=trend#explore-3d">Compare the chiller trends in 3D</a></p>
+
+<h3 id="angle-lag">2. A delayed response in an air-handling unit</h3>
+<p>The second waveform is four hours late. Comparing readings at the same hour penalizes the shift. Aligning peaks reveals a similar shape. Check clock synchronization before interpreting a lag as a change in the actuator.</p>
+<p><a href="index.html?case=ahu_valve_lag&amp;layer=dtw#explore-3d">Inspect the alignment in 3D</a></p>
+
+<h3 id="angle-onset">3. A change partway through a pump recording</h3>
+<p>The simulated power traces are identical up to hour 88, when the second switches to a different oscillation. We compare 24-hour windows every four hours. A window can overlap the change well before its start time reaches hour 88. The lowest scoring window can occur much later.</p>
+<p><a href="index.html?case=pump_onset&amp;layer=rolling#explore-3d">Inspect the rolling comparison in 3D</a></p>
+
+<h3 id="angle-multirate">4. Channels with different units and sampling rates</h3>
+<p>A sum of squared differences across motor power and oil temperature depends on whether power is expressed in watts or kilowatts. Align the measurement intervals, report each channel in its own units and compare the ranking after scaling by a reference period. Document how gaps were handled.</p>
+
+<h3 id="angle-vibration">5. Bearing vibration and trigger phase</h3>
+<p>Two sampled vibration signals can have similar frequency content and different starting phases. Check the sampling rate and shaft speed, then compare spectral peaks and time alignment. A peak alone cannot identify the affected component.</p>
+
+<h3 id="angle-load-offset">6. Peer units with different setpoints</h3>
+<p>Two chillers may be tracking different load requests. Compare each output with its own setpoint before comparing the units. Keep the absolute offsets visible alongside the normalized shapes.</p>
+
+<h3 id="angle-telemetry">7. Packet loss and frozen registers</h3>
+<p>Missing packets can leave gaps. A frozen register may keep reporting a plausible value. Check timestamps and the longest constant run against the sensor resolution and expected operating state. Flag uncertain intervals before interpolation or comparison.</p>
+
+<h2 id="benchmark">A proposed evaluation protocol</h2>
+<p>This is a study design. No benchmark results are reported here. One possible pilot would use 24 independent trials for each of the seven scenarios, giving 168 trials. The first three illustrations above are examples for developing hypotheses. Keep them separate from the evaluation set.</p>
+<ol>
+  <li>Define a reference label for each trial, the known change interval where applicable and the conditions under which a reviewer should abstain. Include healthy controls with changes in load or timing.</li>
+  <li>Separate calibration and evaluation by asset. Freeze the preprocessing, thresholds and window sizes before testing. Use the same input intervals for every method.</li>
+  <li>Compare root mean square error, Pearson correlation and standardized pointwise distance with a prespecified combination of structural scores. Document how scores become decisions.</li>
+  <li>Report the trial counts and errors by scenario, including false alarms on healthy controls. Score abstentions separately and specify the tolerance for estimating a change time. Publish the inputs, seeds and predictions needed to reproduce the results.</li>
+</ol>
+
+<h2 id="verifier">A checklist for human review</h2>
+<p>Use these four hypothetical records to review an analysis or an <a href="guide/agents.html">agent response</a>. Each row has five questions. Record the evidence for each answer and mark missing evidence explicitly. This checklist requires a reviewer.</p>
+<div style="overflow-x:auto" role="region" tabindex="0" aria-label="Twenty review questions">
+<div class="scroller" tabindex="0" role="region" aria-label="Scrollable table"><table>
+  <thead><tr><th scope="col">Record</th><th scope="col">Channel</th><th scope="col">Time</th><th scope="col">Data quality</th><th scope="col">Comparison</th><th scope="col">Uncertainty</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Pump surge</th><td>Which power channel changed?</td><td>Which windows overlap the change?</td><td>Are timestamps complete?</td><td>Was the load matched?</td><td>Could the setpoint explain the surge?</td></tr>
+    <tr><th scope="row">Packet loss</th><td>Which sensors have gaps?</td><td>When did the gaps begin?</td><td>How many readings are missing?</td><td>Does excluding gaps change the result?</td><td>Is there enough coverage to compare?</td></tr>
+    <tr><th scope="row">Hydraulic cooling</th><td>Which channel dominates the residual?</td><td>Are sampling intervals aligned?</td><td>Are the units documented?</td><td>Does scaling change the ranking?</td><td>Could a load change explain it?</td></tr>
+    <tr><th scope="row">Frozen register</th><td>Which register repeats?</td><td>How long is the constant run?</td><td>What is the measurement resolution?</td><td>Do related channels still vary?</td><td>Could the machine be idle?</td></tr>
+  </tbody>
+</table></div>
+</div>
+
+<h2 id="recipes">Python examples</h2>
+<p>These simplified synthetic signals omit the random noise in the 3D examples and use a different scale for the step change. The resulting scores will differ. Both examples run with EchoTime 0.18.0.</p>
+
+<pre><code class="language-python">import numpy as np
+from echotime import compare_series, rolling_similarity
+
+hours = np.arange(144, dtype=float)
+daily = 2.6 * np.sin(2 * np.pi * hours / 24.0) + 0.55 * np.cos(4 * np.pi * hours / 24.0)
+baseline = 7.5 + daily
+
+# 1. Slow condenser fouling under intact 24-hour load rhythm
+fouling = baseline + np.linspace(0.0, 5.2, hours.size)
+rep_foul = compare_series(baseline, fouling, left_name="Healthy", right_name="Fouling")
+assert rep_foul.component_scores["spectral_similarity"] > 0.95
+assert rep_foul.component_scores["trend_similarity"] < 0.45
+
+# 2. 4-hour actuator timing lag vs. mechanical failure
+valve_lag = 7.5 + 2.6 * np.sin(2 * np.pi * (hours - 4.0) / 24.0) + 0.55 * np.cos(4 * np.pi * (hours - 4.0) / 24.0)
+rep_lag = compare_series(baseline, valve_lag, left_name="Setpoint", right_name="Delayed")
+assert rep_lag.component_scores["dtw_similarity"] > rep_lag.component_scores["shape_similarity"] + 0.25
+
+# 3. Find the least similar window after introducing a change at hour 88
+onset = baseline.copy()
+onset[88:] = 11.9 - 1.9 * np.sin(2 * np.pi * np.arange(56) / 11.0)
+windows = rolling_similarity(baseline, onset, window=24, step=4)
+worst = min(windows, key=lambda w: w["similarity_score"])
+assert worst["start"] >= 72
+print("Worst window:", worst["start"], "..", worst["stop"], round(worst["similarity_score"], 3))</code></pre>
+
+<p>Find the closest of three artificial reference signals with banded DTW using <a href="api.html#export-SearchIndex"><code>SearchIndex</code></a>:</p>
+
+<pre><code class="language-python">import numpy as np
+from echotime import SearchIndex
+
+t = np.arange(128, dtype=float)
+cycle = np.sin(2 * np.pi * t / 24.0)
+signatures = np.vstack([
+    cycle + np.linspace(0.0, 2.2, t.size),                 # 0: slow_fouling_drift
+    np.sin(2 * np.pi * (t - 4.0) / 24.0),                  # 1: actuator_timing_lag
+    np.where(t < 80, cycle, 2.0 - 0.8 * np.sin(t / 3.0)),  # 2: sudden_regime_break
+])
+index = SearchIndex.build(signatures, target="dtw", layout="rows", window=8)
+live_query = cycle + np.linspace(0.0, 2.05, t.size)
+hit = index.search(live_query, k=1)
+assert int(hit.ids[0]) == 0 and hit.certified
+print("Top historical fault analog:", int(hit.ids[0]), "DTW:", round(float(hit.values[0]), 3))</code></pre>
+
+<h2 id="roadmap">Extending the examples</h2>
+<p>To adapt a case to another machine, describe the operating state, sampling interval, units and reference period. Explain which observation would change your interpretation. For a public example, include a small synthetic signal and a reproducible script.</p>
+<div class="next"><a href="guide.html">User guide <span aria-hidden="true">→</span></a></div></article></main><footer class="foot wrap">
+<div><a href="https://timeinfra.tech/" class="parent"><img width="29" height="29" src="assets/Sphere.svg" alt="">TimeInfra</a>
+<span>Maintained by <a href="https://zipengwu.me/">Zipeng Wu</a> and <a href="about.html#maintainers">Jiajun Chen</a></span></div>
+<nav aria-label="Project"><a href="about.html">About</a><a href="research.html#citation">Cite EchoTime</a><a href="releases.html">Releases</a><a href="https://pypi.org/project/echotime/">PyPI <span aria-hidden="true">↗</span></a><a href="https://github.com/ZipengWu365/EchoTime">GitHub <span aria-hidden="true">↗</span></a><button type="button" class="motion" hidden>Pause motion</button></nav></footer></body></html>

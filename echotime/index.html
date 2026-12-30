@@ -1,843 +1,605 @@
 <!doctype html>
-<html lang='en'>
-<head><link rel="icon" type="image/svg+xml" href="/Sphere-Small.svg"><meta charset='utf-8'/><meta name='viewport' content='width=device-width, initial-scale=1'/><link rel='preconnect' href='https://fonts.googleapis.com'>
-<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap' rel='stylesheet'><title>EchoTime Docs | Time Series Similarity in Python</title><style>
-:root {
-  --page-bg: #000000;
-  --surface: #0a0a0a;
-  --surface-strong: #111111;
-  --surface-sun: rgba(255, 200, 61, 0.05);
-  --surface-sun-strong: rgba(255, 200, 61, 0.1);
-  --sun-500: #FFC83D;
-  --sun-300: #FFE27A;
-  --sun-100: #FFF4C2;
-  --sun-700: #C7950A;
-  --blue-600: #3b82f6;
-  --blue-700: #2563eb;
-  --text-900: #FFFFFF;
-  --text-600: #A1A1AA;
-  --border: rgba(255, 255, 255, 0.1);
-  --border-glow: rgba(255, 200, 61, 0.3);
-  --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.6);
-  --radius-lg: 28px;
-  --radius-md: 16px;
-  --radius-sm: 10px;
-  --max-width: 1280px;
-}
-* {
-  box-sizing: border-box;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-html {
-  scroll-behavior: smooth;
-}
-body {
-  margin: 0;
-  background-color: var(--page-bg);
-  background-image: radial-gradient(circle at 50% 0%, rgba(255, 200, 61, 0.08), transparent 50%),
-                    radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.05), transparent 50%);
-  color: var(--text-900);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-a {
-  color: var(--text-900);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-a:hover {
-  color: var(--sun-500);
-}
-code, pre {
-  font-family: 'JetBrains Mono', monospace;
-}
-select, input, textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-strong);
-  color: var(--text-900);
-  font: inherit;
-}
-.shell {
-  width: min(var(--max-width), calc(100vw - 40px));
-  margin: 0 auto;
-}
-svg, img {
-  max-width: 100%;
-  height: auto;
-}
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  border-bottom: 1px solid var(--border);
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(12px) saturate(180%);
-}
-.topbar-inner {
-  min-height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 0px;
-  background: transparent;
-  box-shadow: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.brand-mark img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: brightness(1.2);
-}
-.brand-copy strong {
-  display: block;
-  font-size: 1.12rem;
-  letter-spacing: -0.02em;
-}
-.brand-copy span {
-  display: none;
-}
-@media (min-width: 768px) {
-  .brand-copy span {
-    display: block;
-    color: var(--text-600);
-    font-size: 0.85rem;
-  }
-}
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  font-size: 0.9rem;
-}
-.nav a {
-  color: var(--text-600);
-  font-weight: 500;
-}
-.nav a:hover {
-  color: var(--text-900);
-}
-.section {
-  padding: 80px 0 40px;
-  position: relative;
-}
-.section-head {
-  display: grid;
-  gap: 12px;
-  margin-bottom: 32px;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 200, 61, 0.3);
-  background: rgba(255, 200, 61, 0.1);
-  color: var(--sun-500);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  box-shadow: 0 0 20px rgba(255, 200, 61, 0.1);
-}
-.hero {
-  padding: 100px 0 60px;
-  position: relative;
-  overflow: hidden;
-}
-.hero-canvas-container {
-  position: absolute;
-  top: 0;
-  right: -10%;
-  width: 60%;
-  height: 100%;
-  z-index: -1;
-  opacity: 0.8;
-  pointer-events: none;
-}
-@media (max-width: 1280px) {
-  .hero-canvas-container {
-    width: 100%;
-    right: 0;
-    opacity: 0.4;
-  }
-}
-.hero-content {
-  max-width: 760px;
-  position: relative;
-  z-index: 2;
-}
-.hero-content p {
-  margin-top: 24px;
-}
-.hero-grid, .grid-2, .grid-3 {
-  display: grid;
-  gap: 32px;
-}
-.hero-grid {
-  grid-template-columns: 1.1fr 0.9fr;
-  align-items: start;
-}
-.grid-2 {
-  grid-template-columns: 1fr 1fr;
-}
-.grid-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.showcase-split {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 40px;
-  align-items: center;
-}
-@media (max-width: 1280px) {
-  .showcase-split {
-    grid-template-columns: 1fr;
-  }
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 32px;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(circle at top left, rgba(255, 200, 61, 0.05), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-.card:hover {
-  border-color: rgba(255, 200, 61, 0.3);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 200, 61, 0.05);
-  transform: translateY(-2px);
-}
-.card:hover::before {
-  opacity: 1;
-}
-.card.sun {
-  background: var(--surface);
-}
-.card.soft {
-  background: var(--surface);
-}
-.feature-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-.feature-card p,
-.card p {
-  margin: 0;
-  color: var(--text-600);
-}
-.badge-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-}
-.trust-strip, .trust-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-}
-.logo-chip, .trust-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-600);
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-.logo-dot, .trust-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--sun-500);
-  box-shadow: 0 0 8px var(--sun-500);
-}
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface-strong);
-  color: var(--text-600);
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-.pill:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  color: var(--text-900);
-}
-.pill.sun {
-  border-color: rgba(255, 200, 61, 0.3);
-  background: rgba(255, 200, 61, 0.05);
-  color: var(--sun-500);
-}
-.pill.blue {
-  border-color: rgba(59, 130, 246, 0.3);
-  background: rgba(59, 130, 246, 0.05);
-  color: var(--blue-600);
-}
-.button-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 24px;
-}
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 24px;
-  border-radius: 999px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  border: 1px solid transparent;
-}
-.button.primary {
-  background: var(--text-900);
-  color: var(--page-bg);
-}
-.button.primary:hover {
-  background: var(--sun-500);
-  box-shadow: 0 0 20px rgba(255, 200, 61, 0.4);
-  transform: translateY(-2px);
-}
-.button.secondary {
-  background: var(--surface-strong);
-  color: var(--text-900);
-  border-color: var(--border);
-}
-.button.secondary:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.05);
-}
-.button.ghost {
-  background: transparent;
-  color: var(--text-600);
-}
-.button.ghost:hover {
-  color: var(--text-900);
-}
-.button.text {
-  padding: 0;
-  min-height: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--blue-700);
-}
-h1, h2, h3 {
-  margin: 0;
-  letter-spacing: -0.04em;
-}
-h1 {
-  font-size: clamp(2rem, 4.5vw, 3.8rem);
-  line-height: 1.1;
-  font-weight: 900;
-}
-.scanline-text {
-  background-image:
-    repeating-linear-gradient(transparent, transparent 2px, rgba(0,0,0,0.8) 2px, rgba(0,0,0,0.8) 4px),
-    linear-gradient(180deg, #FFFFFF 0%, #a1a1aa 100%);
-  background-size: 100% 100%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  display: inline-block;
-  padding-bottom: 0.1em;
-}
-h2 {
-  font-size: clamp(1.8rem, 3vw, 2.8rem);
-  font-weight: 700;
-}
-h3 {
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-.subhead, .lead, .muted {
-  color: var(--text-600);
-}
-.subhead {
-  max-width: 48rem;
-  font-size: 1.2rem;
-  font-weight: 400;
-}
-.lead {
-  margin: 0;
-  max-width: 60rem;
-  font-size: 1.1rem;
-}
-.hero-stat {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 18px;
-}
-.hero-stage {
-  display: grid;
-  gap: 18px;
-}
-.stat {
-  border: 1px solid rgba(255, 200, 61, 0.28);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 244, 194, 0.05);
-  padding: 12px 14px;
-}
-.stat strong {
-  display: block;
-  font-size: 1.2rem;
-}
-.panel-list {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-.workflow {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.step {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  padding: 18px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-strong);
-}
-.step-number {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: var(--sun-500);
-  color: var(--page-bg);
-  font-weight: 800;
-}
-.code-block, pre {
-  margin: 0;
-  padding: 20px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: #0d0d0d;
-  color: #e5e7eb;
-  overflow: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
-  font-size: 0.9rem;
-  box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
-  position: relative;
-}
-pre::before {
-  content: '';
-  display: block;
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: #ff5f56;
-  box-shadow: 18px 0 0 #ffbd2e, 36px 0 0 #27c93f;
-  margin-bottom: 16px;
-}
-.surface-frame {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-strong);
-  overflow: hidden;
-}
-.surface-frame.pad {
-  padding: 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #0d0d0d;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--surface-strong);
-  box-shadow: var(--shadow-sm);
-  display: block;
-  overflow-x: auto;
-}
-th, td {
-  padding: 12px 14px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--border);
-}
-th {
-  background: #111111;
-  color: var(--text-600);
-  font-size: 0.92rem;
-}
-tr:last-child td {
-  border-bottom: none;
-}
-iframe.demo {
-  width: 100%;
-  min-height: 460px;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-strong);
-}
-img.brand-card {
-  width: 100%;
-  max-width: 460px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-strong);
-  box-shadow: var(--shadow-sm);
-}
-.footer {
-  padding: 40px 0 60px;
-  color: var(--text-600);
-  border-top: 1px solid var(--border);
-  margin-top: 60px;
-  font-size: 0.9rem;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 18px;
-  align-items: start;
-}
-.diagram {
-  display: grid;
-  gap: 14px;
-}
-.diagram-flow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.diagram-arrow {
-  color: var(--blue-700);
-  font-weight: 800;
-}
-.diagram-band {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.diagram-card {
-  padding: 18px;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 200, 61, 0.05);
-}
-.note-box {
-  padding: 16px 20px;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  background: transparent;
-  font-size: 0.95rem;
-  width: 100%;
-  color: var(--sun-500);
-  font-weight: 500;
-  font-style: italic;
-}
-.note-box.info {
-  border-left: 3px solid var(--sun-500);
-  background: transparent;
-  color: var(--sun-500);
-}
-.note-box.warn {
-  border-color: rgba(255, 200, 61, 0.45);
-  background: rgba(255, 244, 194, 0.05);
-}
-.author-meta {
-  display: grid;
-  gap: 6px;
-  margin-top: 14px;
-}
-.callout {
-  padding: 40px;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 200, 61, 0.2);
-  background: radial-gradient(circle at center, rgba(255, 200, 61, 0.08) 0%, #0a0a0a 100%);
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.callout .section-head {
-  align-items: center;
-  text-align: center;
-}
-@media (max-width: 1280px) {
-  .topbar-inner {
-    padding: 16px 0;
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .hero-grid, .grid-2, .grid-3, .workflow, .diagram-band, .hero-stat, .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-svg text { fill: #A1A1AA; }
-svg text[fill='#1F2937'] { fill: #FFFFFF; }
-svg rect[fill='white'], svg rect[fill='#ffffff'] { fill: transparent; }
-svg rect[stroke='#E5E7EB'] { stroke: rgba(255, 255, 255, 0.1); }
-svg line[stroke='#E5E7EB'], svg line[stroke='#F3F4F6'] { stroke: rgba(255, 255, 255, 0.1); }
-svg rect[fill='#F3F4F6'] { fill: rgba(255, 255, 255, 0.05); }
-svg polyline[stroke='#2F6BFF'] { stroke: var(--sun-500); filter: drop-shadow(0 0 5px rgba(255, 200, 61, 0.5)); }
-svg polyline[stroke='#C7950A'] { stroke: var(--text-600); }
-
-    .docs-wrap { display:grid; grid-template-columns: 240px minmax(0, 1fr); gap: 18px; padding: 24px 0 36px; }
-    .docs-sidebar { position: sticky; top: 88px; align-self: start; display:grid; gap:14px; min-width: 0; }
-    .sidebar-card { background: #1a1a1a; border:1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); overflow: hidden; }
-    .sidebar-title { margin:0 0 10px; font-size: 0.86rem; color: var(--text-600); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-    .doc-link { display:block; padding: 10px 12px; border-radius: 12px; color: var(--text-600); font-weight: 600; word-break: break-word; }
-    .doc-link:hover { background: rgba(255, 200, 61, 0.1); color: var(--text-900); }
-    .doc-link.active { background: rgba(255, 200, 61, 0.2); color: #FFE27A; border:1px solid rgba(255,200,61,0.4); }
-    .docs-main { display:grid; gap: 24px; min-width: 0; }
-    .docs-hero { display:grid; gap: 12px; }
-    .docs-hero h1 { font-size: clamp(2.1rem, 4vw, 3.3rem); line-height: 1.02; }
-    .docs-card { background: #1a1a1a; border:1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-md); padding: 20px; box-shadow: var(--shadow-sm); display:grid; gap: 12px; min-width: 0; overflow: hidden; }
-    .docs-grid-2, .docs-grid-3 { display:grid; gap: 20px; }
-    .docs-grid-2 { grid-template-columns: 1fr 1fr; }
-    .docs-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .meta-line { display:flex; flex-wrap:wrap; gap: 10px; min-width: 0; }
-    .meta-chip { display:inline-flex; align-items:center; gap:6px; padding: 6px 10px; border-radius: 999px; background: #1a1a1a; border:1px solid rgba(255, 255, 255, 0.1); color: var(--text-600); font-size: 0.84rem; font-weight: 700; min-width: 0; }
-    .meta-chip strong { color: var(--text-900); }
-    .entry-stack { display:grid; gap: 16px; }
-    .entry { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px; }
-    .entry:first-child { border-top: 0; padding-top: 0; }
-    .entry h3 { font-size: 1.1rem; }
-    .inline-code { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: bottom; white-space: nowrap; font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace; background: #1a1a1a; color: #FFE27A; border:1px solid rgba(255, 255, 255, 0.1); padding: 2px 6px; border-radius: 8px; }
-    .small-table { width:100%; border-collapse:collapse; display:block; overflow-x:auto; }
-    .small-table th, .small-table td { padding: 11px 12px; text-align:left; border-bottom:1px solid rgba(255, 255, 255, 0.1); vertical-align: top; }
-    .small-table th { background: #1a1a1a; color: var(--text-600); font-size: 0.9rem; }
-    .small-table tr:last-child td { border-bottom: 0; }
-    .toc-note { font-size: 0.92rem; color: var(--text-600); }
-    .example-card { align-content: start; }
-    .example-preview { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%); padding: 12px; overflow: hidden; }
-    .example-preview svg { display: block; width: 100%; height: auto; }
-    .example-link-row { display:flex; flex-wrap:wrap; gap:10px; margin-top: 4px; }
-    .example-figure-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:20px; }
-    .example-figure-wide { grid-column: 1 / -1; }
-    .asset-list { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .asset-link { display:grid; gap:4px; padding: 14px 16px; border-radius: 14px; border:1px solid rgba(255, 255, 255, 0.1); background: #1a1a1a; color: var(--text-900); }
-    .asset-link:hover { border-color: rgba(255, 200, 61, 0.3); background: rgba(255, 200, 61, 0.1); color: var(--text-900); }
-    .asset-link strong { font-size: 0.96rem; }
-    .asset-link span { color: var(--text-600); font-size: 0.88rem; }
-    .gallery-section { display:grid; gap: 14px; }
-    .gallery-section h2 { font-size: 1.18rem; }
-    .gallery-grid { display:grid; gap: 16px; }
-    .gallery-card { display:grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; padding: 16px 18px; border:1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; background: #1a1a1a; box-shadow: var(--shadow-sm); }
-    .gallery-thumb { display:block; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 10px; background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%); overflow: hidden; }
-    .gallery-thumb svg { display:block; width: 100%; height: auto; }
-    .gallery-body { display:grid; gap: 8px; min-width: 0; }
-    .gallery-body h3 { font-size: 1.2rem; line-height: 1.25; }
-    .gallery-body p { margin: 0; }
-    .gallery-links { display:flex; flex-wrap:wrap; gap: 12px; font-weight: 700; }
-    .gallery-links a { color: var(--blue-600); }
-    .gallery-links a:hover { text-decoration: underline; }
-    .gallery-kicker { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-600); }
-    .example-page-intro { display:grid; gap: 16px; }
-    .example-breadcrumb { font-size: 0.9rem; color: var(--text-600); }
-    .example-head { display:grid; gap: 10px; }
-    .example-head h1 { font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.08; }
-    .example-summary-grid { display:grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
-    .example-teaser { display:grid; gap: 14px; }
-    .example-score { font-size: 2.5rem; line-height: 0.95; font-weight: 800; letter-spacing: -0.05em; color: var(--text-900); }
-    .example-score-label { font-size: 0.95rem; color: var(--text-600); font-weight: 700; }
-    .component-list { display:grid; gap: 10px; }
-    .component-row { display:grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
-    .component-row span { color: var(--text-600); }
-    .component-track { grid-column: 1 / -1; height: 8px; border-radius: 999px; background: #2a2a2a; overflow: hidden; }
-    .component-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--sun-500), #FFD700); }
-    @media (max-width: 1180px) {
-      .docs-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .example-figure-grid, .asset-list { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 980px) {
-      .docs-wrap { grid-template-columns: 1fr; }
-      .docs-sidebar { position: static; }
-      .docs-grid-2, .docs-grid-3 { grid-template-columns: 1fr; }
-      .example-figure-grid { grid-template-columns: 1fr; }
-      .gallery-card, .example-summary-grid { grid-template-columns: 1fr; }
-    }
-    </style><!-- echotime-search-metadata:start -->
-<meta name="description" content="EchoTime documentation: learn explainable time-series similarity, compare datasets, inspect methods, and integrate structured outputs with agent tools.">
-<link rel="canonical" href="https://timeinfra.tech/echotime/">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:type" content="website">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EchoTime · Explainable time series similarity in Python</title><meta name="description" content="Compare time series and datasets in Python with EchoTime. Explore shape, trend, rhythm and alignment in 3D, then reproduce the comparison in code.">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://timeinfra.tech/echotime/"><meta property="og:url" content="https://timeinfra.tech/echotime/">
+<meta property="og:type" content="website"><meta property="og:title" content="EchoTime · Explainable time series similarity in Python">
+<meta property="og:description" content="Compare time series and datasets in Python with EchoTime. Explore shape, trend, rhythm and alignment in 3D, then reproduce the comparison in code.">
 <meta property="og:site_name" content="EchoTime">
-<meta property="og:title" content="EchoTime Docs | Time Series Similarity in Python">
-<meta property="og:description" content="EchoTime documentation: learn explainable time-series similarity, compare datasets, inspect methods, and integrate structured outputs with agent tools.">
-<meta property="og:url" content="https://timeinfra.tech/echotime/">
-<meta property="og:image" content="https://zipengwu.me/EchoTime/social/echotime_title_card.png">
+<meta property="og:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
 <meta property="og:image:alt" content="EchoTime: explainable time-series similarity">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EchoTime Docs | Time Series Similarity in Python">
-<meta name="twitter:description" content="EchoTime documentation: learn explainable time-series similarity, compare datasets, inspect methods, and integrate structured outputs with agent tools.">
-<meta name="twitter:image" content="https://zipengwu.me/EchoTime/social/echotime_title_card.png">
-<link rel="sitemap" type="application/xml" href="https://timeinfra.tech/sitemap.xml">
-
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://timeinfra.tech/#website","url":"https://timeinfra.tech/","name":"TimeInfra"},{"@type":"WebPage","@id":"https://timeinfra.tech/echotime/#webpage","url":"https://timeinfra.tech/echotime/","name":"EchoTime Docs | Time Series Similarity in Python","description":"EchoTime documentation: learn explainable time-series similarity, compare datasets, inspect methods, and integrate structured outputs with agent tools.","inLanguage":"en","isPartOf":{"@id":"https://timeinfra.tech/#website"},"breadcrumb":{"@id":"https://timeinfra.tech/echotime/#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://timeinfra.tech/echotime/#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"TimeInfra","item":"https://timeinfra.tech/"},{"@type":"ListItem","position":2,"name":"EchoTime Docs | Time Series Similarity in Python","item":"https://timeinfra.tech/echotime/"}]}]}</script>
-<!-- echotime-search-metadata:end -->
-</head>
-<body>
-<header class='topbar'>
-  <div class='shell topbar-inner'>
-    <div class='brand' style='display: flex; align-items: center; gap: 14px;'>
-      <img src='/echotime/logo.png' alt='EchoTime logo' style='width: 140px; height: auto; object-fit: contain;'>
-      <span style='color: var(--text-600); font-size: 0.95rem; font-weight: 500;'>Explainable time-series similarity for humans and agents.</span>
-    </div>
-
-    <nav class='nav' aria-label='EchoTime navigation'>
-      <a href='https://zipengwu.me/EchoTime/index.html'>Home</a>
-      <a href='/echotime/'>Docs</a>
-      <a href='https://zipengwu.me/EchoTime/articles/index.html'>Articles</a>
-      <a href='/echotime/guide/tutorials.html'>Tutorials</a>
-      <a href='/echotime/guide/api.html'>API</a>
-      <a href='/echotime/playground.html'>Playground</a>
-      <a href='https://github.com/ZipengWu365/EchoTime'>GitHub</a>
-    </nav>
-  </div>
-  <nav class='shell nav' aria-label='Zipeng Wu projects' style='gap: 10px 20px; padding-bottom: 14px; font-size: 0.82rem;'>
-    <a href="/">TimeInfra</a> <a href="https://zipengwu.me/EchoTime/guide/">Original docs</a> <a href='https://zipengwu.me/'>Zipeng Wu</a>
-    <a href='https://zipengwu.me/software.html'>Projects</a>
-    <a href='https://zipengwu.me/articles/'>All articles</a>
-    <a href='/detime/'>DeTime</a>
-    <a href='https://zipengwu.me/tomc/'>TOMC Memory</a>
-  </nav>
+<meta name="twitter:image:alt" content="EchoTime: explainable time-series similarity">
+<meta name="twitter:title" content="EchoTime · Explainable time series similarity in Python">
+<meta name="twitter:description" content="Compare time series and datasets in Python with EchoTime. Explore shape, trend, rhythm and alignment in 3D, then reproduce the comparison in code.">
+<meta name="twitter:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=916fc1199359"><link rel="stylesheet" href="assets/lab.css?v=0941f9701d36"><link rel="stylesheet" href="assets/home-echo.css?v=e3ed2fdadf92"><link rel="stylesheet" href="assets/hero-instrument.css?v=9e6a36884329"><link rel="stylesheet" href="assets/explorer3d.css?v=3037ce1fb606"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://timeinfra.tech/echotime/#webpage", "name": "EchoTime \u00b7 Explainable time series similarity in Python", "url": "https://timeinfra.tech/echotime/", "description": "Compare time series and datasets in Python with EchoTime. Explore shape, trend, rhythm and alignment in 3D, then reproduce the comparison in code.", "inLanguage": "en", "isPartOf": {"@id": "https://timeinfra.tech/echotime/#website"}, "about": {"@id": "https://timeinfra.tech/echotime/#software"}}, {"@type": "WebSite", "@id": "https://timeinfra.tech/echotime/#website", "url": "https://timeinfra.tech/echotime/", "name": "EchoTime"}, {"@type": "SoftwareSourceCode", "@id": "https://timeinfra.tech/echotime/#software", "name": "EchoTime", "codeRepository": "https://github.com/ZipengWu365/EchoTime", "programmingLanguage": "Python", "version": "0.18.0", "author": {"@type": "Person", "name": "Zipeng Wu"}, "license": "https://opensource.org/license/mit", "url": "https://timeinfra.tech/echotime/"}]}</script><script defer src="assets/search.js?v=13bb39bdf4ae"></script><script defer src="assets/site.js?v=33385476e315"></script><script defer src="assets/lab.js?v=602c4c598eaa"></script><script defer src="assets/explorer3d-data.js?v=c056f5929321"></script><script defer src="assets/hero-cube.js?v=99c23fc3ed39"></script><script defer src="assets/signal-scene.js?v=2778074d14fc"></script><script defer src="assets/explorer3d.js?v=38c27c1ad6ac"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-row">
+<div class="brand-lockup">
+<a class="ti-brand" href="https://timeinfra.tech/" aria-label="TimeInfra portal" title="Part of TimeInfra"><picture><source srcset="assets/Sphere-Live.svg" media="(prefers-reduced-motion:no-preference)"><img src="assets/Sphere.svg" alt="" width="30" height="30"></picture><span>TimeInfra</span></a>
+<span class="brand-divider" aria-hidden="true">/</span>
+<a class="brand" href="index.html" aria-label="EchoTime home"><img class="et-logo" src="assets/logo.png" alt="EchoTime" width="136" height="23"></a>
+</div>
+<nav aria-label="Main" class="mainlinks"><a href="getting-started.html">Documentation</a><a href="examples.html">Examples</a><a href="atlas.html">Methods</a><a href="api.html">API</a><a href="research.html">Research</a><a href="library.html">Library</a></nav>
+<div class="actions">
+<button class="find" aria-label="Search site" aria-keyshortcuts="Meta+k Control+k" type="button" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<a class="repo" href="https://github.com/ZipengWu365/EchoTime" aria-label="EchoTime on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" width="23" height="23" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.10.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="mobile" aria-label="Menu"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 7h20M2 16h20"/></svg></button>
+</div></div>
+<nav id="mobile" aria-label="All pages" class="wrap rail" hidden><div><strong>Start here</strong><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="local_demo.html">Local demo</a></div><div><strong>Analysis</strong><a href="industrial.html">Industrial diagnostics</a><a href="guide.html">User guide</a><a href="metrics.html">Similarity metrics</a><a href="datasets.html">Dataset comparison</a><a href="tutorials.html">Tutorials</a><a href="examples.html">Interactive examples</a><a href="atlas.html">Method atlas</a><a href="library.html">Articles and case studies</a></div><div><strong>Reference</strong><a href="api.html">API reference</a><a href="performance.html">Performance</a><a href="research.html">Research and citation</a><a href="releases.html">Release notes</a><a href="about.html">About EchoTime</a></div></nav>
 </header>
-<main class='shell docs-wrap'>
-  <aside class='docs-sidebar'>
-    <div class='sidebar-card'>
-      <div class='sidebar-title'>Documentation</div>
-      <a class='doc-link active' href='/echotime/'>Docs Home</a><a class='doc-link' href='/echotime/guide/getting-started.html'>Getting Started</a><a class='doc-link' href='/echotime/guide/tutorials.html'>Tutorials</a><a class='doc-link' href='/echotime/guide/api.html'>API Reference</a><a class='doc-link' href='/echotime/guide/methods.html'>Methods Atlas</a><a class='doc-link' href='/echotime/guide/scenarios.html'>Scenarios</a><a class='doc-link' href='/echotime/guide/ecosystem.html'>Ecosystem</a><a class='doc-link' href='/echotime/guide/agents.html'>Agent Tools</a>
+<dialog id="finder" aria-label="Search EchoTime"><div class="query"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input aria-label="Search EchoTime" placeholder="Find a method, guide or Python function" type="search" autocomplete="off"><button type="button" aria-label="Close search">×</button></div><div id="matches"></div></dialog><main id="main" class="wrap home"><div class="hero">
+  <div class="hero-copy">
+    <a class="et-release-pill" href="releases.html"><i></i>EchoTime 0.18.0 · New: SearchIndex &amp; release wheel →</a>
+    <h1><span class="scanline-text">Compare time series with </span><span class="scanline-accent">explainable similarity.</span></h1>
+    <p class="hero-lead">EchoTime measures structural similarity in Python. Instead of trusting one opaque score, inspect <strong>shape, trend, rhythm, local changes, and elastic alignment</strong> across 137 methods — with compact JSON for agents and shareable HTML reports.</p>
+    <div class="start">
+      <a class="cta" href="getting-started.html">Get started <span aria-hidden="true">→</span></a>
+      <a class="cta-warm" href="#explore-3d">Explore 3D decomposition <span aria-hidden="true">↓</span></a>
+      <a class="install-link" href="installation.html">Install EchoTime 0.18.0</a>
     </div>
-    <div class='sidebar-card'>
-      <div class='sidebar-title'>Quick links</div>
-      <a class='doc-link' href='/echotime/playground.html'>Static playground</a>
-      <a class='doc-link' href='/echotime/start-here.html'>Start here</a>
-      <a class='doc-link' href='/echotime/reports/github_breakout_similarity.html'>Real-data flagship report</a>
+    <div class="et-jump" aria-label="Jump to section">
+      <a href="#industrial">Industrial AssetOps ↓</a>
+      <a href="#start">Start Here ↓</a>
+      <a href="#method-families">8 Method Families ↓</a>
+      <a href="#applications">5 Public Cases ↓</a>
+      <a href="#sandbox">2D Signal Sandbox ↓</a>
     </div>
-    <div class='sidebar-card'>
-      <div class='sidebar-title'>Maintainers</div>
-      <div class='toc-note' style='margin-bottom: 10px;'><strong>Zipeng Wu</strong><br>The University of Birmingham<br><a href='mailto:zxw365@student.bham.ac.uk'>zxw365@student.bham.ac.uk</a></div>
-      <div class='toc-note'><strong>Jiajun Chen</strong><br>The University of Southampton<br><a href='mailto:jc15u24@soton.ac.uk'>jc15u24@soton.ac.uk</a></div>
-    </div>
+  </div>
+  <div class="et-sphere">
+    <canvas id="hero-canvas" role="img" aria-label="Drag to turn the cube. Six traces show shape, trend and first differences for two sensor time series."></canvas>
+    <button type="button" id="hero-theme" aria-label="Switch 3D theme" title="Switch 3D theme"></button>
+    <button id="pause" type="button" aria-label="Pause cube animation" title="Pause cube animation">
+      <svg width="15" height="15" aria-hidden="true" viewBox="0 0 16 16"><path d="M5 3v10m6-10v10" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+    </button>
+    <span class="et-sphere-cap"><a href="#explore-3d">Explore the six layers ↓</a></span>
+  </div>
+</div>
 
-  </aside>
-  <section class='docs-main'>
-    <div class='docs-hero'><div class='eyebrow'>Documentation</div><h1>EchoTime documentation</h1><p class='subhead'>A docs-first entry point inspired by scikit-learn: separate pages, strong left navigation, and clear boundaries between tutorials, API reference, and ecosystem guidance.</p></div>
-
-    <div class='docs-card'>
-      <span class='pill blue'>Choose a similarity method</span>
-      <p>Compare tasks, alignment assumptions, matrix profiles, learned representations,
-      and Python libraries in the <a href='https://zipengwu.me/EchoTime/articles/index.html'>cited reading guide</a>.
-      Read it in <a href='https://zipengwu.me/EchoTime/articles/time-series-similarity-guide.en.html'>English</a>
-      or <a href='https://zipengwu.me/EchoTime/articles/time-series-similarity-guide.zh-CN.html' lang='zh-CN'>中文</a>,
-      and follow the <a href='https://zipengwu.me/EchoTime/references/time-series-similarity-literature.html'>primary-source paper index</a>.</p>
-      <p>For a mechanism-level comparison, read <a href='https://zipengwu.me/EchoTime/articles/what-time-series-similarity-measures.en.html'>what time-series similarity measures retain and ignore</a>,
-      then change the shared input pair in the <a href='/echotime/guide/similarity-lab.html'>interactive similarity lab</a>.
-      Bring questions and examples to <a href='https://github.com/ZipengWu365/EchoTime/discussions'>GitHub Discussions</a>.</p>
-    </div>
-    <div class='docs-grid-2'>
-      <div class='docs-card'>
-        <span class='pill sun'>Docs home</span>
-        <p><strong>Start here if you want to use EchoTime as a normal Python package.</strong> The human path is: load data, call one function, inspect the returned object, then export HTML only if you need to share the result.</p>
-        <div class='meta-line'>
-          <span class='meta-chip'><strong>Version</strong> 0.17.1</span>
-          <span class='meta-chip'><strong>Audience</strong> researchers, engineers, analysts</span>
+<section id="explore-3d" class="et-section">
+  <div class="et-band">
+    <h2 id="decomposition-3d">Interactive 3D decomposition</h2>
+    <p>Inspect three simulated industrial signals and five examples from public datasets. Switch between six views of each comparison.</p>
+    <a href="industrial.html">Industrial AssetOps catalog →</a>
+  </div>
+  
+    <div class="x3d-shell" id="x3d-root">
+      <div class="x3d-top">
+        <div class="x3d-cases" role="group" aria-label="Example data"><button type='button' class='x3d-case-btn' data-case='chiller_fouling' aria-pressed='true'>Chiller fouling</button><button type='button' class='x3d-case-btn' data-case='ahu_valve_lag' aria-pressed='false'>Actuator lag</button><button type='button' class='x3d-case-btn' data-case='pump_onset' aria-pressed='false'>Fault onset</button><button type='button' class='x3d-case-btn' data-case='heatwave' aria-pressed='false'>Heatwave cities</button><button type='button' class='x3d-case-btn' data-case='ai_attention' aria-pressed='false'>AI attention trap</button><button type='button' class='x3d-case-btn' data-case='py_js' aria-pressed='false'>Weekly web rhythm</button><button type='button' class='x3d-case-btn' data-case='openclaw' aria-pressed='false'>Breakout analog</button><button type='button' class='x3d-case-btn' data-case='btc_vix' aria-pressed='false'>Market shock regimes</button></div>
+        <div class="x3d-tools">
+          <div role="group" aria-label="3D theme">
+            <button type="button" data-theme="light" aria-pressed="false"><svg aria-hidden='true' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6 20 4'/></svg> Light</button>
+            <button type="button" data-theme="dark" aria-pressed="true"><svg aria-hidden='true' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M20.8 14A9 9 0 0 1 10 3a9 9 0 1 0 10.8 11Z'/></svg> Dark</button>
+          </div>
+          <button type="button" id="x3d-expand" title="Expand lab" aria-label="Expand lab" aria-pressed="false"><svg aria-hidden='true' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6'/></svg></button>
         </div>
       </div>
-      <div class='docs-card'>
-        <span class='pill blue'>Human path</span>
-        <pre><code>import pandas as pd
-from echotime import profile_dataset
-
-df = pd.read_csv("my_timeseries.csv").rename(columns={"date": "timestamp"})
-profile = profile_dataset(df, domain="energy")
-print(profile.to_summary_card_markdown())</code></pre>
+      <div class="x3d-workspace">
+        <div class="x3d-stage-col">
+          <div class="x3d-stage-bar">
+            <div class="x3d-cam-group" role="group" aria-label="3D camera">
+              <button type="button" class="x3d-cam-btn" data-view="iso" aria-pressed="true"><svg aria-hidden='true' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0M6 11C-9 23 29 8 16 8M4 8l2 3-3 1'/></svg> Orbit</button>
+              <button type="button" class="x3d-cam-btn" data-view="front" aria-pressed="false">Front</button>
+              <button type="button" class="x3d-cam-btn" data-view="side" aria-pressed="false">Side</button>
+              <button type="button" class="x3d-cam-btn" data-view="top" aria-pressed="false">Top</button>
+            </div>
+            <div class="x3d-zoom-pad" role="group" aria-label="Zoom controls">
+              <button type="button" id="x3d-zoom-out" aria-label="Zoom out">−</button>
+              <span id="x3d-zoom">100%</span>
+              <button type="button" id="x3d-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="x3d-cam-btn" data-view="reset" title="Reset view" aria-label="Reset view"><svg aria-hidden='true' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M3 5v6h6M3 11a9 9 0 1 1 2 7'/></svg><span>Reset</span></button>
+            </div>
+            <button type="button" id="x3d-tour" aria-pressed="false"><svg aria-hidden='true' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10'/></svg><span>Guided tour</span></button>
+          </div>
+          <div class="x3d-legend">
+            <span class="x3d-key"><i>A</i><span id="x3d-leg-a">Healthy baseline</span> <b id="x3d-ro-va"></b></span>
+            <span class="x3d-key"><i>B</i><span id="x3d-leg-b">Fouling chiller</span> <b id="x3d-ro-vb"></b></span>
+            <span class="x3d-rolling">Rolling <b id="x3d-ro-vr"></b></span>
+          </div>
+          <div class="x3d-canvas-wrap">
+            <canvas id="x3d-canvas" tabindex="0" role="img" aria-label="Six views of two time series. Drag or press arrow keys to rotate. Select a layer here or in the layer list."></canvas>
+            <button type="button" id="x3d-back" hidden>← All layers</button>
+          </div>
+          <div class="x3d-axis"><span id="x3d-axis-note"></span><span id="x3d-hint">Drag to orbit · Select a layer</span></div>
+          <div class="x3d-controls">
+            <button type="button" id="x3d-play" aria-label="Play scan" title="Play scan" aria-pressed="false">
+              <svg aria-hidden='true' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M7 4 20 12 7 20Z'/></svg><svg aria-hidden='true' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'><path d='M8 5v14m8-14v14'/></svg>
+            </button>
+            <div class="x3d-slider">
+              <label for="x3d-time" id="x3d-domain">Time scan</label>
+              <output id="x3d-time-out" for="x3d-time" aria-live="off"></output>
+              <input id="x3d-time" type="range" min="0" max="71" step="1">
+            </div>
+            <button type="button" id="x3d-speed" title="Change playback speed" aria-label="Playback speed 1×">1×</button>
+            <div class="x3d-slider">
+              <label for="x3d-explode">Layer spacing</label>
+              <output id="x3d-explode-out" for="x3d-explode">82%</output>
+              <input id="x3d-explode" type="range" min="0" max="100" value="82" step="1">
+            </div>
+            <button type="button" id="x3d-motion" aria-pressed="true">Flow</button>
+          </div>
+        </div>
+        <aside class="x3d-inspector" aria-label="Case and layer details">
+          <h3 id="x3d-title">Condenser approach temperature with simulated drift</h3>
+          <div id="x3d-source">Synthetic chiller temperatures · 144 hourly samples</div>
+          <div class="x3d-stats">
+            <span>Pearson r <b id="x3d-pearson">0.75</b></span>
+            <span>Five-score mean <b id="x3d-mean">0.76</b></span>
+          </div>
+          <div class="x3d-layers-head"><strong>Layers</strong><button type="button" id="x3d-show-all">Show all 6</button></div>
+          <div class="x3d-layer-list" role="group" aria-label="Decomposition layers"><button type='button' class='x3d-layer-row' data-layer='shape' aria-pressed='false'><span class='x3d-num'>01</span><span>Raw Shape</span><span class='x3d-lbar'><i data-bar-for='shape' style='width:82.7%'></i></span><span data-score-for='shape'>0.83</span></button><button type='button' class='x3d-layer-row' data-layer='trend' aria-pressed='false'><span class='x3d-num'>02</span><span>Slow Trend</span><span class='x3d-lbar'><i data-bar-for='trend' style='width:38.6%'></i></span><span data-score-for='trend'>0.39</span></button><button type='button' class='x3d-layer-row' data-layer='spectral' aria-pressed='false'><span class='x3d-num'>03</span><span>Rhythm &amp; Spectrum</span><span class='x3d-lbar'><i data-bar-for='spectral' style='width:98.7%'></i></span><span data-score-for='spectral'>0.99</span></button><button type='button' class='x3d-layer-row' data-layer='derivative' aria-pressed='false'><span class='x3d-num'>04</span><span>Local Changes (Δt)</span><span class='x3d-lbar'><i data-bar-for='derivative' style='width:90.7%'></i></span><span data-score-for='derivative'>0.91</span></button><button type='button' class='x3d-layer-row' data-layer='dtw' aria-pressed='false'><span class='x3d-num'>05</span><span>Elastic Alignment</span><span class='x3d-lbar'><i data-bar-for='dtw' style='width:68.2%'></i></span><span data-score-for='dtw'>0.68</span></button><button type='button' class='x3d-layer-row' data-layer='rolling' aria-pressed='false'><span class='x3d-num'>06</span><span>Rolling Stability</span><span class='x3d-lbar'><i data-bar-for='rolling' style='width:91.5%'></i></span><span data-score-for='rolling'>0.92</span></button></div>
+          <div id="x3d-detail" aria-live="polite">
+            <strong id="x3d-detail-title"></strong>
+            <p id="x3d-detail-case"></p>
+          </div>
+          <div class="x3d-foot-links">
+            <a id="x3d-report-link" href="industrial.html#angle-fouling">Related study ↗</a>
+            <a id="x3d-play-link" href="industrial.html#benchmark">2D playground ↗</a>
+          </div>
+        </aside>
+      </div>
+      <div class="x3d-more">
+        <details><summary>How to read the layers</summary>
+          <p id="x3d-detail-asks"></p><p id="x3d-detail-action"></p>
+          <p>The scores use the original series. The plots use resampled curves, with a common vertical scale per pair.
+          Time scans report the nearest observations. The frequency view reports power relative to the largest displayed peak. The rolling trace interpolates between window centres.
+          The light trails illustrate the geometry and carry no extra measurements.</p>
+        </details>
+        <details><summary>Reproduce in Python</summary>
+          <button type="button" id="x3d-copy">Copy</button>
+          <pre><code id="x3d-code"># Simplified synthetic signals. The plotted cases include noise.
+import numpy as np
+from echotime import compare_series
+h = np.arange(144, dtype=float)
+load = 2.6 * np.sin(2 * np.pi * h / 24) + 0.55 * np.cos(4 * np.pi * h / 24)
+rep = compare_series(7.5 + load, 7.5 + load + np.linspace(0, 5.2, 144),
+                     left_name=&#x27;Healthy baseline&#x27;, right_name=&#x27;Fouling chiller&#x27;)
+print(rep.component_scores)</code></pre>
+        </details>
       </div>
     </div>
-    <div class='docs-grid-2'>
-      <div class='docs-card'>
-        <span class='pill sun'>60-second quickstart</span>
-        <pre><code>pip install echotime
-python -c &quot;import numpy as np; from echotime import compare_series; x=np.sin(np.linspace(0,8*np.pi,128)); y=np.sin(np.linspace(0,8*np.pi,128)+0.2); print(compare_series(x,y).to_summary_card_markdown())&quot;</code></pre>
+    <dialog id="x3d-theatre" aria-label="EchoTime 3D lab"></dialog>
+    <noscript><p>Enable JavaScript to explore the layers or read the <a href="guide/tutorials.html">case studies</a>.</p></noscript>
+    
+</section>
+
+<section id="industrial" class="et-section">
+  <div class="et-band">
+    <h2 id="assetops">Industrial sensor comparisons</h2>
+    <p>Two chillers can follow the same daily cycle while one gradually runs warmer. Which parts of a similarity report reveal the difference?</p>
+    <a href="industrial.html">Explore seven sensor checks →</a>
+  </div>
+  <div class="et-ind-bench" role="group" aria-label="How to read the simulated sensor comparisons">
+    <div><strong>24 h</strong><span>Load cycle<small>Compare the daily rhythm</small></span></div>
+    <div><strong>4 h</strong><span>Valve delay<small>Check the lag estimate</small></span></div>
+    <div><strong>88 h</strong><span>Pump change<small>Known onset in the simulation</small></span></div>
+    <div><strong>24 h</strong><span>Rolling window<small>Inspect the local response</small></span></div>
+    <div><strong>4 h</strong><span>Window step<small>Compare successive intervals</small></span></div>
+  </div>
+  <div class="et-ind-grid">
+    <article class="et-ind-card">
+      <div class="et-ind-top">
+        <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 24C11 12 19 12 27 24C35 12 43 12 51 24C59 12 67 12 75 24C83 12 89 12 95 24"/><path stroke="#c98600" stroke-width="2.3" d="M3 27L95 7"/></svg>
+        <span class="et-ind-tag">HVAC Chiller</span>
       </div>
-      <div class='docs-card'>
-        <span class='pill blue'>Three first moves</span>
-        <ul class='panel-list'>
-          <li>If you already have your own table, open Getting Started first.</li>
-          <li>If you want runnable worked examples, open Tutorials.</li>
-          <li>If you only need integration details later, keep Advanced Integrations for last.</li>
-        </ul>
+      <h3><a href="industrial.html#angle-fouling" class="et-title-link">Condenser Fouling Under Daily Load</a></h3>
+      <p>In this simulation, both chillers follow the daily load. One runs progressively warmer. The spectral score stays high while the trend score falls.</p>
+      <div class="et-card-foot"><a href="industrial.html#angle-fouling">Diagnostic check →</a><a href="#explore-3d" class="case-3d-jump" data-load-case="chiller_fouling">Inspect in 3D ↑</a></div>
+    </article>
+    <article class="et-ind-card">
+      <div class="et-ind-top">
+        <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24C14 8 24 8 34 24C44 28 54 8 64 24"/><path stroke="#c98600" stroke-dasharray="3 3" d="M22 24C32 8 42 8 52 24C62 28 72 8 82 24"/><path stroke="#c98600" stroke-width="1.8" d="M19 9H37M33 6L37 9L33 12"/></svg>
+        <span class="et-ind-tag">AHU &amp; PID Loop</span>
+      </div>
+      <h3><a href="industrial.html#angle-lag" class="et-title-link">Actuator Lag vs. Hardware Failure</a></h3>
+      <p>Delay a simulated valve response by four hours. Compare the pointwise shape score with the correlation after shifting the signals. Check the timestamps before interpreting a lag.</p>
+      <div class="et-card-foot"><a href="industrial.html#angle-lag">Diagnostic check →</a><a href="#explore-3d" class="case-3d-jump" data-load-case="ahu_valve_lag">Inspect in 3D ↑</a></div>
+    </article>
+    <article class="et-ind-card">
+      <div class="et-ind-top">
+        <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 23L15 21L27 23L39 21L51 22L57 9L66 17L75 7L85 16L95 8"/><rect x="53" y="4" width="42" height="26" rx="4" fill="#c98600" opacity=".16" stroke="none"/></svg>
+        <span class="et-ind-tag">Compressor &amp; Pump</span>
+      </div>
+      <h3><a href="industrial.html#angle-onset" class="et-title-link">When Did the Pump Signal Change?</a></h3>
+      <p>A full week of readings can hide a sudden change. Move the window along the pump traces. The lowest score can occur hours after the change begins.</p>
+      <div class="et-card-foot"><a href="industrial.html#angle-onset">Diagnostic check →</a><a href="#explore-3d" class="case-3d-jump" data-load-case="pump_onset">Inspect in 3D ↑</a></div>
+    </article>
+    <article class="et-ind-card">
+      <div class="et-ind-top">
+        <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path opacity=".45" d="M3 9L15 11L27 8L39 11L51 9L63 11L75 8L95 10"/><path stroke="#c98600" stroke-width="2.3" d="M3 16C28 16 48 20 95 29"/></svg>
+        <span class="et-ind-tag">Multi-Rate Hydraulic</span>
+      </div>
+      <h3><a href="industrial.html#angle-multirate" class="et-title-link">High-Wattage Scale Masking</a></h3>
+      <p>A motor measured in watts can dominate a distance that also includes temperatures. Compare each channel in its own units before deciding how to scale or combine the readings.</p>
+      <div class="et-card-foot"><a href="industrial.html#angle-multirate">Multi-sensor check →</a><a href="industrial.html#verifier">Review checklist →</a></div>
+    </article>
+    <article class="et-ind-card">
+      <div class="et-ind-top">
+        <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="8" width="7" height="21" rx="2" fill="currentColor" stroke="none"/><rect x="56" y="13" width="6" height="16" rx="2" fill="#c98600" stroke="none"/><rect x="68" y="6" width="6" height="23" rx="2" fill="#c98600" stroke="none"/><rect x="80" y="15" width="6" height="14" rx="2" fill="#c98600" stroke="none"/><path opacity=".35" d="M4 29H94"/></svg>
+        <span class="et-ind-tag">4 kHz Rotating Motor</span>
+      </div>
+      <h3><a href="industrial.html#angle-vibration" class="et-title-link">Bearing Harmonics vs. Phase Jitter</a></h3>
+      <p>A shifted trigger can displace every peak without changing the operating frequency. Inspect the spectrum for additional harmonics and compare the traces at a common shaft speed.</p>
+      <div class="et-card-foot"><a href="industrial.html#angle-vibration">Vibration check →</a><a href="industrial.html#recipes">Python recipe →</a></div>
+    </article>
+    <article class="et-ind-card">
+      <div class="et-ind-top">
+        <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25L15 13L27 24L39 14L46 18H95"/><circle cx="46" cy="18" r="3.2" fill="#c98600" stroke="none"/></svg>
+        <span class="et-ind-tag">Peer Units &amp; BMS</span>
+      </div>
+      <h3><a href="industrial.html#angle-telemetry" class="et-title-link">Load Setpoints &amp; Frozen Registers</a></h3>
+      <p>Check the load settings before comparing chiller output. For an unusually flat temperature trace, inspect missing samples and repeated values alongside the controller log.</p>
+      <div class="et-card-foot"><a href="industrial.html#angle-load-offset">Load-offset check →</a><a href="industrial.html#angle-telemetry">Check for flatlines →</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="start" class="et-section">
+  <div class="et-band">
+    <h2>Start Here</h2>
+    <p>New to EchoTime? It opens a single mystery score into readable parts before you commit to a model.</p>
+    <a href="guide.html">Read the user guide →</a>
+  </div>
+  <div class="et-concepts">
+    <details name="intro">
+      <summary>Why One Score Can Mislead<small>Cumulative trap · Pearson r vs. daily changes</small></summary>
+      <div>
+        <svg viewBox="0 0 310 74" role="img" aria-label="Two rising cumulative curves whose correlation is high even though local jumps differ">
+          <path d="M8 58L44 48L82 40L122 29L162 22L204 16L252 12L300 9" fill="none" stroke="#d49200" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M8 60L32 34L66 26L110 21L168 18L228 16L300 15" fill="none" stroke="#3953a3" stroke-width="2.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+          <text x="8" y="71">Both climb → r ≈ 0.94</text>
+          <text x="204" y="71">Daily Δt ≈ 0.20</text>
+        </svg>
+        <p>Two cumulative curves (such as total pageviews or stars) both move upward, so Pearson correlation can look close to 1.00 even when their day-to-day spikes disagree.</p>
+        <p>EchoTime puts familiar statistics beside five time-series-specific components so you see <b>what</b> actually agrees — and what does not.</p>
+      </div>
+    </details>
+    <details name="intro">
+      <summary>How EchoTime Works<small>Profile → Decompose → Explain &amp; Search</small></summary>
+      <div>
+        <b>1. Profile structure first</b>
+        <p>Score 12 structural axes — trend, rhythm, noise, drift, burstiness, and sampling irregularity — before picking a metric.</p>
+        <b>2. Decompose into 5+ lenses</b>
+        <p>Inspect Raw Shape, Slow Trend, Rhythm &amp; Spectrum, Local Changes (Δt), Elastic DTW alignment, and rolling stability over time.</p>
+        <b>3. Share, automate, or index</b>
+        <p>Emit plain-English Markdown, shareable HTML reports, compact agent JSON, or query large collections with <code>SearchIndex</code>.</p>
+      </div>
+    </details>
+    <details name="intro">
+      <summary>What’s New in 0.18.0<small>Indexed search · Portable wheel · pandas 3 fix</small></summary>
+      <div>
+        <b>Reusable search &amp; 139 public names</b>
+        <p>Use <code>SearchIndex</code> and <code>PreparedCollection</code> for certified (or opt-in approximate) retrieval, plus optional C++17 native kernels and an experimental CUDA DTW prototype.</p>
+        <b>Portable wheel &amp; clock accuracy</b>
+        <p>0.18.0 bundles tutorial data lazily in the universal wheel and reads pandas 3 datetime resolution directly so 1 Hz data is never misread as 1,000 Hz.</p>
+        <a href="releases.html">Read 0.18.0 release notes →</a>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="method-families" class="et-section">
+  <div class="et-band">
+    <h2 id="families">Explore by Similarity Family</h2>
+    <p>137 methods grouped by what they compare — click any family to filter the interactive atlas.</p>
+    <a href="atlas.html">Open full method atlas (137) →</a>
+  </div>
+  <div class="et-task-grid">
+    <a href="atlas.html?family=native" class="et-path-card"><div class="et-path-top"><svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M2 24C14 21 20 10 32 13C44 16 52 5 64 9C76 13 84 23 95 16'/><path opacity='.45' stroke-dasharray='3 4' d='M2 27C16 24 24 16 34 18C46 20 56 12 66 15C78 18 86 27 95 21'/><circle cx='32' cy='13' r='2.8' fill='currentColor' stroke='none'/><circle cx='64' cy='9' r='2.8' fill='currentColor' stroke='none'/></svg><span class="et-path-right"><span class="et-count">10</span><span class="et-arrow" aria-hidden="true">↗</span></span></div><h3>EchoTime Native</h3><p>Default 5-part report lenses plus familiar correlation checks.</p><small>shape · trend · spectral · dtw · derivative · Pearson r</small></a><a href="atlas.html?family=lock-step" class="et-path-card"><div class="et-path-top"><svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path opacity='.32' d='M12 11V24M28 17V22M46 7V21M64 14V25M82 9V19'/><path d='M4 15L12 11L28 17L46 7L64 14L82 9L94 14'/><path opacity='.58' d='M4 26L12 24L28 22L46 21L64 25L82 19L94 23'/></svg><span class="et-path-right"><span class="et-count">34</span><span class="et-arrow" aria-hidden="true">↗</span></span></div><h3>Lock-Step</h3><p>Compare exact matching timestamps when two clocks already align.</p><small>Euclidean · RMSE · Manhattan · Cosine · Chebyshev</small></a><a href="atlas.html?family=sliding" class="et-path-card"><div class="et-path-top"><svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 23H14L22 8L30 26L38 17H48'/><path opacity='.55' d='M36 23H46L54 8L62 26L70 17H92'/><path stroke-dasharray='3 3' d='M25 6H51'/><path d='M47 3L51 6L47 9'/></svg><span class="et-path-right"><span class="et-count">12</span><span class="et-arrow" aria-hidden="true">↗</span></span></div><h3>Sliding (Lead–Lag)</h3><p>Shift one curve left or right to catch delayed echoes.</p><small>Max NCC · SBD · Shift Euclidean · Best-lag Pearson</small></a><a href="atlas.html?family=elastic" class="et-path-card"><div class="et-path-top"><svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path opacity='.36' d='M16 11L28 24M34 8L54 22M56 14L72 25M76 9L84 21'/><path d='M4 13L16 11L34 8L56 14L76 9L94 12'/><path opacity='.62' d='M4 25L28 24L54 22L72 25L84 21L94 23'/></svg><span class="et-path-right"><span class="et-count">24</span><span class="et-arrow" aria-hidden="true">↗</span></span></div><h3>Elastic (Warping)</h3><p>Stretch or compress local timing when one signal runs faster.</p><small>DTW · cDTW · Soft-DTW · LCSS · ERP · TWED</small></a><a href="atlas.html?family=kernel" class="et-path-card"><div class="et-path-top"><svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path opacity='.16' fill='currentColor' stroke='none' d='M10 29Q49 -8 88 29Z'/><path d='M6 29C22 29 33 6 49 6C65 6 76 29 92 29'/><path opacity='.45' stroke-dasharray='3 4' d='M2 29H96'/></svg><span class="et-path-right"><span class="et-count">10</span><span class="et-arrow" aria-hidden="true">↗</span></span></div><h3>Kernel</h3><p>Turn alignments into smooth kernel scores for ML pipelines.</p><small>RBF · DTW-RBF · GAK · SBD Kernel · Weighted NCC</small></a><a href="atlas.html?family=feature-based" class="et-path-card"><div class="et-path-top"><svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='10' y='19' width='8' height='10' rx='2' fill='currentColor' stroke='none' opacity='.35'/><rect x='25' y='11' width='8' height='18' rx='2' fill='currentColor' stroke='none' opacity='.7'/><rect x='40' y='5' width='8' height='24' rx='2' fill='currentColor' stroke='none'/><rect x='55' y='15' width='8' height='14' rx='2' fill='currentColor' stroke='none' opacity='.55'/><rect x='70' y='8' width='8' height='21' rx='2' fill='currentColor' stroke='none' opacity='.85'/><path opacity='.4' d='M4 30H94'/></svg><span class="et-path-right"><span class="et-count">18</span><span class="et-arrow" aria-hidden="true">↗</span></span></div><h3>Feature-Based</h3><p>Compare rhythm, autocorrelation, and traits instead of raw points.</p><small>ACF · Periodogram · Spectral JS · Trend · Stats</small></a><a href="atlas.html?family=model-based" class="et-path-card"><div class="et-path-top"><svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path opacity='.45' d='M4 26Q16 14 28 21T54 15T80 12L94 6'/><path d='M4 28L94 9'/><circle cx='30' cy='22.5' r='3' fill='white'/><circle cx='66' cy='15' r='3' fill='white'/></svg><span class="et-path-right"><span class="et-count">5</span><span class="et-arrow" aria-hidden="true">↗</span></span></div><h3>Model-Based</h3><p>Fit compact dynamics models first, then compare parameters.</p><small>AR Distance · AR Spectrum · Markov · Linear Trend</small></a><a href="atlas.html?family=embedding" class="et-path-card"><div class="et-path-top"><svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill='currentColor' stroke='none'><circle cx='12' cy='21' r='3'/><circle cx='22' cy='15' r='3' opacity='.7'/><circle cx='18' cy='9' r='2.6' opacity='.55'/><circle cx='49' cy='18' r='3'/><circle cx='58' cy='12' r='3' opacity='.75'/><circle cx='78' cy='20' r='3'/><circle cx='85' cy='10' r='3' opacity='.6'/></g><path opacity='.3' stroke-dasharray='2 3' d='M22 15L49 18L78 20'/></svg><span class="et-path-right"><span class="et-count">24</span><span class="et-arrow" aria-hidden="true">↗</span></span></div><h3>Embedding</h3><p>Compress curves into vectors or symbols before measuring distance.</p><small>PAA · DFT · Wavelet · SAX · Bag-of-Patterns</small></a>
+  </div>
+</section>
+
+<section id="applications" class="et-section">
+  <div class="et-band">
+    <h2 id="cases">Explore by Real-World Case</h2>
+    <p>Bundled real snapshots and starter curves with reproducible HTML reports and Python scripts.</p>
+    <a href="library.html#cases">All six case studies →</a>
+  </div>
+  <div class="et-app-grid">
+    <article class="et-app-cell">
+      <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29C22 28 36 24 48 15C60 7 76 5 94 4"/><path stroke="#3953a3" opacity=".7" stroke-dasharray="3 4" d="M3 29C14 27 22 12 36 10C54 8 72 9 94 9"/></svg>
+      <h3><a href="blog/github_breakout_analogs.html" class="et-title-link">AI &amp; Web Breakouts</a></h3>
+      <p>Compare DeepSeek vs Threads cumulative pageviews and OpenClaw-style analogs without cumulative traps.</p>
+      <small>Wikimedia · r 0.94 vs Δt 0.20</small>
+      <div class="et-card-foot"><a href="blog/github_breakout_analogs.html">Report →</a><a href="#explore-3d" class="case-3d-jump" data-load-case="ai_attention">Inspect in 3D ↑</a></div>
+    </article>
+    <article class="et-app-cell">
+      <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25L16 19L29 22L44 10L58 13L72 8L84 17L95 14"/><path stroke="#d49200" opacity=".75" d="M3 28Q46 4 95 19"/></svg>
+      <h3><a href="blog/heatwave_vs_grid_load.html" class="et-title-link">Climate &amp; Heatwaves</a></h3>
+      <p>Profile Phoenix vs Las Vegas daily max temperatures during the 2024 summer heatwave window.</p>
+      <small>Open-Meteo · 62 days · Trend 0.92</small>
+      <div class="et-card-foot"><a href="blog/heatwave_vs_grid_load.html">Report →</a><a href="#explore-3d" class="case-3d-jump" data-load-case="heatwave">Inspect in 3D ↑</a></div>
+    </article>
+    <article class="et-app-cell">
+      <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 27L15 21L26 24L35 12L46 17L58 23L71 9L82 16L95 4"/><path stroke="#d49200" opacity=".6" d="M15 14V29M35 6V18M58 14V28M71 4V17"/></svg>
+      <h3><a href="blog/btc_vs_gold_under_shocks.html" class="et-title-link">Markets &amp; Macro</a></h3>
+      <p>Inspect whole-window and rolling similarity between BTC price and VIX across 2024 shocks.</p>
+      <small>FRED · 254 days · Rolling regimes</small>
+      <div class="et-card-foot"><a href="blog/btc_vs_gold_under_shocks.html">Report →</a><a href="#explore-3d" class="case-3d-jump" data-load-case="btc_vix">Inspect in 3D ↑</a></div>
+    </article>
+    <article class="et-app-cell">
+      <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 24L11 9L19 24L27 9L35 24L43 9L51 24L59 9L67 24L75 9L83 24L91 9"/><path stroke="#3953a3" opacity=".6" stroke-dasharray="3 3" d="M3 26L94 12"/></svg>
+      <h3><a href="reports/weekly_website_traffic_report.html" class="et-title-link">Weekly Traffic</a></h3>
+      <p>Separate shared 7-day weekday–weekend rhythm from slow drift in Python vs JavaScript pageviews.</p>
+      <small>Wikimedia · Spectral 0.96 vs Trend 0.00</small>
+      <div class="et-card-foot"><a href="reports/weekly_website_traffic_report.html">Report →</a><a href="#explore-3d" class="case-3d-jump" data-load-case="py_js">Inspect in 3D ↑</a></div>
+    </article>
+    <article class="et-app-cell">
+      <svg class="et-wave" viewBox="0 0 98 34" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 25H16L21 7L26 25H44L48 12L52 25H69L75 5L81 25H94"/><circle cx="21" cy="7" r="2.8" fill="#d49200" stroke="none"/><circle cx="75" cy="5" r="2.8" fill="#d49200" stroke="none"/></svg>
+      <h3><a href="reports/irregular_patient_vitals_report.html" class="et-title-link">Irregular &amp; Events</a></h3>
+      <p>Profile uneven timestamps, gaps, and burstiness in California &amp; Alaska earthquake streams.</p>
+      <small>USGS · Event streams · 12 axes</small>
+      <div class="et-card-foot"><a href="reports/irregular_patient_vitals_report.html">Report →</a><a href="guide/example-irregular-patient-similarity.html">Tutorial →</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="sandbox" class="et-section">
+  <div class="et-band">
+    <h2 id="signal-sandbox">Live 2D Signal Sandbox</h2>
+    <p>Adjust signal B directly — amplitude, time shift, frequency, trend, and noise — to see how each distance responds.</p>
+    <a href="examples.html">Explore 147 controlled states →</a>
+  </div>
+  <section id="lab" aria-label="Interactive time series comparison">
+  <div class="et-top">
+    <div class="et-nav" role="tablist" aria-label="Comparison views">
+      <button type="button" role="tab" id="signals" aria-selected="true" aria-controls="et-signals">Signals</button>
+      <button type="button" role="tab" id="structure" aria-selected="false" aria-controls="et-structure" tabindex="-1">Structure</button>
+      <button type="button" role="tab" id="datasets" aria-selected="false" aria-controls="et-datasets" tabindex="-1">Datasets</button>
+      <button type="button" role="tab" id="analogs" aria-selected="false" aria-controls="et-analogs" tabindex="-1">Analog search</button>
+    </div>
+    <button id="et-reset" type="button" aria-label="Reset current example">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v5h5M3 9a7 7 0 1 1 1.8 5"/></svg>Reset
+    </button>
+  </div>
+  <noscript>Enable JavaScript to compare these synthetic signals in your browser.</noscript>
+  <div class="et-grid">
+    <div class="et-main">
+      <div class="et-bar">
+        <div class="et-legend">
+          <span><i></i>A<em>Reference</em></span>
+          <span><i class="et-b"></i>B<em>Adjusted</em></span>
+        </div>
+        <div class="et-units" role="group" aria-label="Signal scale">
+          <button type="button" aria-pressed="true" id="et-raw">Raw</button>
+          <button type="button" aria-pressed="false" id="et-std">Standardized</button>
+        </div>
+      </div>
+      <div role="tabpanel" id="et-signals" aria-labelledby="signals">
+        <div id="et-plot" tabindex="0" role="slider" aria-label="Inspect sample" aria-valuemin="0" aria-valuemax="192" aria-valuenow="96"></div>
+        <div class="et-metrics" role="group" aria-label="Distances, lower is closer. Choose a method for its definition.">
+          <button type="button" data-method="rmse" aria-pressed="false"><span>RMSE</span><strong></strong></button>
+          <button type="button" data-method="dtw" aria-pressed="false"><span>DTW</span><strong></strong></button>
+          <button type="button" data-method="sbd" aria-pressed="true"><span>Shape (SBD)</span><strong></strong></button>
+          <button type="button" data-method="spectrum" aria-pressed="false"><span>Periodogram</span><strong></strong></button>
+        </div>
+        <p id="et-definition" class="et-caption" aria-live="polite"></p>
+      </div>
+      <div role="tabpanel" id="et-structure" aria-labelledby="structure" hidden>
+        <div class="et-feature-grid">
+          <div id="et-radar" aria-hidden="true"></div>
+          <div id="et-features"></div>
+        </div>
+        <p id="et-feature-note" class="et-caption" aria-live="polite"></p>
+      </div>
+      <div role="tabpanel" id="et-analogs" aria-labelledby="analogs" hidden>
+        <div class="et-query">
+          <label for="et-rank">Closest to B by</label>
+          <select id="et-rank">
+            <option value="rmse">RMSE</option>
+            <option value="dtw">DTW</option>
+            <option value="sbd" selected>Shape (SBD)</option>
+            <option value="spectrum">Periodogram</option>
+          </select>
+        </div>
+        <div id="et-ranking"></div>
+        <p class="et-caption" id="et-rank-note" aria-live="polite"></p>
       </div>
     </div>
-    <div class='docs-grid-3'>
-      <div class='docs-card'><span class='pill sun'>Getting Started</span><h3>Getting Started</h3><p>Start with your own CSV, DataFrame, or two columns and get to a first result quickly.</p><a class='button ghost' href='/echotime/guide/getting-started.html'>Open page</a></div><div class='docs-card'><span class='pill blue'>Tutorials</span><h3>Tutorials</h3><p>Runnable examples in the style of a human tutorial: load data, call a function, inspect the result.</p><a class='button ghost' href='/echotime/guide/tutorials.html'>Open page</a></div><div class='docs-card'><span class='pill sun'>API Reference</span><h3>API Reference</h3><p>The public compare/profile surface and the result objects you will actually call from Python.</p><a class='button ghost' href='/echotime/guide/api.html'>Open page</a></div><div class='docs-card'><span class='pill blue'>Methods Atlas</span><h3>Methods Atlas</h3><p>Audit EchoTime&#x27;s current similarity stack, the 127 extracted methods from ts_similarity_package_v2_pkg, and the formulas behind each one.</p><a class='button ghost' href='/echotime/guide/methods.html'>Open page</a></div><div class='docs-card'><span class='pill blue'>Scenarios</span><h3>Scenarios</h3><p>Where EchoTime fits across medicine, engineering, product, and research.</p><a class='button ghost' href='/echotime/guide/scenarios.html'>Open page</a></div><div class='docs-card'><span class='pill sun'>Ecosystem</span><h3>Ecosystem</h3><p>How EchoTime complements sktime, tsfresh, DTAIDistance, and others.</p><a class='button ghost' href='/echotime/guide/ecosystem.html'>Open page</a></div><div class='docs-card'><span class='pill blue'>Advanced Integrations</span><h3>Advanced Integrations</h3><p>Tool-calling and agent wrappers live here when you need them, not before.</p><a class='button ghost' href='/echotime/guide/agents.html'>Open page</a></div>
+    <div id="et-controls" role="group" aria-labelledby="et-control-title">
+      <div class="et-heading" id="et-control-title">Adjust signal B</div>
+      <div id="et-sliders">
+        <label for="et-gain">Amplitude<span aria-hidden="true"></span><input id="et-gain" type="range" min="0.25" max="2" step="0.05" value="1.35"></label>
+        <label for="et-shift">Time shift<span aria-hidden="true"></span><input id="et-shift" type="range" min="-24" max="24" step="1" value="6"></label>
+        <label for="et-frequency">Frequency<span aria-hidden="true"></span><input id="et-frequency" type="range" min="0.5" max="1.5" step="0.01" value="1"></label>
+        <label for="et-trend">Trend<span aria-hidden="true"></span><input id="et-trend" type="range" min="-3" max="3" step="0.05" value="0.40"></label>
+        <label for="et-noise">Noise<span aria-hidden="true"></span><input id="et-noise" type="range" min="0" max="0.6" step="0.01" value="0.08"></label>
+      </div>
+      <button type="button" id="et-match">Match signal A</button>
     </div>
-    <div class='docs-card'>
-      <span class='pill sun'>Expected output</span>
-      <pre><code># EchoTime similarity summary
-
-**Compared:** left vs right
-
-## Headline</code></pre>
+  </div>
+  <div role="tabpanel" id="et-datasets" aria-labelledby="datasets" hidden>
+    <div>
+      <div class="et-heading">Dataset similarity</div>
+      <div id="et-matrix"></div>
+      <p class="et-caption">Select a pair to inspect the largest differences. Darker cells indicate closer profiles. Each synthetic dataset has 192 samples and three channels.</p>
     </div>
+    <div id="et-gaps" aria-live="polite"></div>
+  </div>
+  <details id="et-method">
+    <summary>How these synthetic examples are calculated</summary>
+    <div>
+      <p><b>Signals.</b> The horizontal axis indexes 193 samples from 0 to 192. The vertical axis shows amplitude in arbitrary units or standard deviations. A is a modulated wave. B changes the gain, shifts the wave in time, or changes its frequency. A positive shift delays B. The wave extends beyond the plotted interval, so the shift needs no padding. Trend adds a linear ramp with the stated total rise. Noise scales a fixed sequence of pseudorandom values. Standardization subtracts each trace’s mean and divides by its population standard deviation.</p>
+      <p><b>Distances.</b> Follow one measure as you move the sliders. Lower values mean closer matches within each measure. RMSE is a pointwise baseline. The browser reproduces EchoTime’s <code>dtw_distance(normalize=True)</code>, <code>sbd</code> and <code>periodogram_distance</code> for these complete univariate traces. The scales differ. None of these numbers is the aggregate <code>compare_series</code> score.</p>
+      <p><b>Structure.</b> Each radius shows one statistic from <code>echotime.metrics</code> on a scale from 0 to 1. Select a row for its definition. These six statistics form a teaching example separate from the full dataset profile. Read each axis independently. Polygon area has no statistical meaning.</p>
+      <p><b>Datasets.</b> EchoTime 0.18.0 calculated the matrix in Python with <code>profile_dataset</code> and <code>compare_profiles</code>. Each score equals one minus the mean absolute gap across 12 profile axes. The delayed dataset wraps the last eight samples to the front. These examples are independent of the sliders.</p>
+      <p><b>Analog search.</b> The browser sorts six synthetic candidates by distance to B, using the scale selected above. This exhaustive search illustrates how the choice of metric affects the ranking.</p>
+      <div id="et-download-panel">
+        <button id="et-download" type="button">Download displayed signals (CSV)</button>
+        <p>In the directory containing the CSV, use EchoTime 0.18.0 to check the four distances.</p>
+        <pre tabindex="0" aria-label="Check the displayed distances in Python"><code class="language-python">import numpy as np
+import echotime as et
 
-  </section>
-</main>
-</body>
-</html>
+_, a, b = np.loadtxt("echotime-signals.csv", delimiter=",", skiprows=1).T
+print(np.sqrt(np.mean((a - b)**2)))
+print(et.dtw_distance(a, b, normalize=True))
+print(et.sbd(a, b))
+print(et.periodogram_distance(a, b))</code></pre>
+      </div>
+    </div>
+  </details>
+</section>
+
+</section>
+
+<section class="home-sub">
+  <div class="section-head"><h2>What counts as a match?</h2><a href="examples.html">Explore examples <span aria-hidden="true">→</span></a></div>
+  <div class="questions">
+    <a href="examples.html#gain">
+      <svg aria-hidden="true" viewBox="0 0 315 88" fill="none" stroke-linejoin="round"><polyline stroke="#d86a36" stroke-width="2.1" points="0,52.3 5,48.1 10,44.5 15,41.6 20,39.5 25,38.3 30,37.8 35,38.0 40,38.7 45,39.8 50,41.0 55,42.1 60,43.0 65,43.3 70,42.7 75,40.7 80,36.9 85,31.2 90,24.0 95,16.8 100,11.7 105,10.0 110,12.0 115,16.6 120,22.0 125,27.2 130,31.7 135,35.8 140,39.9 145,44.1 150,48.5 155,53.0 160,57.3 165,61.2 170,64.6 175,67.3 180,69.2 185,70.3 190,70.5 195,70.1 200,69.2 205,68.0 210,67.0 215,67.4 220,70.4 225,75.2 230,78.0 235,76.1 240,71.5 245,68.4 250,68.0 255,69.2 260,70.8 265,72.3 270,73.4 275,73.8 280,73.4 285,72.2 290,70.0 295,67.1 300,63.4 305,59.2 310,54.7 315,50.0"/><polyline stroke="#3164d4" stroke-width="2.1" points="0,56.7 5,54.7 10,53.0 15,51.7 20,50.7 25,50.1 30,49.8 35,49.9 40,50.3 45,50.8 50,51.4 55,51.9 60,52.3 65,52.4 70,52.1 75,51.2 80,49.4 85,46.7 90,43.3 95,40.0 100,37.5 105,36.7 110,37.7 115,39.8 120,42.4 125,44.8 130,47.0 135,48.9 140,50.8 145,52.8 150,54.9 155,57.0 160,59.0 165,60.9 170,62.5 175,63.8 180,64.7 185,65.2 190,65.3 195,65.1 200,64.7 205,64.1 210,63.6 215,63.8 220,65.2 225,67.5 230,68.8 235,67.9 240,65.8 245,64.3 250,64.1 255,64.6 260,65.4 265,66.1 270,66.6 275,66.8 280,66.6 285,66.1 290,65.1 295,63.7 300,61.9 305,59.9 310,57.8 315,55.6"/></svg>
+      <h3>Same shape, different amplitude</h3>
+      <p>Two meters follow the same daily cycle. Should a difference in gain affect the comparison?</p>
+      <span class="textlink">Compare scales →</span>
+    </a>
+    <a href="examples.html#warp">
+      <svg aria-hidden="true" viewBox="0 0 315 88" fill="none" stroke-linejoin="round"><polyline stroke="#98aac8" points="0,52.3 0,52.3"/><polyline stroke="#98aac8" points="10,44.5 10,44.4"/><polyline stroke="#98aac8" points="20,39.5 20,39.3"/><polyline stroke="#98aac8" points="30,37.8 30,37.8"/><polyline stroke="#98aac8" points="40,38.7 35,38.4"/><polyline stroke="#98aac8" points="50,41.0 45,40.9"/><polyline stroke="#98aac8" points="60,43.0 55,43.1"/><polyline stroke="#98aac8" points="70,42.7 60,43.0"/><polyline stroke="#98aac8" points="80,36.9 70,37.0"/><polyline stroke="#98aac8" points="90,24.0 80,20.7"/><polyline stroke="#98aac8" points="100,11.7 90,10.1"/><polyline stroke="#98aac8" points="110,12.0 95,12.8"/><polyline stroke="#98aac8" points="120,22.0 105,25.1"/><polyline stroke="#98aac8" points="130,31.7 110,30.8"/><polyline stroke="#98aac8" points="140,39.9 120,40.5"/><polyline stroke="#98aac8" points="150,48.5 130,50.5"/><polyline stroke="#98aac8" points="160,57.3 135,55.4"/><polyline stroke="#98aac8" points="170,64.6 145,63.7"/><polyline stroke="#98aac8" points="180,69.2 155,68.8"/><polyline stroke="#98aac8" points="190,70.5 165,70.5"/><polyline stroke="#98aac8" points="200,69.2 175,69.5"/><polyline stroke="#98aac8" points="205,68.0 185,67.6"/><polyline stroke="#98aac8" points="215,67.4 195,67.9"/><polyline stroke="#98aac8" points="225,75.2 205,74.2"/><polyline stroke="#98aac8" points="230,78.0 215,77.3"/><polyline stroke="#98aac8" points="240,71.5 225,71.8"/><polyline stroke="#98aac8" points="245,68.4 235,68.2"/><polyline stroke="#98aac8" points="255,69.2 245,69.2"/><polyline stroke="#98aac8" points="265,72.3 255,71.6"/><polyline stroke="#98aac8" points="270,73.4 265,73.4"/><polyline stroke="#98aac8" points="280,73.4 275,73.5"/><polyline stroke="#98aac8" points="285,72.2 285,71.3"/><polyline stroke="#98aac8" points="295,67.1 295,66.4"/><polyline stroke="#98aac8" points="305,59.2 305,59.0"/><polyline stroke="#98aac8" points="315,50.0 315,50.0"/><polyline stroke="#d86a36" stroke-width="2.1" points="0,52.3 5,48.1 10,44.4 15,41.4 20,39.3 25,38.1 30,37.8 35,38.4 40,39.5 45,40.9 50,42.2 55,43.1 60,43.0 65,41.2 70,37.0 75,29.6 80,20.7 85,13.2 90,10.1 95,12.8 100,18.7 105,25.1 110,30.8 115,35.8 120,40.5 125,45.5 130,50.5 135,55.4 140,59.9 145,63.7 150,66.7 155,68.8 160,70.0 165,70.5 170,70.2 175,69.5 180,68.5 185,67.6 190,67.2 195,67.9 200,70.4 205,74.2 210,76.9 215,77.3 220,75.3 225,71.8 230,69.3 235,68.2 240,68.2 245,69.2 250,70.4 255,71.6 260,72.7 265,73.4 270,73.8 275,73.5 280,72.7 285,71.3 290,69.2 295,66.4 300,63.0 305,59.0 310,54.6 315,50.0"/><polyline stroke="#3164d4" stroke-width="2.1" points="0,52.3 5,48.1 10,44.5 15,41.6 20,39.5 25,38.3 30,37.8 35,38.0 40,38.7 45,39.8 50,41.0 55,42.1 60,43.0 65,43.3 70,42.7 75,40.7 80,36.9 85,31.2 90,24.0 95,16.8 100,11.7 105,10.0 110,12.0 115,16.6 120,22.0 125,27.2 130,31.7 135,35.8 140,39.9 145,44.1 150,48.5 155,53.0 160,57.3 165,61.2 170,64.6 175,67.3 180,69.2 185,70.3 190,70.5 195,70.1 200,69.2 205,68.0 210,67.0 215,67.4 220,70.4 225,75.2 230,78.0 235,76.1 240,71.5 245,68.4 250,68.0 255,69.2 260,70.8 265,72.3 270,73.4 275,73.8 280,73.4 285,72.2 290,70.0 295,67.1 300,63.4 305,59.2 310,54.7 315,50.0"/></svg>
+      <h3>One peak arrives early</h3>
+      <p>A single delay moves the entire curve. Local alignment lets one event shift while its neighbors stay in place.</p>
+      <span class="textlink">Inspect the alignment →</span>
+    </a>
+    <a href="examples.html#phase">
+      <svg aria-hidden="true" viewBox="0 0 315 88" fill="none" stroke-linejoin="round"><polyline stroke="#d86a36" stroke-width="2.1" points="0,25.1 5,23.1 10,22.2 15,22.8 20,25.1 25,28.3 30,31.4 35,34.6 40,35.4 45,35.4 50,36.9 55,36.3 60,36.8 65,37.0 70,38.6 75,39.8 80,41.9 85,45.1 90,46.4 95,47.9 100,50.2 105,51.8 110,53.4 115,54.5 120,57.3 125,59.9 130,64.3 135,69.9 140,75.3 145,78.0 150,77.4 155,73.3 160,68.0 165,62.7 170,58.3 175,53.7 180,50.8 185,48.2 190,46.2 195,43.9 200,41.2 205,40.3 210,40.3 215,41.0 220,41.8 225,42.6 230,42.7 235,45.0 240,44.7 245,43.5 250,42.1 255,40.3 260,37.3 265,33.6 270,29.0 275,27.6 280,28.2 285,26.4 290,25.0 295,22.9 300,22.5 305,23.2 310,25.3 315,26.1"/><polyline stroke="#3164d4" stroke-width="2.1" points="0,42.9 5,39.7 10,36.9 15,34.6 20,33.0 25,32.0 30,31.6 35,31.8 40,32.3 45,33.2 50,34.1 55,35.0 60,35.7 65,35.9 70,35.4 75,33.9 80,31.0 85,26.5 90,20.9 95,15.3 100,11.3 105,10.0 110,11.6 115,15.1 120,19.4 125,23.4 130,26.9 135,30.1 140,33.3 145,36.5 150,40.0 155,43.4 160,46.8 165,49.9 170,52.5 175,54.6 180,56.1 185,56.9 190,57.1 195,56.8 200,56.1 205,55.1 210,54.4 215,54.7 220,57.0 225,60.7 230,62.9 235,61.4 240,57.9 245,55.5 250,55.1 255,56.1 260,57.4 265,58.5 270,59.3 275,59.7 280,59.4 285,58.4 290,56.7 295,54.4 300,51.6 305,48.3 310,44.8 315,41.1"/></svg>
+      <h3>Same spectrum, different timing</h3>
+      <p>Change the phase of each frequency component. The peaks move even though the Fourier magnitudes stay fixed.</p>
+      <span class="textlink">Change the phase →</span>
+    </a>
+  </div>
+</section>
+
+<section class="recipe">
+  <div><h2>Compare signals in Python</h2>
+    <p>Delay a daily signal by six hours. Inspect the shape and spectral components separately to see why they disagree.</p>
+    <a class="textlink" href="getting-started.html#timing">Read the example →</a><a class="textlink" href="api.html#export-compare_series">API reference →</a><a class="textlink" href="installation.html">Install 0.18.0 wheel →</a>
+  </div>
+  <pre><code class="language-python">import numpy as np
+from echotime import compare_series
+
+hour = np.arange(96)
+a = 3 + np.cos(2 * np.pi * hour / 24)
+b = np.roll(a, 6)
+
+report = compare_series(a, b)
+print(report.component_scores)</code></pre>
+</section>
+
+<div class="et-intuition et-section">
+  <div class="et-timeline-stage" aria-label="Animated EchoTime rolling similarity timeline">
+    <div class="et-timeline-label">rolling similarity timeline</div>
+    <svg viewBox="0 0 680 330" role="img" aria-label="Two time-series curves being compared over a drifting rolling window">
+      <defs>
+        <linearGradient id="et-ref-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFC83D" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#FFC83D" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="et-cand-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2554cc" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#2554cc" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect class="et-win-band" x="88" y="48" width="118" height="214" rx="16" fill="#FFC83D" opacity="0.28"/>
+      <path class="et-series-fill" fill="url(#et-ref-fill)" d="M40 242 C90 220 110 140 165 152 C224 165 242 70 306 84 C360 96 374 192 430 176 C486 160 504 76 560 92 C610 106 632 166 650 136 L650 280 L40 280 Z"/>
+      <path class="et-series-fill" fill="url(#et-cand-fill)" d="M40 256 C100 232 116 176 165 184 C228 194 252 112 306 120 C370 128 382 214 430 202 C500 186 510 110 560 124 C608 136 632 196 650 160 L650 280 L40 280 Z"/>
+      <path class="et-series-line ref" d="M40 242 C90 220 110 140 165 152 C224 165 242 70 306 84 C360 96 374 192 430 176 C486 160 504 76 560 92 C610 106 632 166 650 136"/>
+      <path class="et-series-line cand" d="M40 256 C100 232 116 176 165 184 C228 194 252 112 306 120 C370 128 382 214 430 202 C500 186 510 110 560 124 C608 136 632 196 650 160"/>
+      <line x1="40" y1="280" x2="650" y2="280" stroke="#cfd6e8"/>
+      <line x1="40" y1="52" x2="40" y2="280" stroke="#cfd6e8"/>
+      <circle class="et-pulse" cx="306" cy="84" r="5" fill="#d49200"/>
+      <circle class="et-pulse d1" cx="430" cy="202" r="5" fill="#2554cc"/>
+      <circle class="et-pulse d2" cx="560" cy="92" r="5" fill="#d49200"/>
+      <text x="48" y="308">raw signal</text>
+      <text x="304" y="308">rolling profile</text>
+      <text x="550" y="308">agent context</text>
+    </svg>
+    <div class="et-metric-strip">
+      <div class="et-metric-tile"><strong>Profile</strong><span>12 structural axes</span></div>
+      <div class="et-metric-tile"><strong>Compare</strong><span>shape, trend, rhythm</span></div>
+      <div class="et-metric-tile"><strong>Explain</strong><span>JSON plus narrative</span></div>
+    </div>
+  </div>
+  <div class="et-points">
+    <div class="et-point">
+      <span class="et-pdot"></span>
+      <div>
+        <h3>Explainable by default</h3>
+        <p>Similarity is broken into components a person can inspect and challenge, never hidden behind one opaque scalar.</p>
+      </div>
+    </div>
+    <div class="et-point">
+      <span class="et-pdot"></span>
+      <div>
+        <h3>Domain agnostic</h3>
+        <p>The same workflow fits climate, wearables, finance, healthcare, web traffic, logs, and irregular event streams.</p>
+      </div>
+    </div>
+    <div class="et-point">
+      <span class="et-pdot"></span>
+      <div>
+        <h3>Agent &amp; scale ready</h3>
+        <p>Compact JSON envelopes hand tool-calling agents reliable verdicts; 0.18.0 adds reusable <code>SearchIndex</code> for fast retrieval.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="tools" class="et-section">
+  <div class="et-band">
+    <h2>Practical Tools &amp; 0.18.0 Guides</h2>
+    <p>Jump straight to installation, full API signatures, measured CPU timings, or agent schemas.</p>
+    <a href="releases.html">All release notes →</a>
+  </div>
+  <div class="et-practical">
+    <a href="installation.html">
+      <h3>Install 0.18.0 ↗</h3>
+      <p><strong>Which wheel or native backend should I install?</strong>Use the tested 0.18.0 GitHub release wheel while package indexes update, or opt into C++17 native kernels from source.</p>
+    </a>
+    <a href="api.html">
+      <h3>API Reference ↗</h3>
+      <p><strong>Where are the exact signatures for <code>compare_series</code> and <code>SearchIndex</code>?</strong>Browse all 139 documented public names with Python signatures and revision-pinned source links.</p>
+    </a>
+    <a href="performance.html">
+      <h3>Performance &amp; Search ↗</h3>
+      <p><strong>How fast does EchoTime batch thousands of time series?</strong>Pick a batch interface, budget memory, and inspect measured single- and multi-thread CPU timings.</p>
+    </a>
+    <a href="guide/agents.html">
+      <h3>Agent Tools &amp; Local Demo ↗</h3>
+      <p><strong>How do AI agents consume EchoTime verdicts safely?</strong>Use low-token MCP &amp; OpenAI schemas with structured evidence envelopes, or compare pasted CSV curves via <code>echotime-demo</code>.</p>
+    </a>
+  </div>
+</section>
+
+<div class="et-about">
+  <details id="people">
+    <summary>Contributors &amp; Affiliation</summary>
+    <ul>
+      <li><a href="https://zipengwu.me/">Zipeng Wu</a> (The University of Birmingham) — leads EchoTime and develops the library.</li>
+      <li><a href="https://github.com/Jackson-jjc">Jiajun Chen</a> (The University of Southampton) — designs the interface and interactive experience.</li>
+      <li>See <a href="about.html#maintainers">About &amp; maintainers</a> or the <a href="classic.html#maintainers">original project page</a> for contact details · MIT License.</li>
+    </ul>
+  </details>
+  <details id="affiliated">
+    <summary>Affiliated TimeInfra Projects</summary>
+    <ul>
+      <li><a href="https://timeinfra.tech/">TimeInfra Portal ↗</a></li>
+      <li><a href="https://zipengwu.me/detime/">DeTime ↗</a><a class="et-gh-star" href="https://github.com/systems-mechanobiology/DeTime">Star on GitHub ↗</a></li>
+      <li><a href="https://zipengwu.me/ziptime/">ZipTime ↗</a><a class="et-gh-star" href="https://github.com/ZipengWu365/ZipTime">Star on GitHub ↗</a></li>
+      <li><a href="https://quantlive.timeinfra.tech/">Industry Quant Live ↗</a></li>
+      <li><a href="https://github.com/ZipengWu365/TSDecompose-Benchmark">TSDecompose Benchmark ↗</a></li>
+    </ul>
+  </details>
+</div>
+
+<section class="case-links">
+  <div class="section-head"><h2>From observations to reports</h2><a href="library.html#cases">All six case studies <span aria-hidden="true">→</span></a></div>
+  <p>Compare <a href="guide/example-weekly-traffic-signals.html">weekly pageviews</a>, inspect <a href="guide/example-heatwave-grid-load.html">heatwave temperatures in two cities</a> or profile <a href="guide/example-irregular-patient-similarity.html">earthquake events</a> with uneven gaps between observations.</p>
+  <nav aria-label="More ways to explore"><a href="local_demo.html">Local demo</a><a href="playground.html">Playground</a><a href="datasets.html">Dataset comparison</a><a href="articles/index.html">Articles</a><a href="articles/time-series-similarity-guide.en.html">Method selection</a><a href="guide/agents.html">Agent tools</a><a href="classic.html#hero-canvas">Original homepage</a></nav>
+</section>
+</main><footer class="foot wrap">
+<div><a href="https://timeinfra.tech/" class="parent"><img width="29" height="29" src="assets/Sphere.svg" alt="">TimeInfra</a>
+<span>Maintained by <a href="https://zipengwu.me/">Zipeng Wu</a> and <a href="about.html#maintainers">Jiajun Chen</a></span></div>
+<nav aria-label="Project"><a href="about.html">About</a><a href="research.html#citation">Cite EchoTime</a><a href="releases.html">Releases</a><a href="https://pypi.org/project/echotime/">PyPI <span aria-hidden="true">↗</span></a><a href="https://github.com/ZipengWu365/EchoTime">GitHub <span aria-hidden="true">↗</span></a><button type="button" class="motion" hidden>Pause motion</button></nav></footer></body></html>

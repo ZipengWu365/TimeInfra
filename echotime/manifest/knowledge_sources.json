@@ -1,0 +1,27 @@
+{
+  "description": "Generated reading pages; edit the Markdown/JSON/BibTeX sources.",
+  "sources": {
+    "docs/articles/README.md": "63e79cde1dbc76467ab413d010d2991e2ea6d926898a5c70533cfee8dfb76e8e",
+    "docs/references/time-series-similarity-literature.md": "f1e20bb6ccda422c6420e903ec0c26bd8e2fdbd98b1feed61342916a72c27da3",
+    "docs/articles/time-series-similarity-guide.en.md": "ba38312422e7d9be36f50ae135fe242560a83c1849c35743af4c8986fec771e4",
+    "docs/articles/what-time-series-similarity-measures.en.md": "d94b5627334406d4e0648475c9fd7737f95b9d9c2832ba0e1ff7609156233c1e",
+    "docs/references/time-series-similarity-literature.json": "342b231374917e429908190a6d9953cef2b7a8ff40ed18b851c04d402be967d2",
+    "docs/references/time-series-similarity-literature.bib": "3e00d29f9bda0cbe28539915ef6272509f6d2db9dad6a2024c40584d88685165"
+  },
+  "articles": [
+    {
+      "source": "docs/articles/time-series-similarity-guide.en.md",
+      "path": "articles/time-series-similarity-guide.en.html",
+      "title": "Time-series similarity: choosing between DTW, matrix profiles and learned representations",
+      "language": "en",
+      "description": "A practical comparison of tasks, assumptions and Python tools. Reviewed 29 October 2026."
+    },
+    {
+      "source": "docs/articles/what-time-series-similarity-measures.en.md",
+      "path": "articles/what-time-series-similarity-measures.en.html",
+      "title": "What Does Similar Mean for a Time Series? A Mechanism-Level Tour of Distances, Alignments and Representations",
+      "language": "en",
+      "description": "Two curves can share a rhythm while their peaks occur at different times. They can trace the same rise and fall at different amplitudes. They can contain one identical event and otherwise behave differently. Each resemblance supports a\u2026"
+    }
+  ]
+}

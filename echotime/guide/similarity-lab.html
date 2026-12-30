@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><link rel="icon" type="image/svg+xml" href="/Sphere-Small.svg">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Similarity mechanism lab · EchoTime</title>
@@ -18,24 +18,25 @@
 <meta property="og:title" content="Similarity mechanism lab · EchoTime">
 <meta property="og:description" content="Change one shared time-series pair and compare eleven similarity mechanisms through real alignments, features, contributions and reproducible numerical states.">
 <meta property="og:url" content="https://timeinfra.tech/echotime/guide/similarity-lab.html">
-<meta property="og:image" content="https://zipengwu.me/EchoTime/social/echotime_title_card.png">
+<meta property="og:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
 <meta property="og:image:alt" content="EchoTime: explainable time-series similarity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Similarity mechanism lab · EchoTime">
 <meta name="twitter:description" content="Change one shared time-series pair and compare eleven similarity mechanisms through real alignments, features, contributions and reproducible numerical states.">
-<meta name="twitter:image" content="https://zipengwu.me/EchoTime/social/echotime_title_card.png">
-<link rel="sitemap" type="application/xml" href="https://timeinfra.tech/sitemap.xml">
-
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://timeinfra.tech/#website","url":"https://timeinfra.tech/","name":"TimeInfra"},{"@type":"WebPage","@id":"https://timeinfra.tech/echotime/guide/similarity-lab.html#webpage","url":"https://timeinfra.tech/echotime/guide/similarity-lab.html","name":"Similarity mechanism lab · EchoTime","description":"Change one shared time-series pair and compare eleven similarity mechanisms through real alignments, features, contributions and reproducible numerical states.","inLanguage":"en","isPartOf":{"@id":"https://timeinfra.tech/#website"},"breadcrumb":{"@id":"https://timeinfra.tech/echotime/guide/similarity-lab.html#breadcrumbs"}},{"@type":"BreadcrumbList","@id":"https://timeinfra.tech/echotime/guide/similarity-lab.html#breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"TimeInfra","item":"https://timeinfra.tech/"},{"@type":"ListItem","position":2,"name":"Documentation","item":"https://timeinfra.tech/echotime/"},{"@type":"ListItem","position":3,"name":"Similarity mechanism lab · EchoTime","item":"https://timeinfra.tech/echotime/guide/similarity-lab.html"}]}]}</script>
+<meta name="twitter:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
+<meta name="twitter:image:alt" content="EchoTime: explainable time-series similarity">
+<link rel="sitemap" type="application/xml" href="https://timeinfra.tech/echotime/sitemap.xml">
+<link rel="manifest" href="https://timeinfra.tech/echotime/site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://timeinfra.tech/echotime/#website", "url": "https://timeinfra.tech/echotime/", "name": "EchoTime"}, {"@type": "WebPage", "@id": "https://timeinfra.tech/echotime/guide/similarity-lab.html#webpage", "url": "https://timeinfra.tech/echotime/guide/similarity-lab.html", "name": "Similarity mechanism lab · EchoTime", "description": "Change one shared time-series pair and compare eleven similarity mechanisms through real alignments, features, contributions and reproducible numerical states.", "inLanguage": "en", "isPartOf": {"@id": "https://timeinfra.tech/echotime/#website"}, "breadcrumb": {"@id": "https://timeinfra.tech/echotime/guide/similarity-lab.html#breadcrumbs"}}, {"@type": "BreadcrumbList", "@id": "https://timeinfra.tech/echotime/guide/similarity-lab.html#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "EchoTime", "item": "https://timeinfra.tech/echotime/"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://timeinfra.tech/echotime/guide/"}, {"@type": "ListItem", "position": 3, "name": "Similarity mechanism lab · EchoTime", "item": "https://timeinfra.tech/echotime/guide/similarity-lab.html"}]}]}</script>
 <!-- echotime-search-metadata:end -->
 </head>
 <body>
   <a class="skip" href="#lab">Skip to interactive comparison</a>
   <nav class="nav" aria-label="Main navigation"><div class="nav-inner">
-    <a class="brand" href="https://zipengwu.me/EchoTime/index.html">EchoTime</a>
-    <a href="/">TimeInfra</a> <a href="/echotime/">Guide</a><a href="/echotime/guide/methods.html">Methods</a>
-    <a href="/echotime/guide/methods.html#method-animations">Method animations</a>
-    <a href="https://zipengwu.me/EchoTime/articles/what-time-series-similarity-measures.en.html">Comparison article</a>
+    <a class="brand" href="../index.html">EchoTime</a>
+    <a href="index.html">Guide</a><a href="methods.html">Methods</a>
+    <a href="methods.html#method-animations">Method animations</a>
+    <a href="../articles/what-time-series-similarity-measures.en.html">Comparison article</a>
     <a href="https://github.com/ZipengWu365/EchoTime/discussions">Discussions</a>
     <a href="https://github.com/ZipengWu365/EchoTime">GitHub</a>
   </div></nav>
@@ -77,11 +78,11 @@
     <section class="preview" aria-labelledby="preview-title">
       <div class="raw-head"><h2 id="preview-title">A shareable six-transformation walkthrough</h2><button id="gif-toggle" type="button">Play GIF</button></div>
       <p>Four fixed panels: the shared raw inputs, raw RMSE, constrained DTW, and Fourier magnitudes. All frames come from the same saved calculations used above.</p>
-      <img id="comparison-image" src="/echotime/assets/similarity-lab/mechanism-comparison.png" width="1200" height="690" alt="Same A and B compared using raw RMSE, monotone DTW matches, and DFT magnitudes; the static frame shows a phase change with identical magnitude features.">
-      <p><a href="/echotime/assets/similarity-lab/mechanism-comparison.gif" download>Download GIF</a> · <a href="/echotime/assets/similarity-lab/mechanism-comparison.png" download>Static PNG</a> · <a href="/echotime/assets/similarity-lab/states.json" download>All numerical states</a></p>
+      <img id="comparison-image" src="../assets/similarity-lab/mechanism-comparison.png" width="1200" height="690" alt="Same A and B compared using raw RMSE, monotone DTW matches, and DFT magnitudes; the static frame shows a phase change with identical magnitude features.">
+      <p><a href="../assets/similarity-lab/mechanism-comparison.gif" download>Download GIF</a> · <a href="../assets/similarity-lab/mechanism-comparison.png" download>Static PNG</a> · <a href="../assets/similarity-lab/states.json" download>All numerical states</a></p>
     </section>
-    <footer>Definitions and primary sources appear within each method card. Every transformation, feature, alignment and contribution is computed in <a href="https://github.com/ZipengWu365/EchoTime/blob/main/tools/build_similarity_lab.py">the reproducible Python generator</a>. Saved values use ten decimal places; display rounding can show a tiny floating-point residual as zero.<br>EchoTime · <a href="https://zipengwu.me/EchoTime/index.html">Project home</a> · <a href="/echotime/">Guide</a></footer>
+    <footer>Definitions and primary sources appear within each method card. Every transformation, feature, alignment and contribution is computed in <a href="https://github.com/ZipengWu365/EchoTime/blob/main/tools/build_similarity_lab.py">the reproducible Python generator</a>. Saved values use ten decimal places; display rounding can show a tiny floating-point residual as zero.<br>EchoTime · <a href="../index.html">Project home</a> · <a href="index.html">Guide</a></footer>
   </main>
-  <script src="/echotime/assets/similarity-lab/lab.js" defer></script>
+  <script src="../assets/similarity-lab/lab.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,49 @@
+{
+  "version": "0.18.0",
+  "product_surface": "explainable time-series similarity for humans and agents",
+  "pages": {
+    "homepage": "index.html",
+    "start_here": "start-here.html",
+    "playground": "playground.html",
+    "similarity_lab": "guide/similarity-lab.html",
+    "mechanism_tour": "articles/what-time-series-similarity-measures.en.html",
+    "reports": {
+      "weekly_website_traffic": "reports/weekly_website_traffic_report.html",
+      "irregular_patient_vitals": "reports/irregular_patient_vitals_report.html",
+      "github_breakout": "reports/github_breakout_similarity.html",
+      "btc_vs_gold": "reports/btc_vs_gold_similarity.html",
+      "energy_load_heatwave": "reports/energy_load_heatwave_report.html"
+    },
+    "blog": {
+      "github_breakout": "blog/github_breakout_analogs.html",
+      "btc_vs_gold": "blog/btc_vs_gold_under_shocks.html",
+      "heatwave_grid_load": "blog/heatwave_vs_grid_load.html"
+    }
+  },
+  "flagship_demos": [
+    {
+      "slug": "openclaw_breakout_analogs",
+      "title": "Compare DeepSeek and Threads pageview trajectories",
+      "story": "Inspect cumulative Wikimedia pageviews for DeepSeek and Threads across their selected attention windows.",
+      "social_hook": "\u2192 Compare two cumulative pageview trajectories"
+    },
+    {
+      "slug": "btc_gold_oil_shocks",
+      "title": "Compare BTC and VIX in 2024",
+      "story": "Inspect whole-window and rolling similarity between the BTC price and VIX series in the bundled 2024 data.",
+      "social_hook": "\u2192 Inspect how BTC\u2013VIX similarity varies across windows"
+    },
+    {
+      "slug": "energy_load_heatwave",
+      "title": "Compare Phoenix and Las Vegas temperatures",
+      "story": "Profile daily maximum temperatures in Phoenix and Las Vegas over the selected 2024 heatwave window.",
+      "social_hook": "\u2192 Inspect temperature patterns across two cities"
+    }
+  ],
+  "notes": [
+    "The Pages bundle is static and similarity-showcase-oriented.",
+    "Use echotime-demo locally when you need real computation on pasted arrays."
+  ],
+  "public_demo_url_hint": "https://timeinfra.tech/echotime/playground.html",
+  "external_evidence_status": "seeking public showcase submissions and third-party case studies"
+}

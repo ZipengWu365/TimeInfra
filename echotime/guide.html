@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Time series comparison in Python · EchoTime user guide</title><meta name="description" content="Prepare samples and channels, choose a representation and interpret a time series comparison.">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://timeinfra.tech/echotime/guide.html"><meta property="og:url" content="https://timeinfra.tech/echotime/guide.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Time series comparison in Python · EchoTime user guide">
+<meta property="og:description" content="Prepare samples and channels, choose a representation and interpret a time series comparison.">
+<meta property="og:site_name" content="EchoTime">
+<meta property="og:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
+<meta property="og:image:alt" content="EchoTime: explainable time-series similarity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="EchoTime: explainable time-series similarity">
+<meta name="twitter:title" content="Time series comparison in Python · EchoTime user guide">
+<meta name="twitter:description" content="Prepare samples and channels, choose a representation and interpret a time series comparison.">
+<meta name="twitter:image" content="https://timeinfra.tech/echotime/social/echotime_title_card.png">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=916fc1199359"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://timeinfra.tech/echotime/guide.html#webpage", "name": "Time series comparison in Python \u00b7 EchoTime user guide", "url": "https://timeinfra.tech/echotime/guide.html", "description": "Prepare samples and channels, choose a representation and interpret a time series comparison.", "inLanguage": "en", "isPartOf": {"@id": "https://timeinfra.tech/echotime/#website"}, "about": {"@id": "https://timeinfra.tech/echotime/#software"}, "breadcrumb": {"@id": "https://timeinfra.tech/echotime/guide.html#breadcrumbs"}}, {"@type": "WebSite", "@id": "https://timeinfra.tech/echotime/#website", "url": "https://timeinfra.tech/echotime/", "name": "EchoTime"}, {"@type": "SoftwareSourceCode", "@id": "https://timeinfra.tech/echotime/#software", "name": "EchoTime", "codeRepository": "https://github.com/ZipengWu365/EchoTime", "programmingLanguage": "Python", "version": "0.18.0", "author": {"@type": "Person", "name": "Zipeng Wu"}, "license": "https://opensource.org/license/mit", "url": "https://timeinfra.tech/echotime/"}, {"@type": "BreadcrumbList", "@id": "https://timeinfra.tech/echotime/guide.html#breadcrumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "EchoTime", "item": "https://timeinfra.tech/echotime/"}, {"@type": "ListItem", "position": 2, "name": "User guide", "item": "https://timeinfra.tech/echotime/guide.html"}]}]}</script><script defer src="assets/search.js?v=13bb39bdf4ae"></script><script defer src="assets/site.js?v=33385476e315"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-row">
+<div class="brand-lockup">
+<a class="ti-brand" href="https://timeinfra.tech/" aria-label="TimeInfra portal" title="Part of TimeInfra"><picture><source srcset="assets/Sphere-Live.svg" media="(prefers-reduced-motion:no-preference)"><img src="assets/Sphere.svg" alt="" width="30" height="30"></picture><span>TimeInfra</span></a>
+<span class="brand-divider" aria-hidden="true">/</span>
+<a class="brand" href="index.html" aria-label="EchoTime home"><img class="et-logo" src="assets/logo.png" alt="EchoTime" width="136" height="23"></a>
+</div>
+<nav aria-label="Main" class="mainlinks"><a href="getting-started.html">Documentation</a><a href="examples.html">Examples</a><a href="atlas.html">Methods</a><a href="api.html">API</a><a href="research.html">Research</a><a href="library.html">Library</a></nav>
+<div class="actions">
+<button class="find" aria-label="Search site" aria-keyshortcuts="Meta+k Control+k" type="button" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span><kbd>⌘ K</kbd></button>
+<a class="repo" href="https://github.com/ZipengWu365/EchoTime" aria-label="EchoTime on GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" width="23" height="23" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.10.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="mobile" aria-label="Menu"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 7h20M2 16h20"/></svg></button>
+</div></div>
+<nav id="mobile" aria-label="All pages" class="wrap rail" hidden><div><strong>Start here</strong><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="local_demo.html">Local demo</a></div><div><strong>Analysis</strong><a href="industrial.html">Industrial diagnostics</a><a href="guide.html" aria-current="page">User guide</a><a href="metrics.html">Similarity metrics</a><a href="datasets.html">Dataset comparison</a><a href="tutorials.html">Tutorials</a><a href="examples.html">Interactive examples</a><a href="atlas.html">Method atlas</a><a href="library.html">Articles and case studies</a></div><div><strong>Reference</strong><a href="api.html">API reference</a><a href="performance.html">Performance</a><a href="research.html">Research and citation</a><a href="releases.html">Release notes</a><a href="about.html">About EchoTime</a></div></nav>
+</header>
+<dialog id="finder" aria-label="Search EchoTime"><div class="query"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg><input aria-label="Search EchoTime" placeholder="Find a method, guide or Python function" type="search" autocomplete="off"><button type="button" aria-label="Close search">×</button></div><div id="matches"></div></dialog><main id="main" class="wrap doc"><nav class="rail" aria-label="Documentation"><div><strong>Start here</strong><a href="getting-started.html">Getting started</a><a href="installation.html">Installation</a><a href="local_demo.html">Local demo</a></div><div><strong>Analysis</strong><a href="industrial.html">Industrial diagnostics</a><a href="guide.html" aria-current="page">User guide</a><a href="metrics.html">Similarity metrics</a><a href="datasets.html">Dataset comparison</a><a href="tutorials.html">Tutorials</a><a href="examples.html">Interactive examples</a><a href="atlas.html">Method atlas</a><a href="library.html">Articles and case studies</a></div><div><strong>Reference</strong><a href="api.html">API reference</a><a href="performance.html">Performance</a><a href="research.html">Research and citation</a><a href="releases.html">Release notes</a><a href="about.html">About EchoTime</a></div></nav><article class="prose"><div class="crumb"><a href="index.html">EchoTime</a> <span>/</span> Analysis</div><h1>User guide</h1>
+<p class="lead">A recording can represent a fixed hour on a shared clock or a complete cycle of variable duration. Decide which interpretation fits your experiment before resampling.</p>
+<h2 id="input">Choose the unit of comparison</h2>
+<div class="scroller" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead><tr><th scope="col">Question</th><th scope="col">Input</th><th scope="col">Start with</th></tr></thead>
+<tbody>
+<tr><td>Do these two cycles have the same shape?</td><td>Two vectors, possibly of different lengths</td><td><code>compare_series</code></td></tr>
+<tr><td>How do paired sensors behave?</td><td>Two time by channel arrays</td><td><code>compare_series</code> with matching columns</td></tr>
+<tr><td>Which recording most resembles a query?</td><td>One recording and a collection</td><td><a href="tutorials.html#analogs"><code>one_vs_many</code></a></td></tr>
+<tr><td>What distinguishes two collections?</td><td>One profile per collection</td><td><a href="datasets.html"><code>compare_profiles</code></a></td></tr>
+</tbody>
+</table></div>
+<h2 id="time">Preserve the time axis</h2>
+<p>Suppose one sensor skips the third reading. Dropping that observation and numbering the rest consecutively makes a two-minute gap look like one minute. Pass a timestamp for each original sample, including the missing one.</p>
+<pre><code class="language-python">import numpy as np
+from echotime import compare_series
+
+a = np.array([1, 2, np.nan, 4, 2, 1])
+b = np.array([1, 2, 3, 4, 2, 1, 1])
+ta = np.array([0, 1, 2, 3, 4, 5])
+tb = np.array([0, 1, 2, 3, 4, 4.5, 5])
+
+for values, times in ((a, ta), (b, tb)):
+    assert values.size == times.size
+    assert np.isfinite(times).all() and (np.diff(times) &gt; 0).all()
+    assert np.isfinite(values).sum() &gt;= 3
+
+r = compare_series(a, b, left_timestamps=ta, right_timestamps=tb)
+print(r.metadata["resample_points"], r.reference_metrics["pearson_r"])</code></pre>
+<p>For each channel, <code>compare_series</code> drops nonfinite values and interpolates linearly between the remaining samples. With valid times, it scales each channel’s observed span separately to the interval [0, 1]. With no times, it spaces the retained values evenly. A timestamp vector of the wrong length can silently trigger this fallback.</p>
+<p>In this short example the interpolant passes through 3 at minute 2. The instrument never measured that value. Increasing <code>n_points</code> makes the grid finer without adding evidence about the gap. If an outage could hide a peak, compare the observed segments separately and report the gap.</p>
+<p>When elapsed time or a difference in start times is itself informative, use a common clock and an explicit overlap rule. For unequal lengths with time penalties, see <a href="metrics.html#time">time warp edit distance</a>.</p>
+<h2 id="channels">Check channel correspondence</h2>
+<p>Arrange samples in rows and put the same sensor in the same column of both arrays. EchoTime pairs columns by position. It standardizes each channel separately, computes the components for each pair and averages across pairs.</p>
+<pre><code class="language-python">import numpy as np
+from echotime import compare_series
+
+t = np.arange(96)
+a = np.column_stack((np.sin(t / 5), np.cos(t / 8)))
+b = a.copy()
+b[:, 1] = np.roll(b[:, 1], 8)
+
+r = compare_series(a, b)
+print(r.metadata["channel_mode"])
+for i in range(a.shape[1]):
+    print(i, compare_series(a[:, i], b[:, i]).similarity_score)</code></pre>
+<p>The first channel is unchanged. The second peaks later. A single average obscures this difference. If the two channel counts differ, the report compares the within-recording means of standardized channels and marks <code>channel_mode</code> as <code>aggregate_channels</code>. Opposing signals can cancel in that average.</p>
+<p>Check <code>left_channels</code> and <code>right_channels</code> in the report metadata. The pairwise report can transpose an array with at most 16 rows and more columns than rows. For short, wide recordings, compare known channel pairs explicitly.</p>
+<h2 id="quality">Screen flat and incomplete windows</h2>
+<p>Require at least three finite readings per channel for interpolation. Three points still offer little evidence about periodicity. Check that enough cycles remain for the question you are asking.</p>
+<p>The report assigns zero to Pearson correlation when either input is constant. Correlation is mathematically undefined in that case. Flag flat segments before ranking matches. Low-level functions can handle gaps differently. For example, <code>dtw_distance</code> discards a whole multivariate row when any channel is nonfinite.</p>
+<div class="next"><a href="metrics.html">Similarity metrics <span aria-hidden="true">→</span></a></div></article></main><footer class="foot wrap">
+<div><a href="https://timeinfra.tech/" class="parent"><img width="29" height="29" src="assets/Sphere.svg" alt="">TimeInfra</a>
+<span>Maintained by <a href="https://zipengwu.me/">Zipeng Wu</a> and <a href="about.html#maintainers">Jiajun Chen</a></span></div>
+<nav aria-label="Project"><a href="about.html">About</a><a href="research.html#citation">Cite EchoTime</a><a href="releases.html">Releases</a><a href="https://pypi.org/project/echotime/">PyPI <span aria-hidden="true">↗</span></a><a href="https://github.com/ZipengWu365/EchoTime">GitHub <span aria-hidden="true">↗</span></a><button type="button" class="motion" hidden>Pause motion</button></nav></footer></body></html>
