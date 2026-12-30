@@ -176,6 +176,11 @@ def render(community=False):
                     p.pop('resource_guide',None)
                 for group in timeline.GROUPS:
                     p[group]=[i for i in p[group] if i in by]
+                for bucket in ('signals','data_types'):
+                    for item in p.get(bucket,{}).values():
+                        for field in ('datasets','benchmarks','models'):
+                            if field in item:
+                                item[field]=[i for i in item[field] if i in by]
                 for label,ids in p.get('tool_groups',{}).items():
                     p['tool_groups'][label]=[i for i in ids if i in by]
                 p['tags']=[tag for tag in p['tags'] if tag not in {'EchoTime','DeTime','TSDecompose','WristHARBench','WISP','Industry Quant Live'}]
@@ -227,7 +232,7 @@ def render(community=False):
                   'protocols_atlas.json':js(protocols)+'\n','catalog_v3.json':js(data)+'\n',
                   'blueprints_recipes.json':read('data/blueprints_recipes.json')})
     for category in timeline.CATEGORIES:
-        files[category+'.html']=timeline.path_page(category,data[category],by,shell,protocols)
+        files[category+'.html']=timeline.path_page(category,data[category],by,shell,protocols,issues)
     # The old domain URLs remain usable on disk, including without JavaScript.
     for name,slug in {'domains':'','wearables':'wearables','energy':'energy','physiology':'healthcare','streams':'finance'}.items():
         target='applications.html'+('#'+slug if slug else '')

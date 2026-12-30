@@ -34,7 +34,7 @@ def results():
 def selected(key):
     page.wait_for_selector('.signal-guide[data-signal="'+key+'"]:visible')
     assert page.locator('.signal-guide:visible').count()==1
-    assert not page.locator('.general-models:visible').count()
+    assert page.locator('.general-models:visible').count()>=1
     got=set(page.locator('.signal-models .resource:visible [data-model]').evaluate_all('ns=>ns.map(n=>n.dataset.model)'))
     assert got==expected(key),(key,got,expected(key))
     check()
@@ -80,7 +80,7 @@ with sync_playwright() as pw:
                 page.goto(base+'applications.html#'+app+'-'+key)
                 selected(key)
                 page.click('#'+app+' .signal-heading a')
-                page.wait_for_selector('.general-models:visible')
+                page.wait_for_function("document.querySelectorAll('.signal-guide:not([hidden])').length===0")
                 assert not page.locator('.signal-guide:visible').count()
         print('Signal routes and comparisons OK at',width)
     page.set_viewport_size(dict(width=1440,height=980))

@@ -401,7 +401,7 @@
   "applications": {
     "wearables": {
       "name": "Wearables & HAR",
-      "summary": "Choose what your device measures. A motion sensor tracks movement. A wrist EMG band picks up electrical signals from muscles.",
+      "summary": "Explore wearable sensing and human activity recognition by dataset type — from wrist accelerometry and multi-sensor IMU to wrist surface EMG.",
       "guard": "Split by person before cutting recordings into overlapping windows. A sensor on the wrist and one on the waist measure different things, so treat them as separate setups.",
       "tags": [
         "Wrist EMG",
@@ -461,10 +461,17 @@
       "signals": {
         "accelerometer": {
           "name": "Accelerometer",
-          "caption": "Three motion axes",
+          "caption": "Three-axis wrist motion & actigraphy",
           "example": "HARNet 5s · 10s · 30s",
-          "question": "Do you only have wrist acceleration?",
-          "note": "HARNet takes three axes at 30 Hz. The WISDM watch records at about 20 Hz, so check the timestamps and resample first. Choose a 5, 10 or 30 second window and train the classifier on your labels.",
+          "question": "Wrist accelerometry datasets & benchmarks",
+          "note": "Three-axis wrist acceleration is the core modality for daily activity recognition and free-living actigraphy. Keep each participant on one side of the split, and align sampling rates before reusing pretrained weights (e.g., HARNet expects 30 Hz whereas WISDM watches sample near 20 Hz).",
+          "datasets": [
+            "wisdm"
+          ],
+          "benchmarks": [
+            "wisdm-split",
+            "wristharbench"
+          ],
           "compare": [
             "harnet-5",
             "harnet-10",
@@ -482,10 +489,20 @@
         },
         "imu": {
           "name": "Multi-sensor IMU",
-          "caption": "Motion and rotation",
+          "caption": "Accelerometer & gyroscope streams",
           "example": "MoCA · HART",
-          "question": "Do your sensors measure rotation as well as acceleration?",
-          "note": "MoCA takes six channels at 50 Hz. Its classifier adds a transition label to the six UCI-HAR activities. Decide how to score transitions before comparing results. HART uses 30 Hz windows and needs a trained classifier.",
+          "question": "Multi-sensor IMU datasets & benchmarks",
+          "note": "Inertial measurement unit datasets pair linear acceleration with gyroscope rotation across wrist, pocket, or multi-body placements. Keep volunteer splits intact, handle transition labels consistently, and match input rates and channel ordering (50 Hz for MoCA, 30 Hz for HART).",
+          "datasets": [
+            "human-activity-recognition-using-smartphones",
+            "pamap2",
+            "wisdm"
+          ],
+          "benchmarks": [
+            "uci-har-split",
+            "wristharbench",
+            "wisdm-split"
+          ],
           "compare": [
             "moca",
             "moca-ucihar",
@@ -506,10 +523,10 @@
       "benchmark_paths": {
         "semg": {
           "name": "Wrist EMG",
-          "caption": "Hand gestures and finger motion",
+          "caption": "Surface muscle signals & hand decoding",
           "example": "Meta · 5 tests · 7 trained models",
-          "question": "Can a wristband tell a thumb click from an index finger press?",
-          "note": "Meta’s gesture test uses 16 channels of surface EMG (sEMG), sampled 2,000 times a second. The model has to identify the gesture and when it happened. You need muscle signals for this test. A watch that records only motion won’t work.",
+          "question": "Wrist surface EMG datasets & neuromotor benchmarks",
+          "note": "High-rate 16-channel surface EMG (2,000 Hz) captures electrical muscle activity for discrete gesture detection, handwriting decoding, 3D hand pose tracking, and touch typing. Report cross-user generalisation separately from personalised fine-tuning.",
           "featured": "meta-gestures",
           "aliases": [
             "EMG",
@@ -533,7 +550,7 @@
     },
     "energy": {
       "name": "Energy & Power",
-      "summary": "Predict grid demand, day-ahead prices and wind or solar output.",
+      "summary": "Explore energy and power forecasting research by dataset type — from grid and building load to solar generation and day-ahead electricity markets.",
       "guard": "Use only what is known when the market closes for bids. That includes weather forecasts issued before the deadline, but not the weather that followed. When the clocks change, a local day has 23 or 25 hours. Keep those days as they are.",
       "tags": [
         "Energy-Arena",
@@ -595,11 +612,59 @@
         "individual-household-power-consumption",
         "ett",
         "solar-jena"
-      ]
+      ],
+      "data_types": {
+        "load": {
+          "name": "Grid & Building Load",
+          "caption": "Electricity demand, sub-meters & transformers",
+          "question": "Grid, building & transformer load datasets",
+          "note": "Covers utility-scale 15-minute customer load, transformer oil temperature and load (ETT), and household or appliance sub-metering. Preserve 23- and 25-hour daylight-saving days and compute scaling strictly from past training windows.",
+          "datasets": [
+            "electricityloaddiagrams",
+            "ett",
+            "appliances-energy-prediction",
+            "individual-household-power-consumption"
+          ],
+          "benchmarks": [
+            "energy-arena",
+            "ts-arena"
+          ],
+          "atlas": "ett1-H-short",
+          "atlas_label": "Compare ETTh1 settings in Atlas"
+        },
+        "renewables": {
+          "name": "Solar & Weather",
+          "caption": "Renewable generation & meteorological series",
+          "question": "Solar output & meteorological datasets",
+          "note": "Renewable generation research pairs solar production with multi-channel weather measurements and forecasts. Use only weather forecasts issued before the forecast origin, and match sampling intervals and horizon lengths across FEV-Bench and GIFT-Eval.",
+          "datasets": [
+            "solar-jena"
+          ],
+          "benchmarks": [
+            "energy-arena",
+            "ts-arena"
+          ],
+          "atlas": "solar-W-short",
+          "atlas_label": "Compare Solar settings in Atlas"
+        },
+        "prices": {
+          "name": "Electricity Markets",
+          "caption": "Day-ahead prices & live energy arenas",
+          "question": "Day-ahead electricity price & market benchmarks",
+          "note": "Electricity market forecasting evaluates day-ahead bids submitted prior to gate closure, where demand and renewable forecasts drive price spikes. EPFtoolbox bundles five standard day-ahead price market datasets alongside statistical significance tests.",
+          "datasets": [],
+          "dataset_note": "Five day-ahead electricity price market datasets are distributed directly inside EPFtoolbox in the Benchmarks section below.",
+          "benchmarks": [
+            "epftoolbox",
+            "energy-arena",
+            "ts-arena"
+          ]
+        }
+      }
     },
     "traffic": {
       "name": "Traffic & Mobility",
-      "summary": "Predict road speed, network flow, bike rentals or public transport demand.",
+      "summary": "Explore traffic and mobility research by dataset type — from spatio-temporal highway sensor networks to bike sharing and urban travel demand.",
       "guard": "To predict total bike rentals, leave out the casual and registered counts for the same hour. They add up to the answer. Build the road graph and the scaling from training data only.",
       "tags": [
         "LargeST",
@@ -648,11 +713,46 @@
         "metro-interstate-traffic-volume",
         "largest",
         "loop"
-      ]
+      ],
+      "data_types": {
+        "roads": {
+          "name": "Road Sensor Networks",
+          "caption": "Highway speed, flow & loop-detector graphs",
+          "question": "Highway & spatio-temporal road sensor datasets",
+          "note": "Regional sensor graphs (PEMS, Loop Seattle, LargeST) benchmark spatio-temporal forecasting across hundreds to thousands of correlated road detectors. Construct the adjacency graph and scaling parameters from training splits only.",
+          "datasets": [
+            "largest",
+            "loop",
+            "metro-interstate-traffic-volume"
+          ],
+          "benchmarks": [
+            "pems",
+            "largest",
+            "basicts"
+          ],
+          "atlas": "loop_seattle-5T-short",
+          "atlas_label": "Compare Loop Seattle settings in Atlas"
+        },
+        "mobility": {
+          "name": "Urban & Shared Mobility",
+          "caption": "Bike rentals & commuter demand series",
+          "question": "Shared mobility & urban demand datasets",
+          "note": "Urban demand datasets combine hourly and daily ridership counts with calendar and weather covariates. When forecasting total Bike Sharing rentals, exclude same-hour casual and registered breakdowns that sum to the target.",
+          "datasets": [
+            "bike-sharing",
+            "metro-interstate-traffic-volume"
+          ],
+          "benchmarks": [
+            "basicts"
+          ],
+          "recipe": "bike",
+          "recipe_label": "Try Bike Sharing starter recipe"
+        }
+      }
     },
     "healthcare": {
       "name": "Healthcare & Brain",
-      "summary": "Choose a signal to compare models by input, sampling rate and output. For ICU records, see the general models and datasets below.",
+      "summary": "Explore neuroimaging, physiological waveform, and clinical time series research by dataset type — from fMRI, EEG, ECG, and sleep PSG to ICU vitals.",
       "guard": "Keep all visits, scans and nights from one person in the same split. Check the recording equipment and channel order before combining studies.",
       "tags": [
         "fMRI",
@@ -726,10 +826,14 @@
       "signals": {
         "fmri": {
           "name": "fMRI",
-          "caption": "Brain scans",
+          "caption": "Brain BOLD scans & ROI series",
           "example": "BrainLM · NeuroSTORM",
-          "question": "Do you have whole scans or one trace per brain region?",
-          "note": "For a series of 3D scans, start with NeuroSTORM. For a table with one row per brain region, check the atlas before using BrainLM. Brain-OF can take different numbers of regions.",
+          "question": "fMRI datasets & neuroimaging pretrained weights",
+          "note": "Functional MRI research uses either 4D volumetric BOLD scans or parcellated region-of-interest traces. Match the representation to the model — full volumes for NeuroSTORM, atlas-ordered regions for BrainLM, or flexible region counts for Brain-OF — and split strictly by subject.",
+          "datasets": [
+            "openneuro-la5c"
+          ],
+          "benchmarks": [],
           "compare": [
             "brainlm-111m",
             "neurostorm-mae",
@@ -747,10 +851,14 @@
         },
         "eeg": {
           "name": "EEG",
-          "caption": "Scalp recordings",
+          "caption": "Scalp electrophysiology & motor imagery",
           "example": "REVE · EEGPT",
-          "question": "Do you know the electrode names and sampling rate?",
-          "note": "REVE needs electrode positions and 200 Hz signals. EEGPT uses channel names and 256 Hz. For the 160 Hz example dataset, choose your model before resampling.",
+          "question": "Scalp EEG datasets & pretrained encoders",
+          "note": "Multi-channel scalp EEG datasets support motor imagery decoding, cognitive analysis, and clinical classification. Pretrained encoders differ in channel montage and target sampling rate (200 Hz with electrode coordinates for REVE, 256 Hz with channel names for EEGPT) — check input requirements before resampling.",
+          "datasets": [
+            "eeg-motor-imagery"
+          ],
+          "benchmarks": [],
           "compare": [
             "reve-base",
             "eegpt-large",
@@ -768,10 +876,17 @@
         },
         "ecg": {
           "name": "ECG",
-          "caption": "Heart signals",
+          "caption": "Single- & 12-lead cardiac waveforms",
           "example": "ECGFounder · ECG-FM",
-          "question": "One lead or twelve?",
-          "note": "ECGFounder offers separate weights for one and twelve leads. Its example uses ten seconds. The ECG-FM example uses five. For PTB-XL, use the 500 Hz files. Train on folds 1–8, validate on 9 and test on 10.",
+          "question": "ECG datasets, patient splits & cardiac models",
+          "note": "Cardiac waveform research spans two-channel arrhythmia records (MIT-BIH) and 12-lead diagnostic collections (PTB-XL). On PTB-XL, follow the stratified patient benchmark (train folds 1–8, validate 9, test 10 at 500 Hz) and verify lead ordering and single- vs. 12-lead checkpoints.",
+          "datasets": [
+            "ptb-xl",
+            "mit-bih-arrhythmia-database"
+          ],
+          "benchmarks": [
+            "ptb-protocol"
+          ],
           "compare": [
             "ecgfounder-1",
             "ecgfounder-12",
@@ -788,10 +903,15 @@
         },
         "sleep": {
           "name": "Sleep / PSG",
-          "caption": "Overnight studies",
+          "caption": "Overnight polysomnography & staging",
           "example": "RobustSleepNet · SleepFM · OSF",
-          "question": "How do I turn a night of recordings into sleep stages?",
-          "note": "Have an EDF file? RobustSleepNet labels each 30-second stretch. To test it on Dreem’s public recordings, match DOD-H or DOD-O to the weights with the same label. SleepFM Stager scores every five seconds, so decide how to combine six predictions before comparing them.",
+          "question": "Sleep & polysomnography datasets & models",
+          "note": "Overnight polysomnography combines EEG, EOG, EMG, and respiratory streams for sleep stage scoring and clinical prediction. Keep all nights from one patient on one side of the split, and align epoch boundaries when comparing 30-second (RobustSleepNet) vs. 5-second (SleepFM Stager) outputs.",
+          "datasets": [
+            "dreem-open-datasets",
+            "sleep-edf-expanded"
+          ],
+          "benchmarks": [],
           "compare": [
             "robustsleepnet",
             "sleepfm-stager",
@@ -810,11 +930,27 @@
           ],
           "example_model": "robustsleepnet"
         }
+      },
+      "data_types": {
+        "clinical": {
+          "name": "ICU & Environmental",
+          "caption": "Irregular ICU vitals & air quality exposure",
+          "question": "Clinical ICU & environmental health datasets",
+          "note": "Clinical ICU cohorts contain irregularly sampled vital signs and laboratory tests with informative missingness, while multi-site air quality records track environmental exposure alongside meteorology. Keep each patient stay on one side of the split and retain missingness masks explicitly.",
+          "datasets": [
+            "icu",
+            "air-quality",
+            "beijing-multi-site-air-quality"
+          ],
+          "benchmarks": [
+            "physio"
+          ]
+        }
       }
     },
     "finance": {
       "name": "Finance & Cloud Telemetry",
-      "summary": "Forecast market volatility, and server metrics that can jump suddenly, across many series.",
+      "summary": "Explore financial markets and cloud observability research by dataset type — from FX rates and trade ticks to production telemetry and streaming anomalies.",
       "guard": "Test by stepping forward through time, or score live forecasts once the real values arrive. At each start date, fix the list of assets and work out scaling from past data only.",
       "tags": [
         "Datadog BOOM",
@@ -872,10 +1008,43 @@
         "trade-ticks",
         "chatts-eval"
       ],
+      "data_types": {
+        "markets": {
+          "name": "Financial Markets",
+          "caption": "FX reference rates, trade archives & live arenas",
+          "question": "Financial market datasets & live forecast benchmarks",
+          "note": "Covers daily currency reference rates, dated spot trade archives, and live timestamped forecasting across currency, power, and crypto markets. Evaluate strictly via walk-forward cutoffs or live submissions, fixing the asset universe and scaling from past data only.",
+          "datasets": [
+            "euro",
+            "trade-ticks"
+          ],
+          "benchmarks": [
+            "industry-quant-live"
+          ]
+        },
+        "telemetry": {
+          "name": "Cloud Telemetry",
+          "caption": "Production server metrics, spikes & Q&A",
+          "question": "Cloud observability datasets, benchmarks & telemetry models",
+          "note": "Production observability series exhibit sudden spikes, regime changes, and correlated server metrics. Combines large-scale forecasting (Datadog BOOM, Toto 2.0), streaming anomaly alerts (NAB), and natural-language time series Q&A (ChatTS-14B).",
+          "datasets": [
+            "boom",
+            "chatts-eval"
+          ],
+          "benchmarks": [
+            "boom",
+            "numenta-anomaly-benchmark"
+          ],
+          "models": [
+            "toto-2-2-5b",
+            "chatts-14b"
+          ]
+        }
+      },
       "walkthrough": {
         "model": "chatts-14b",
         "anchor": "chatts",
-        "question": "When did the server slow down?",
+        "question": "Interactive telemetry Q&A walkthrough · ChatTS-14B",
         "note": "Give ChatTS one response time per minute and ask, “When did the biggest spike start, and how long did it last?” Check the answer against the original readings. A spike alone can’t tell you what caused it."
       }
     }
