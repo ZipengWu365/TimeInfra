@@ -1,6 +1,6 @@
 {
   "schema": "timeinfra/catalog/3",
-  "checked": "2026-12-19",
+  "checked": "2026-12-31",
   "tasks": {
     "forecasting": {
       "name": "Forecasting",
@@ -1942,16 +1942,17 @@
       "url": "https://pypi.org/project/pypots/",
       "summary": "Train neural networks on incomplete multivariate series, with separate APIs for imputation, classification, clustering and anomaly detection.",
       "pypi": "pypots",
-      "version": "2.1",
+      "version": "2.2",
       "resource_id": "pypots",
       "affiliated": false,
       "aliases": [
         "PyPOTS",
         "missing data"
       ],
-      "release_date": "2026-11-25",
+      "release_date": "2026-12-30",
       "date_basis": "PyPI release",
-      "date_source": "https://pypi.org/project/pypots/2.1/",
+      "date_source": "https://pypi.org/project/pypots/2.2/",
+      "caution": "If you used pypots-cli benchmark in 2.0 or 2.1, rerun the benchmark with 2.2 or later. Some imputation errors looked too small, and scores for three or more classes could be wrong.",
       "code": "https://github.com/WenjieDu/PyPOTS",
       "algorithms": "SAITS · CSDI · BRITS · US-GAN · GP-VAE · iTransformer · TimesNet · CRLI · VaDER",
       "format": "Deep Learning Repo",

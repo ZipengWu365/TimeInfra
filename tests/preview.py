@@ -293,6 +293,20 @@ with sync_playwright() as engine:
     page.goto(base+'atlas.html#hospital-M-short')
     page.wait_for_selector('#hospital-M-short[open]')
     assert 'unresolved' in download('#hospital-M-short [data-copy=save]').read_text()
+    pypots=next(r for r in data['resources'] if r['id']=='pypots')
+    go('resources.html#type=software&q=PyPOTS%20'+pypots['version'])
+    tool=page.locator('[data-entry="pypots"]')
+    assert tool.is_visible() and pypots['version'] in tool.inner_text()
+    assert tool.locator('.sources a').first.get_attribute('href')==pypots['date_source']
+    tool.locator('a[href="lab.html#pypots"]').click()
+    page.wait_for_url('**/lab.html#pypots')
+    note=page.locator('#pypots')
+    for item in ('pypots-cli benchmark','indicating_mask','0.04','0.37','CSDI','for_pattern_mask'):
+        assert item in note.inner_text()
+    assert note.locator('a[href="https://github.com/WenjieDu/PyPOTS/releases/tag/v2.2"]').count()==1
+    for task in ('imputation','classification'):
+        go('tasks.html#'+task)
+        assert page.locator('#'+task+' .links-row a[href="lab.html#pypots"]').is_visible()
     page.goto(base+'lab.html')
     assert page.locator('[data-leak-row]:visible').count()>=5
     page.fill('#leak-query','Moirai')

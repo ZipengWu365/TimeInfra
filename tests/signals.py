@@ -51,7 +51,10 @@ with sync_playwright() as pw:
             page.goto(base+'applications.html#'+app)
             page.wait_for_selector('#'+app+':visible')
             check()
-            if width==1440:save(app)
+            if width==1440:
+                save(app)
+                visible=page.locator('#'+app+' .resource:visible')
+                initial=visible.evaluate_all('rows=>rows.map(row=>row.dataset.entry).sort()')
             page.click('[data-filter-signal="'+key+'"]')
             selected(key)
             if width in (1440,390):
@@ -80,8 +83,10 @@ with sync_playwright() as pw:
                 page.goto(base+'applications.html#'+app+'-'+key)
                 selected(key)
                 page.click('#'+app+' .signal-heading a')
-                page.wait_for_function("document.querySelectorAll('.signal-guide:not([hidden])').length===0")
+                page.wait_for_url('**/applications.html#'+app)
+                page.wait_for_selector('#'+app+' .signal-guide[data-signal]:visible',state='hidden')
                 assert not page.locator('.signal-guide:visible').count()
+                assert visible.evaluate_all('rows=>rows.map(row=>row.dataset.entry).sort()')==initial
         print('Signal routes and comparisons OK at',width)
     page.set_viewport_size(dict(width=1440,height=980))
     for query,slug in [('EEG','healthcare-eeg'),('fMRI models','healthcare-fmri'),('ECG','healthcare-ecg'),

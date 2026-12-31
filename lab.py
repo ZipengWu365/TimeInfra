@@ -260,11 +260,34 @@ def pages(by, config, read, shell, js, link, archive, protocols):
     <div class="links-row guide-jump">
       <a href="#contamination">Contamination report ↓</a>
       <a href="#playbook">Anti-leakage playbook ↓</a>
+      <a href="#pypots">PyPOTS 2.0 and 2.1 ↓</a>
       <a href="#missing-scores">Missing-score bias ↓</a>
       <a href="#recipes">Reference scripts ↓</a>
     </div>
     {contamination_html}
     {playbook_section()}
+    <section class="guide-section" id="pypots" aria-labelledby="pypots-heading">
+      <h2 id="pypots-heading">Do I need to rerun my PyPOTS benchmark?</h2>
+      <p class="section-lead">If you used <code>pypots-cli benchmark</code> in PyPOTS 2.0 or 2.1, rerun it with 2.2 or later before reporting your scores.</p>
+      <div class="contamination-notes">
+        <div class="well-sub">
+          <h3>Filling in missing values</h3>
+          <p>Without an <code>indicating_mask</code>, the tool counted values you never hid. In the maintainers’ example, 10% of values were hidden. The tool reported a mean absolute error of <b>0.04</b>. Scoring only the hidden values gave <b>0.37</b>.</p>
+        </div>
+        <div class="well-sub">
+          <h3>Three or more classes</h3>
+          <p>Suppose you asked a model to tell walking, sitting and running apart. The old tool could score those predictions incorrectly. Recalculate the scores on the same test split.</p>
+        </div>
+        <div class="well-sub">
+          <h3>When to retrain CSDI</h3>
+          <p>Did you train CSDI to fill gaps in HDF5 data with <code>target_strategy</code> set to <code>hist</code> or <code>mix</code>? The model could see values that <code>for_pattern_mask</code> should have hidden. Retrain with PyPOTS 2.2 or later.</p>
+        </div>
+      </div>
+      <div class="links-row">
+        <a href="https://github.com/WenjieDu/PyPOTS/releases/tag/v2.2">PyPOTS 2.2 release notes ↗</a>
+        <a href="https://pypi.org/project/pypots/2.2/">PyPOTS 2.2 on PyPI ↗</a>
+      </div>
+    </section>
     <section class="guide-section" id="missing-scores" aria-labelledby="missing-heading">
       <div class="well">
         <div class="eyebrow">Scoring bias · worked example</div>

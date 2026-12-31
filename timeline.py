@@ -489,6 +489,7 @@ def card(r,versions=(),place='',cats=(),app_slug=''):
             actions+=link(r['examples']['Data and split'],'Dataset ↗')
         elif r.get('atlas'):actions+=link('atlas.html#'+r['atlas'],'Compare test settings in Atlas →')
         if r.get('recipe'):actions+=link('lab.html#guide-'+r['recipe'],'Runnable baseline recipe →')
+        if key=='pypots':actions+=link('lab.html#pypots','Check results from 2.0 or 2.1 →')
         if r.get('package_url'):actions+=link(r['package_url'],'PyPI ↗')
         star=github_star(r)
         if star:actions+=star
@@ -573,6 +574,8 @@ def path_page(category,paths,by,shell,protocols,issues=()):
         if info['action']:
             url=info['action']
             actions+=link(url,{'tools':'Open tool guide →','lab':'Leakage & split pitfalls →','atlas':'Compare test settings in Atlas →'}[url.split('.')[0]])
+        if key in ('imputation','classification'):
+            actions+=link('lab.html#pypots','Check older PyPOTS scores →')
         parts=''
         toc=''
         for section in GROUPS:
