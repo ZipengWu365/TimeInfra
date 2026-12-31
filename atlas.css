@@ -1,6 +1,48 @@
-/* Benchmark Atlas: choose what your data looks like, get models to try. */
+/* Benchmark Atlas: task-first benchmark directory plus archived forecasting leaderboards. */
 .sheet .fine:has([download]){border:0;padding:0}
-.sheet .lead{font-size:19px;line-height:1.5;max-width:66ch;margin:0 0 28px}
+.sheet .lead{font-size:18px;line-height:1.55;max-width:74ch;margin:0 0 24px}
+
+/* Task-first benchmark directory */
+.bench-explorer{background:var(--wash);border-radius:16px;padding:20px 22px;display:grid;gap:14px;margin:0 0 26px}
+.bench-search-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+.bench-search-row .finder{flex:1 1 360px;max-width:580px;padding:4px 14px}
+.sheet .bench-search-row .finder input{border:0;background:none;font-size:15px;min-height:40px;padding:0;outline:0}
+#bench-status{margin-left:auto;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+html.interactive .scope-group{display:grid}
+.scope-group{display:grid;grid-template-columns:168px minmax(0,1fr);align-items:baseline;gap:8px 16px}
+.scope-label{font-size:14px;font-weight:600;color:var(--ink)}
+.scope-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sheet .scope-chips button{padding:6px 12px;border:1px solid #c9d2ee;border-radius:20px;background:#fff;color:var(--ink);font-size:14px;font-weight:520;line-height:1.35;display:inline-flex;align-items:center;gap:5px}
+.sheet .scope-chips button small{display:inline;margin:0;font-size:13px;color:var(--dim);font-weight:450;font-variant-numeric:tabular-nums}
+.sheet .scope-chips button:hover{border-color:var(--blue);background:#fff;color:var(--blue)}
+.sheet .scope-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sheet .scope-chips button[aria-pressed="true"] small{color:#c9d2ee}
+.forecast-callout{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:12px 16px;background:#fff;border:1px solid #ccd4ef;border-radius:12px;font-size:14px;color:#354462}
+.forecast-callout strong{color:var(--ink);font-weight:610}
+.forecast-callout a{color:var(--blue);font-weight:560}
+
+.bench-list{border-top:1px solid var(--line)}
+.bench-card{padding:20px 0;border-bottom:1px solid var(--line)}
+.bench-card[data-affiliated]{border:1px dashed #c29a52;border-radius:14px;background:#fffbf1;padding:18px 20px;margin:14px 0}
+.bench-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
+.bench-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sheet .scope-tag{border:0;border-radius:14px;padding:2px 10px;background:#e9ecfa;color:#3b4c8e;font-size:13px;font-weight:550;line-height:1.5;cursor:pointer}
+.sheet .scope-tag.app{background:#eef4f1;color:#1d5f54}
+.sheet .scope-tag:hover{background:#dce3fa;color:var(--ink)}
+.sheet .scope-tag.app:hover{background:#d9ebe4;color:#12443c}
+.bench-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.bench-meta .affiliation{display:inline-flex;align-items:center;gap:4px;color:#79510a;font-size:13px;font-weight:560}
+.bench-card>h3{font-size:22px;font-weight:615;letter-spacing:-.03em;line-height:1.3;margin:0 0 6px}
+.bench-card>h3 a{color:var(--ink);font-weight:615}
+.bench-card>h3 a:hover{color:var(--blue)}
+.bench-summary{margin:0 0 8px;font-size:15px;line-height:1.55;color:var(--dim);max-width:82ch}
+.bench-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;margin-top:8px}
+.bench-card .protocol.rule{margin-top:14px;border-bottom:0}
+.bench-card .protocol.rule>summary{padding:10px 8px}
+
+/* Forecasting leaderboard sub-module */
+.forecast-module{margin-top:44px}
+.sheet .forecast-module>h2{font-size:28px;font-weight:610;letter-spacing:-.03em;margin:0 0 8px}
 html.interactive .picker{display:grid}
 .picker{gap:20px;background:var(--wash);border-radius:18px;padding:24px 26px 18px}
 .sheet .picker fieldset{border:0;background:none;padding:0;margin:0;min-width:0}
@@ -20,13 +62,13 @@ html.interactive .picker{display:grid}
 .sheet .picker-foot label{display:flex;align-items:center;gap:9px;margin:0;font-size:15px;color:var(--ink)}
 .sheet .picker-foot button{border:0;background:none;padding:6px 0;color:var(--blue);font-size:15px}
 
-.answer-box{margin:38px 0 0}
-.sheet .answer-box h2{font-size:30px;margin:0 0 6px}
-#why{margin:0 0 18px;max-width:76ch}
+.answer-box{margin:34px 0 0}
+.sheet .answer-box h3{font-size:26px;font-weight:610;letter-spacing:-.03em;margin:0 0 6px}
+#why{margin:0 0 18px;max-width:76ch;font-size:15px}
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .picks>button{justify-self:start;grid-column:1/-1}
 .sheet .pick{border:1px solid var(--line);border-top:4px solid #6e85c9;border-radius:14px;background:#fff;padding:18px 20px 16px;display:flex;flex-direction:column}
-.sheet .pick h3{font-size:22px;letter-spacing:-.03em;margin:0 0 6px}
+.sheet .pick h3{font-size:22px;font-weight:610;letter-spacing:-.03em;margin:0 0 6px}
 .facts{margin:0;min-height:24px}
 .sheet :is(.facts,.standing .who) small{display:inline-block;margin:0 6px 0 0;padding:1px 8px;border-radius:9px;background:var(--wash);color:#46557c;font-size:12.5px;line-height:1.5}
 .sheet .standing .who .near{background:#fdeee8;color:#a63c1c}
@@ -34,9 +76,9 @@ html.interactive .picker{display:grid}
 .sheet .pick li{padding:2px 0}
 .pick li b{color:var(--ink);font-weight:610}
 .sheet .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:auto 0 0;font-size:15px}
-.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,4vw,56px);margin-top:44px}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,4vw,56px);margin-top:40px}
 .board{min-width:0}
-.sheet .board h3{font-size:24px;margin:0}
+.sheet .board h3{font-size:22px;font-weight:610;margin:0}
 .basis{margin:3px 0 12px;font-size:14px}
 .standing{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .sheet .standing li{padding:0;border-bottom:1px solid var(--line)}
@@ -45,7 +87,7 @@ html.interactive .picker{display:grid}
 .sheet .standing summary::-webkit-details-marker,.sheet .standing summary:after{display:none;content:none}
 .sheet .standing summary:hover,.sheet .standing details[open] summary{background:#f1f4fc}
 .standing summary>b{font-size:14px;font-weight:550;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
-.standing .who strong{font-size:16px;display:inline-block;margin-right:8px}
+.standing .who strong{font-size:16px;font-weight:610;display:inline-block;margin-right:8px}
 .standing .span{font-size:14px;text-align:right}
 .standing .span.worse{color:#a63c1c}
 .more{padding:8px 6px 18px 40px}
@@ -63,13 +105,12 @@ html.interactive .picker{display:grid}
 .absent{margin:14px 0 0;font-size:15px}
 .absent:empty{display:none}
 .sheet :is(.method,.settings),.sheet :is(.method,.settings)>summary{border-radius:0}
-.sheet .method{margin-top:40px}
+.sheet .method{margin-top:34px}
 .method li{max-width:86ch}
-.next{margin:22px 0 0}
-.rules{margin-top:64px}
-.sheet .rules>h2{font-size:28px;margin:0 0 6px}
-.sheet .group h3{font-size:17px;margin:0 0 9px}
-.sheet .settings{margin:0 0 40px}
+.next{margin:20px 0 0}
+
+/* FEV-Bench vs GIFT-Eval settings table & protocol details */
+.sheet .settings{margin:34px 0 40px}
 .sheet .settings>summary strong{display:block;font-size:20px;letter-spacing:-.025em;font-weight:610;color:var(--ink)}
 .sheet .settings>summary small{font-size:15px;font-weight:450;margin-top:2px}
 html.interactive .lookup{display:flex}
@@ -78,7 +119,6 @@ html.interactive .lookup{display:flex}
 .lookup .finder{flex:1 1 260px;max-width:420px;padding:3px 14px}
 .sheet .lookup .finder input{border:0;background:none;font-size:16px;min-height:40px;padding:0;outline:0}
 .found{min-height:24px;margin:14px 0 0;font-size:14px}
-.group{margin:24px 0 34px}
 .table-copy{display:flex;margin-left:auto;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
 .sheet .table-copy button{font-size:14px;padding:7px 13px}
 .key{display:flex;gap:22px;font-size:13px;color:var(--dim);margin-bottom:12px}
@@ -86,14 +126,13 @@ html.interactive .lookup{display:flex}
 .key .extra:before,.track .extra{background:#fbe3da;box-shadow:inset 0 0 0 1.5px var(--spark)}
 
 .protocol{border-top:1px solid var(--line);scroll-margin-top:86px}
-.group .protocol:last-child{border-bottom:1px solid var(--line)}
 .sheet .protocol summary{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 210px 16px;align-items:center;gap:8px 32px;
   padding:13px 10px;border:0;border-radius:10px;color:var(--ink);font-weight:450;cursor:pointer;list-style:none}
-.sheet .rule summary{grid-template-columns:minmax(150px,330px) minmax(0,1fr) 16px}
+.sheet .rule summary{grid-template-columns:minmax(150px,310px) minmax(0,1fr) 16px}
 .sheet .protocol summary:hover{background:#f1f4fc}
 .sheet .protocol summary:after{color:var(--blue);font-size:20px;line-height:1;justify-self:end}
 .sheet .protocol[open] summary{background:var(--wash)}
-.who strong{display:block;font-size:18px;font-weight:610;letter-spacing:-.025em;line-height:1.3}
+.who strong{display:block;font-size:16px;font-weight:610;letter-spacing:-.02em;line-height:1.35}
 .sheet .who small{margin:0;font-size:14px}
 .who .affiliation{display:inline-flex;gap:5px;font-size:13px;color:#79510a;font-weight:560}
 .bars{display:grid;gap:6px}
@@ -105,13 +144,13 @@ html.interactive .lookup{display:flex}
 .span{font-variant-numeric:tabular-nums;font-weight:550}
 .gap{font-size:14px;color:#a63c1c;line-height:1.35}
 .gap.same{color:var(--blue)}
-.gist{font-size:16px;line-height:1.45;color:#39435d}
+.gist{font-size:15px;line-height:1.45;color:#39435d}
 
-.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(28px,4vw,60px);padding:22px 10px 34px}
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(28px,4vw,60px);padding:20px 10px 28px}
 .detail>div{min-width:0}
-.sheet .detail h3{font-size:16px;margin:26px 0 8px}
+.sheet .detail h3{font-size:16px;font-weight:610;margin:24px 0 8px}
 .sheet .detail>div>h3:first-child{margin-top:0}
-.sheet .answer{font-size:21px;line-height:1.35;letter-spacing:-.02em;font-weight:560;color:var(--ink);margin:0 0 12px}
+.sheet .answer{font-size:20px;line-height:1.35;letter-spacing:-.02em;font-weight:600;color:var(--ink);margin:0 0 12px}
 .sheet .detail ol+p{margin-top:14px}
 .detail p,.detail li{font-size:15px;line-height:1.55;color:var(--dim)}
 .detail ul,.detail ol{margin:0;padding-left:20px}
@@ -127,13 +166,21 @@ html.interactive .lookup{display:flex}
 .detail .fine{border:0;padding:10px 0 0;font-size:13px;max-width:none}
 .detail .note{background:var(--wash);border-radius:12px;padding:14px 17px;color:#354462;margin:0}
 .toast:not(:empty){position:fixed;z-index:20;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 20px;font-size:14px}
-@media(max-width:1120px){.protocol{scroll-margin-top:12px}.sheet .protocol.pair summary{grid-template-columns:minmax(130px,190px) minmax(0,1fr) 150px 16px;gap:8px 20px}}
-@media(max-width:940px){.boards{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:1120px){
+  .protocol{scroll-margin-top:12px}
+  .sheet .protocol.pair summary{grid-template-columns:minmax(130px,190px) minmax(0,1fr) 150px 16px;gap:8px 20px}
+}
+@media(max-width:940px){
+  .boards{grid-template-columns:minmax(0,1fr)}
+  .scope-group{grid-template-columns:minmax(0,1fr);gap:6px}
+}
 @media(max-width:860px){.detail{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:740px){
-  .sheet .lead{font-size:17px}
-  .picker{padding:18px 16px 14px}
-  .sheet .options span{padding:6px 12px;font-size:14px}
+  .sheet .lead{font-size:16px}
+  .bench-explorer,.picker{padding:16px 14px}
+  #bench-status{margin-left:0;width:100%}
+  .sheet .options span,.sheet .scope-chips button{padding:6px 11px;font-size:13px}
   .picks{grid-template-columns:minmax(0,1fr)}
   .table-copy{margin-left:0}
   .sheet .standing summary{grid-template-columns:20px minmax(0,1fr) 104px}
@@ -151,4 +198,4 @@ html.interactive .lookup{display:flex}
   .detail dd,.detail dt:first-of-type+dd{border-top:0;padding-top:2px}
   .detail dd+dd{grid-column:1}
 }
-@media print{.lookup,.table-copy{display:none!important}}
+@media print{.lookup,.table-copy,.bench-explorer{display:none!important}}

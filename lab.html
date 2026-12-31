@@ -1,50 +1,190 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Experiment Checker and Starter Recipes | TimeInfra</title>
-<meta name="description" content="Check whether your training data gives away the answer. Try a small time series experiment with a dataset, a baseline and runnable code.">
+<title>Leakage &amp; Contamination Guide | TimeInfra</title>
+<meta name="description" content="Track reported pretraining overlaps across public forecasting benchmarks, review practical anti-leakage patterns for time series splits, and inspect leak-free reference code.">
 <link rel="canonical" href="https://timeinfra.tech/lab.html">
 <meta property="og:site_name" content="TimeInfra">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://timeinfra.tech/lab.html">
-<meta property="og:title" content="Experiment Checker and Starter Recipes | TimeInfra">
-<meta property="og:description" content="Check whether your training data gives away the answer. Try a small time series experiment with a dataset, a baseline and runnable code.">
+<meta property="og:title" content="Leakage &amp; Contamination Guide | TimeInfra">
+<meta property="og:description" content="Track reported pretraining overlaps across public forecasting benchmarks, review practical anti-leakage patterns for time series splits, and inspect leak-free reference code.">
 <meta property="og:image" content="https://timeinfra.tech/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="TimeInfra: learn and build with modern time series. Benchmark Atlas, Experiment Checker and Starter Recipes.">
+<meta property="og:image:alt" content="TimeInfra: learn and build with modern time series. Benchmark Atlas, Leakage Guide and Reference Scripts.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Experiment Checker and Starter Recipes | TimeInfra">
-<meta name="twitter:description" content="Check whether your training data gives away the answer. Try a small time series experiment with a dataset, a baseline and runnable code.">
+<meta name="twitter:title" content="Leakage &amp; Contamination Guide | TimeInfra">
+<meta name="twitter:description" content="Track reported pretraining overlaps across public forecasting benchmarks, review practical anti-leakage patterns for time series splits, and inspect leak-free reference code.">
 <meta name="twitter:image" content="https://timeinfra.tech/og-cover.png">
 <link rel="icon" href="Sphere-Small.svg">
-<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="portal.css"><script defer src="rules_engine.js"></script><script defer src="lab_data.js"></script><script defer src="lab.js"></script><link rel="stylesheet" href="stack.css"><link rel="stylesheet" href="timeline.css"><script defer src="stack.js"></script></head>
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="portal.css"><script defer src="lab.js"></script><link rel="stylesheet" href="stack.css"><link rel="stylesheet" href="timeline.css"><script defer src="stack.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a><header class="topnav"><div class="wrap mast"><a href="index.html" class="wordmark"><img src="Sphere.svg" width="36" height="36" alt="">TimeInfra</a><nav aria-label="Main"><a href="index.html#start">Start Here</a><details class="dropdown" name="navigation"><summary><span class="label"><span class="wide">Core </span>Tasks</span> <span class="caret" aria-hidden="true"></span></summary><div><a href="tasks.html#forecasting">Forecasting</a><a href="tasks.html#classification">Classification</a><a href="tasks.html#clustering">Clustering</a><a href="tasks.html#anomaly-detection">Anomaly Detection</a><a href="tasks.html#imputation">Imputation</a><a href="tasks.html#similarity-search">Similarity Search</a><a href="tasks.html#exploratory-analysis">Exploratory Analysis</a></div></details><details class="dropdown" name="navigation"><summary><span class="label"><span class="wide">Real-World </span>Applications</span> <span class="caret" aria-hidden="true"></span></summary><div><a href="applications.html#wearables">Wearables &amp; HAR</a><a href="applications.html#energy">Energy &amp; Power</a><a href="applications.html#traffic">Traffic &amp; Mobility</a><a href="applications.html#healthcare">Healthcare &amp; Brain</a><a href="applications.html#finance">Finance &amp; Cloud Telemetry</a></div></details><a href="resources.html"><span class="label">Model <span class="wide">&amp; Architecture </span>Hub</span></a><a href="atlas.html"><span class="label"><span class="wide">Benchmark </span>Atlas</span></a><a href="weekly.html">Weekly</a></nav></div></header>
-<main class="wrap sheet" id="main"><div class="eyebrow">Experiment design</div>
-    <h1>Experiment <em>Checker</em></h1>
-    <p>Describe your experiment and see what could give a misleading result. Your answers stay in this browser. The checker never opens your data or runs your code.</p>
-    <div class="switchbar js-only"><label>Import design <input type="file" id="import" accept=".json"></label>
-    <a href="#recipes">Three baseline recipes ↓</a><output id="message"></output></div>
-    <div class="workbench lab js-only"><form id="design"><fieldset><legend>01 &nbsp; What you want to test</legend><label>Task<select name="goal"><option value="har">Unseen people / UCI HAR</option><option value="bike">Day-ahead bike rentals</option><option value="signal">Find trend and season in past data</option><option value="patient">Unseen patients / PTB-XL</option><option value="energy">Energy and weather forecasting</option><option value="stream">Live monitoring</option><option value="intra">Later data from a known person</option></select></label></fieldset><fieldset><legend>02 &nbsp; Preprocessing &amp; inputs</legend><label>Smoothing<select name="smoothing"><option value="none">No smoothing</option><option value="prefix">Filter that uses past data only</option><option value="global">STL or centred filter on the full series</option><option value="unspecified">Not specified</option></select></label><label>Preprocessing is fitted on<select name="fit"><option value="train">Each training fold</option><option value="full">All data, before splitting</option><option value="unit">Fixed unit conversion</option><option value="none">No fitted transform</option><option value="unspecified">Not specified</option></select></label><label>Channel and time order<select name="axes"><option value="none">No axis conversion</option><option value="swap">Swap axes and verify</option><option value="reshape">Reshape only</option><option value="mixed">Mix both orders (NCL and NLC)</option><option value="unspecified">Not specified</option></select></label><label>Future features<select name="weather"><option value="none">No future inputs</option><option value="calendar">Calendar only</option><option value="issued">Forecast issued before the start</option><option value="observed">Weather measured after the start</option><option value="unspecified">Not specified</option></select></label><label>Rental components<select name="components"><option value="none">Excluded</option><option value="lag">Earlier values already published</option><option value="same">Same-hour casual or registered</option><option value="unspecified">Not specified</option></select></label><label>Forecast start · optional UTC<input name="origin_t" placeholder="2026-01-01T00:00Z" maxlength="35"></label><label>Input available from · optional UTC<input name="available_at" placeholder="2026-01-01T00:00Z" maxlength="35"></label></fieldset><fieldset><legend>03 &nbsp; How you split the data</legend><label>Split by<select name="split"><option value="subject">Person, before making windows</option><option value="patient">Patient ID / strat_fold</option><option value="random">Random overlapping windows</option><option value="rolling">Time, with several start dates</option><option value="offline">No split, past data only</option><option value="unspecified">Not specified</option></select></label><label>Shared people across sets<select name="overlap"><option value="yes">Shared people</option><option value="no">Checked, none shared</option><option value="unspecified">Not specified</option></select></label></fieldset><fieldset><legend>04 &nbsp; Baseline &amp; scores</legend><label>Combining results<select name="protocol"><option value="separate">Keep tasks separate</option><option value="aligned">All required fields matched</option><option value="merge">Combine different horizons, start dates or scaling</option><option value="unspecified">Not specified</option></select></label><label>Are all results in?<select name="coverage"><option value="complete">Complete</option><option value="partial">Some missing or invalid</option><option value="unspecified">Not specified</option></select></label><label>If a result is missing<select name="policy"><option value="stop">Stop and recover it</option><option value="silent">Drop it without saying</option><option value="fill">Use the baseline score</option><option value="unspecified">Not specified</option></select></label><label>Forecast baselines<select name="runners"><option value="reference">Seasonal naive only</option><option value="chronos-2">Seasonal naive + Chronos-2 (draft)</option><option value="timesfm-2-5-200m">Seasonal naive + TimesFM 2.5 (draft)</option><option value="all">Seasonal naive + all seven drafts</option></select></label><p id="baseline"></p></fieldset></form>
-    <aside class="well"><div class="eyebrow">Design review</div><h2 id="diagnosis" role="status"></h2>
-    <div class="buttons"><button class="primary" id="bundle">Download design and code ↓</button>
-    <a id="focus-recipe" href="#recipes">View reference ↓</a></div>
-    <small>The download includes a script for our reference design, not yours. The checks cover only the answers you gave.</small>
-    <div id="findings"></div></aside></div>
-    <div class="well"><div class="eyebrow">Example with made-up numbers</div>
-    <h2>What happens when a result is missing?</h2>
-    <p>Models A and B are each scored on two tasks. A has a relative error of 0.5 on one task and no result on the other. B has 0.6 on both, so three of the four results exist. The table shows skill, which is one minus the geometric mean of the errors. Higher is better.</p>
-    <table><tr><th>Rule</th><th>A</th><th>B</th><th>Tasks</th></tr><tr><td>Use only the shared task</td><td>50%</td><td>40%</td><td>1/2</td></tr>
-    <tr><td>Fill the gap with 1.0</td><td>29.29%</td><td>40%</td><td>2/2 · 1 filled in</td></tr></table></div>
-    <div class="eyebrow" id="recipes">Research recipes · reference implementations</div><article id="guide-har" class="well">
+<main class="wrap sheet" id="main"><div class="eyebrow">Evaluation integrity &amp; methodology</div>
+    <h1>Leakage &amp; <em>Contamination</em> Guide</h1>
+    <p class="lead">Check which models overlap with public forecasting benchmarks, review practical anti-leakage patterns for time series splits and preprocessing, and inspect runnable leak-free reference code.</p>
+    <div class="links-row guide-jump">
+      <a href="#contamination">Contamination report ↓</a>
+      <a href="#playbook">Anti-leakage playbook ↓</a>
+      <a href="#pypots">PyPOTS 2.0 and 2.1 ↓</a>
+      <a href="#missing-scores">Missing-score bias ↓</a>
+      <a href="#recipes">Reference scripts ↓</a>
+    </div>
+    <section class="guide-section" id="contamination" aria-labelledby="contamination-heading">
+  <h2 id="contamination-heading">Benchmark Contamination &amp; Dataset Overlap Report</h2>
+  <p class="section-lead">Zero-shot forecasting leaderboards only measure generalisation when evaluation series were excluded from pretraining. The tables below are compiled directly from archived benchmark metadata (snapshot 10 December 2026: <a href="https://github.com/autogluon/fev/tree/ed1655e95b36490ada858564f3a1da853e2f608e/benchmarks/fev_bench">FEV-Bench ↗</a> and <a href="https://huggingface.co/datasets/Real-TSF/TIME-Output/tree/b5808777c0984b52e19c9c841d417bf1fafb51bc/results">TIME ↗</a>).</p>
+  <div class="leak-controls js-only">
+    <form class="finder" id="leak-search-form" role="search">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="leak-query" aria-label="Filter contamination report by model or dataset" placeholder="Filter by model or dataset (e.g. Moirai, ETT, kdd_cup_2022, TimesFM)…" maxlength="80" autocomplete="off">
+    </form>
+    <button type="button" class="text-btn" id="leak-reset" hidden>Show all</button>
+    <span id="leak-status" role="status">7 models with flagged FEV-Bench training overlaps across 17 datasets</span>
+  </div>
+  <div class="hot-datasets js-only" aria-label="Most frequently overlapping datasets">
+    <span class="scope-label">Most frequently overlapping datasets</span>
+    <div class="ds-pill-row"><button type="button" class="ds-pill" data-leak-filter="kdd_cup_2022"><code>kdd_cup_2022</code> <small>6 models</small></button><button type="button" class="ds-pill" data-leak-filter="favorita_transactions"><code>favorita_transactions</code> <small>4 models</small></button><button type="button" class="ds-pill" data-leak-filter="fred_md"><code>fred_md</code> <small>4 models</small></button><button type="button" class="ds-pill" data-leak-filter="m5"><code>m5</code> <small>4 models</small></button><button type="button" class="ds-pill" data-leak-filter="proenfo_gfc12"><code>proenfo_gfc12</code> <small>4 models</small></button><button type="button" class="ds-pill" data-leak-filter="proenfo_gfc14"><code>proenfo_gfc14</code> <small>4 models</small></button><button type="button" class="ds-pill" data-leak-filter="proenfo_gfc17"><code>proenfo_gfc17</code> <small>4 models</small></button><button type="button" class="ds-pill" data-leak-filter="ETT"><code>ETT</code> <small>1 model</small></button><button type="button" class="ds-pill" data-leak-filter="LOOP_SEATTLE"><code>LOOP_SEATTLE</code> <small>1 model</small></button><button type="button" class="ds-pill" data-leak-filter="M_DENSE"><code>M_DENSE</code> <small>1 model</small></button></div>
+  </div>
+  <div class="scroll-table leak-table-wrap">
+    <table aria-label="Models with training data overlap on FEV-Bench">
+      <thead><tr><th scope="col">Model</th><th scope="col">Overlapping tasks</th><th scope="col">Affected datasets</th><th scope="col">Benchmark handling</th></tr></thead>
+      <tbody id="leak-tbody"><tr data-leak-row data-find="moirai 2.0 small ett loop_seattle m_dense sz_taxi bizitobs_l2c favorita_transactions fred_md hierarchical_sales hospital jena_weather kdd_cup_2022 m5 proenfo_gfc12 proenfo_gfc14 proenfo_gfc17 restaurant fev-bench overlap contamination"><th scope="row"><a href="https://huggingface.co/Salesforce/moirai-2.0-R-small">Moirai 2.0 Small ↗</a> <a class="small-link" href="resources.html#type=model&amp;q=moirai-2-0-small">Hub →</a></th><td data-label="Overlapping tasks">28 / 100 tasks<br><small>16 datasets</small></td><td data-label="Affected datasets" class="ds-chips"><code>ETT</code><code>LOOP_SEATTLE</code><code>M_DENSE</code><code>SZ_TAXI</code><code>bizitobs_l2c</code><code>favorita_transactions</code><code>fred_md</code><code>hierarchical_sales</code><code>hospital</code><code>jena_weather</code><code>kdd_cup_2022</code><code>m5</code><code>proenfo_gfc12</code><code>proenfo_gfc14</code><code>proenfo_gfc17</code><code>restaurant</code></td><td data-label="Benchmark handling">Score replaced by Chronos-Bolt in FEV-Bench</td></tr><tr data-leak-row data-find="timesfm 2.5 200m favorita_transactions fred_md kdd_cup_2022 m5 proenfo_gfc12 proenfo_gfc14 proenfo_gfc17 fev-bench overlap contamination"><th scope="row"><a href="https://huggingface.co/google/timesfm-2.5-200m-pytorch">TimesFM 2.5 200M ↗</a> <a class="small-link" href="resources.html#type=model&amp;q=timesfm-2-5-200m">Hub →</a></th><td data-label="Overlapping tasks">10 / 100 tasks<br><small>7 datasets</small></td><td data-label="Affected datasets" class="ds-chips"><code>favorita_transactions</code><code>fred_md</code><code>kdd_cup_2022</code><code>m5</code><code>proenfo_gfc12</code><code>proenfo_gfc14</code><code>proenfo_gfc17</code></td><td data-label="Benchmark handling">Score replaced by Chronos-Bolt in FEV-Bench</td></tr><tr data-leak-row data-find="granite flowstate r1 favorita_transactions fred_md kdd_cup_2022 m5 proenfo_gfc12 proenfo_gfc14 proenfo_gfc17 fev-bench overlap contamination"><th scope="row"><a href="https://huggingface.co/ibm-granite/granite-timeseries-flowstate-r1">Granite FlowState R1 ↗</a> <a class="small-link" href="resources.html#type=model&amp;q=granite-flowstate-r1">Hub →</a></th><td data-label="Overlapping tasks">8 / 100 tasks<br><small>7 datasets</small></td><td data-label="Affected datasets" class="ds-chips"><code>favorita_transactions</code><code>fred_md</code><code>kdd_cup_2022</code><code>m5</code><code>proenfo_gfc12</code><code>proenfo_gfc14</code><code>proenfo_gfc17</code></td><td data-label="Benchmark handling">Score replaced by Chronos-Bolt in FEV-Bench</td></tr><tr data-leak-row data-find="toto open base 1.0 favorita_transactions fred_md kdd_cup_2022 m5 proenfo_gfc12 proenfo_gfc14 proenfo_gfc17 fev-bench overlap contamination"><th scope="row"><a href="https://huggingface.co/Datadog/Toto-Open-Base-1.0">Toto Open Base 1.0 ↗</a> <a class="small-link" href="resources.html#type=model&amp;q=toto-open-base-1-0">Hub →</a></th><td data-label="Overlapping tasks">8 / 100 tasks<br><small>7 datasets</small></td><td data-label="Affected datasets" class="ds-chips"><code>favorita_transactions</code><code>fred_md</code><code>kdd_cup_2022</code><code>m5</code><code>proenfo_gfc12</code><code>proenfo_gfc14</code><code>proenfo_gfc17</code></td><td data-label="Benchmark handling">Score replaced by Chronos-Bolt in FEV-Bench</td></tr><tr data-leak-row data-find="tafsut-fev boomlet fev-bench overlap contamination"><th scope="row"><a href="https://huggingface.co/Tafsut-FM/tafsut-fev">Tafsut-FEV ↗</a></th><td data-label="Overlapping tasks">2 / 100 tasks<br><small>1 dataset</small></td><td data-label="Affected datasets" class="ds-chips"><code>boomlet</code></td><td data-label="Benchmark handling">Score replaced by Chronos-Bolt in FEV-Bench</td></tr><tr data-leak-row data-find="sundial base 128m kdd_cup_2022 fev-bench overlap contamination"><th scope="row"><a href="https://huggingface.co/thuml/sundial-base-128m">Sundial Base 128M ↗</a> <a class="small-link" href="resources.html#type=model&amp;q=sundial-base-128m">Hub →</a></th><td data-label="Overlapping tasks">1 / 100 tasks<br><small>1 dataset</small></td><td data-label="Affected datasets" class="ds-chips"><code>kdd_cup_2022</code></td><td data-label="Benchmark handling">Score replaced by Chronos-Bolt in FEV-Bench</td></tr><tr data-leak-row data-find="tirex kdd_cup_2022 fev-bench overlap contamination"><th scope="row"><a href="https://huggingface.co/NX-AI/TiRex">TiRex ↗</a> <a class="small-link" href="resources.html#type=model&amp;q=tirex">Hub →</a></th><td data-label="Overlapping tasks">1 / 100 tasks<br><small>1 dataset</small></td><td data-label="Affected datasets" class="ds-chips"><code>kdd_cup_2022</code></td><td data-label="Benchmark handling">Score replaced by Chronos-Bolt in FEV-Bench</td></tr></tbody>
+    </table>
+  </div>
+  <p class="empty-track" id="leak-empty" hidden>No flagged FEV-Bench overlap matches this filter. Clear the filter or check the cross-benchmark protocol notes below.</p>
+  <div class="contamination-notes">
+    <div class="well-sub">
+      <h3>Non-zero-shot entries on TIME (3 models)</h3>
+      <p>The archived <a href="https://huggingface.co/datasets/Real-TSF/TIME-Output/tree/b5808777c0984b52e19c9c841d417bf1fafb51bc/results">TIME results ↗</a> mark these submissions as not strictly zero-shot; avoid comparing them directly against zero-shot foundation models without noting task exposure:</p>
+      <ul><li><strong>ChakraTS-OS-10M</strong> — flagged <code>zero-shot: false</code> in archived TIME results</li><li><strong>TimeRSI</strong> — flagged <code>zero-shot: false</code> in archived TIME results</li><li><strong>TimeRSI-1.5</strong> — flagged <code>zero-shot: false</code> in archived TIME results</li></ul>
+    </div>
+    <div class="well-sub">
+      <h3>Cross-benchmark dataset overlap · FEV-Bench vs. GIFT-Eval</h3>
+      <p>FEV-Bench and GIFT-Eval share <strong>26 dataset versions</strong> (including ETT, Jena Weather, Loop Seattle, Solar, Hospital, and SZ-Taxi), yet only <strong>1 of 26</strong> predicts the same number of steps — and they use different error metrics and rolling-window rules. Never copy published scores across the two leaderboards. <a href="atlas.html#fev-gift">Inspect all 26 pairs in Benchmark Atlas →</a></p>
+    </div>
+    <div class="well-sub"><h3>Synthetic-only pretraining as a contamination control</h3><p>Comparing a model trained on real and synthetic corpora against a same-size checkpoint trained strictly on synthetic data helps separate memorisation from generalisation. <a href="resources.html#type=model&amp;q=Chronos-3&amp;compare=chronos-3-base,chronos-3-synth-base">Compare Chronos-3 Base vs. Chronos-3-Synth Base →</a></p></div>
+  </div>
+</section>
+    <div class="field-divider"><span>Practical anti-leakage techniques</span></div>
+<section class="guide-section" id="playbook" aria-labelledby="playbook-heading">
+  <h2 id="playbook-heading">Anti-Leakage Playbook for Time Series</h2>
+  <p class="section-lead">Common leakage modes that inflate offline scores across forecasting, classification, healthcare, wearables, and streaming benchmarks — with concrete leak-free patterns to use instead.</p>
+  <div class="scope-chips js-only" role="group" aria-label="Filter pitfalls by category"><button type="button" data-pitfall="" aria-pressed="true">All pitfalls</button><button type="button" data-pitfall="temporal" aria-pressed="false">Temporal lookahead</button><button type="button" data-pitfall="features" aria-pressed="false">Target &amp; features</button><button type="button" data-pitfall="groups" aria-pressed="false">Group &amp; window splits</button><button type="button" data-pitfall="protocol" aria-pressed="false">Protocol &amp; axes</button></div>
+  <div class="pitfall-grid"><article class="pitfall-card" id="bike" data-pitfall-group="features">
+  <div class="pitfall-meta"><span class="pitfall-tag">Target &amp; feature leakage</span><span class="pitfall-refs"><a href="applications.html#traffic-mobility">Bike Sharing →</a> · <a href="applications.html#traffic">Traffic &amp; Mobility →</a></span></div>
+  <h3>Target components &amp; derived covariates</h3>
+  <p class="pitfall-why">Some public datasets include columns that sum directly to the prediction target or are recorded at the same timestamp as the label.</p>
+  <div class="pitfall-compare">
+    <div class="pitfall-bad"><b>Avoid (leaks)</b><p>Feeding same-hour casual and registered rental counts into a model predicting total hourly bike rentals (cnt = casual + registered).</p></div>
+    <div class="pitfall-good"><b>Do instead</b><p>Drop all contemporaneous target components before training. Only keep lagged values that were already published prior to the forecast origin.</p></div>
+  </div>
+  <pre><code>cols = [c for c in df.columns if c not in (&quot;casual&quot;, &quot;registered&quot;)]  # keep past lags only</code></pre>
+</article><article class="pitfall-card" id="energy" data-pitfall-group="temporal">
+  <div class="pitfall-meta"><span class="pitfall-tag">Temporal lookahead</span><span class="pitfall-refs"><a href="applications.html#energy">Energy &amp; Power →</a> · <a href="atlas.html#fev-gift">EPFtoolbox →</a></span></div>
+  <h3>Future observed covariates &amp; market gate closure</h3>
+  <p class="pitfall-why">Using realised future weather, demand, or prices as &quot;known future inputs&quot; leaks information that did not exist when a forecast or market bid had to be submitted.</p>
+  <div class="pitfall-compare">
+    <div class="pitfall-bad"><b>Avoid (leaks)</b><p>Passing actual next-day measured temperature or wind speed into a day-ahead electricity price or load forecast.</p></div>
+    <div class="pitfall-good"><b>Do instead</b><p>Restrict known future inputs strictly to deterministic calendar fields or historical weather forecasts archived before market gate closure. Preserve 23- and 25-hour daylight-saving days.</p></div>
+  </div>
+  <pre><code>assert covariates[&quot;issued_at&quot;].max() &lt;= forecast_origin  # never use realised post-origin weather</code></pre>
+</article><article class="pitfall-card" id="signal" data-pitfall-group="temporal">
+  <div class="pitfall-meta"><span class="pitfall-tag">Temporal lookahead</span><span class="pitfall-refs"><a href="tasks.html#exploratory-analysis">Exploratory Analysis →</a> · <a href="tasks.html#forecasting">Forecasting →</a></span></div>
+  <h3>Global smoothing, STL decomposition &amp; full-series scaling</h3>
+  <p class="pitfall-why">Centred moving averages, standard STL/SSA decompositions, and full-series scalers read points on both sides of each timestamp, smuggling future trends and peaks back into the training window.</p>
+  <div class="pitfall-compare">
+    <div class="pitfall-bad"><b>Avoid (leaks)</b><p>Running STL, z-score normalisation, missing-value imputation, or quantile binning once over the entire series before creating train/test splits.</p></div>
+    <div class="pitfall-good"><b>Do instead</b><p>Keep global STL/SSA strictly for offline exploratory analysis. For forecasting, refit scalers and filters inside each training prefix or use strictly causal filters; test invariance by perturbing future values.</p></div>
+  </div>
+  <pre><code>scaler.fit(series[:cutoff])  # refit at every rolling origin; changing series[cutoff:] must not alter inputs</code></pre>
+</article><article class="pitfall-card" id="har" data-pitfall-group="groups">
+  <div class="pitfall-meta"><span class="pitfall-tag">Group &amp; window splits</span><span class="pitfall-refs"><a href="atlas.html#human-activity-recognition-using-smartphones">UCI HAR →</a> · <a href="applications.html#wearables">Wearables &amp; HAR →</a></span></div>
+  <h3>Overlapping sliding windows &amp; volunteer leakage</h3>
+  <p class="pitfall-why">Activity datasets segment continuous streams into overlapping windows (50% overlap in UCI HAR). A random window split places near-duplicate neighbouring frames from the same person in both train and test.</p>
+  <div class="pitfall-compare">
+    <div class="pitfall-bad"><b>Avoid (leaks)</b><p>Calling train_test_split on windowed arrays, or mixing personalised fine-tuning results with unseen-user generalisation.</p></div>
+    <div class="pitfall-good"><b>Do instead</b><p>Split by participant_id before cutting windows. Verify zero shared subjects across splits, and report cross-user scores separately from personalised fine-tuning (e.g. emg2qwerty, emg2pose).</p></div>
+  </div>
+  <pre><code>assert set(train_ids).isdisjoint(test_ids)  # split by subject BEFORE creating overlapping windows</code></pre>
+</article><article class="pitfall-card" id="patient" data-pitfall-group="groups">
+  <div class="pitfall-meta"><span class="pitfall-tag">Group &amp; window splits</span><span class="pitfall-refs"><a href="atlas.html#ptb-xl">PTB-XL →</a> · <a href="applications.html#healthcare">Healthcare &amp; Brain →</a></span></div>
+  <h3>Patient-level splits, multi-night PSG &amp; clinical missingness</h3>
+  <p class="pitfall-why">A single patient contributes multiple hospital visits, ECG recordings, fMRI scans, or sleep nights. Splitting by record lets a model memorise patient identity instead of clinical pathology.</p>
+  <div class="pitfall-compare">
+    <div class="pitfall-bad"><b>Avoid (leaks)</b><p>Randomly splitting recordings across folds, or forward-filling irregular ICU measurements without preserving observation timestamps and missingness masks.</p></div>
+    <div class="pitfall-good"><b>Do instead</b><p>Keep every visit, scan, and night from one person on the same side of the split (for PTB-XL, use official patient strat_fold 1–8 train, 9 val, 10 test). Keep missingness masks explicit in ICU cohorts.</p></div>
+  </div>
+  <pre><code>train = meta[meta.strat_fold &lt;= 8]; val = meta[meta.strat_fold == 9]; test = meta[meta.strat_fold == 10]</code></pre>
+</article><article class="pitfall-card" id="stream" data-pitfall-group="temporal">
+  <div class="pitfall-meta"><span class="pitfall-tag">Temporal lookahead</span><span class="pitfall-refs"><a href="applications.html#finance">Finance &amp; Cloud Telemetry →</a> · <a href="atlas.html#tsb-ad">TSB-AD →</a></span></div>
+  <h3>Walk-forward cutoffs, alert thresholds &amp; survivorship bias</h3>
+  <p class="pitfall-why">Tuning anomaly alert thresholds or asset selection on the full timeline overstates real-time detection and trading performance.</p>
+  <div class="pitfall-compare">
+    <div class="pitfall-bad"><b>Avoid (leaks)</b><p>Picking an anomaly threshold on the test period, or backtesting only assets that survived to the end of the dataset.</p></div>
+    <div class="pitfall-good"><b>Do instead</b><p>Evaluate via walk-forward rolling origins or timestamped live submissions. Fix the asset universe, alert threshold, and scaling rules strictly on earlier data before scoring each window.</p></div>
+  </div>
+  <pre><code>threshold = np.quantile(val_scores, 0.99)  # freeze threshold before evaluating test stream</code></pre>
+</article><article class="pitfall-card" id="axes" data-pitfall-group="protocol">
+  <div class="pitfall-meta"><span class="pitfall-tag">Protocol &amp; implementation</span><span class="pitfall-refs"><a href="tasks.html#classification">Classification →</a> · <a href="applications.html#traffic">Traffic &amp; Mobility →</a></span></div>
+  <h3>Axis scrambling (NCL vs NLC), road graphs &amp; protocol mismatches</h3>
+  <p class="pitfall-why">Silent shape bugs and inconsistent benchmark protocols invalidate comparisons even when splits are clean. For example, aeon stores (N, C, L) while tslearn stores (N, L, C).</p>
+  <div class="pitfall-compare">
+    <div class="pitfall-bad"><b>Avoid (leaks)</b><p>Calling x.reshape(N, L, C) to move between libraries (which interleaves channels and time), building traffic adjacency graphs on the full dataset, or averaging FEV-Bench and GIFT-Eval scores.</p></div>
+    <div class="pitfall-good"><b>Do instead</b><p>Transpose axes explicitly with np.swapaxes(x, 1, 2) and assert round-trip equality. Construct road graphs from training splits only, and never merge scores across differing horizons or metrics.</p></div>
+  </div>
+  <pre><code>y = np.swapaxes(x, 1, 2); assert np.shares_memory(x, y); np.testing.assert_equal(y.swapaxes(1, 2), x)</code></pre>
+</article></div>
+</section>
+    <section class="guide-section" id="pypots" aria-labelledby="pypots-heading">
+      <h2 id="pypots-heading">Do I need to rerun my PyPOTS benchmark?</h2>
+      <p class="section-lead">If you used <code>pypots-cli benchmark</code> in PyPOTS 2.0 or 2.1, rerun it with 2.2 or later before reporting your scores.</p>
+      <div class="contamination-notes">
+        <div class="well-sub">
+          <h3>Filling in missing values</h3>
+          <p>Without an <code>indicating_mask</code>, the tool counted values you never hid. In the maintainers’ example, 10% of values were hidden. The tool reported a mean absolute error of <b>0.04</b>. Scoring only the hidden values gave <b>0.37</b>.</p>
+        </div>
+        <div class="well-sub">
+          <h3>Three or more classes</h3>
+          <p>Suppose you asked a model to tell walking, sitting and running apart. The old tool could score those predictions incorrectly. Recalculate the scores on the same test split.</p>
+        </div>
+        <div class="well-sub">
+          <h3>When to retrain CSDI</h3>
+          <p>Did you train CSDI to fill gaps in HDF5 data with <code>target_strategy</code> set to <code>hist</code> or <code>mix</code>? The model could see values that <code>for_pattern_mask</code> should have hidden. Retrain with PyPOTS 2.2 or later.</p>
+        </div>
+      </div>
+      <div class="links-row">
+        <a href="https://github.com/WenjieDu/PyPOTS/releases/tag/v2.2">PyPOTS 2.2 release notes ↗</a>
+        <a href="https://pypi.org/project/pypots/2.2/">PyPOTS 2.2 on PyPI ↗</a>
+      </div>
+    </section>
+    <section class="guide-section" id="missing-scores" aria-labelledby="missing-heading">
+      <div class="well">
+        <div class="eyebrow">Scoring bias · worked example</div>
+        <h2 id="missing-heading">How missing benchmark results distort rankings</h2>
+        <p>In the archived FEV-Bench results, missing tasks occur for AutoARIMA (4 missing), Statistical ensemble (4 missing), AutoETS (3 missing), DeepAR (3 missing), TabPFN-TS · TabPFN 2 (1 missing) — each missing task is substituted with the baseline score (1.0). Suppose Models A and B are scored on two tasks. A achieves a relative error of 0.5 on task 1 and has no result on task 2. B achieves 0.6 on both. Using skill = 1 − geometric mean of relative errors (higher is better), filling the missing task reverses the ranking:</p>
+        <div class="scroll-table missing-table"><table>
+          <thead><tr><th>Aggregation rule</th><th>Model A</th><th>Model B</th><th>Coverage</th></tr></thead>
+          <tbody>
+            <tr><td>Shared task only</td><td>50.00%</td><td>40.00%</td><td>1 / 2 tasks</td></tr>
+            <tr><td>Fill missing task with baseline (1.0)</td><td>29.29%</td><td>40.00%</td><td>2 / 2 tasks · 1 filled</td></tr>
+          </tbody>
+        </table></div>
+        <p class="fine">Always report expected task count, observed coverage, and how missing runs were handled instead of silently averaging partial subsets.</p>
+      </div>
+    </section>
+    <div class="field-divider"><span>Runnable leak-free baselines</span></div>
+    <section class="guide-section" id="recipes" aria-labelledby="recipes-heading">
+      <h2 id="recipes-heading">Leak-Free Reference Scripts</h2>
+      <p class="section-lead">Three minimal, CPU-tested Python baselines demonstrating subject splits, rolling forecast origins, and causal prefix filtering alongside explicit leakage counterexamples.</p>
+      <article id="guide-har" class="well recipe-card">
         <div class="eyebrow">CPU smoke tested · Python 3.11</div>
-        <h2>Recognise activities in unseen people</h2><h3>aeon ROCKET and tslearn DTW</h3><p>Use the split by participant that comes with the data, and check that no person appears on both sides. The quick test takes 24 windows from each side and scales them using training data. Swap the axes for DTW. Only the optional full run computes macro-F1.</p>
-        <p class="tip">Windows overlap by 50%. If you split them at random, the test can’t show that the model works on new people.</p><p><a href="https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones">UCI HAR · Human Activity Recognition Using Smartphones ↗</a> · <a href="https://pypi.org/project/aeon/">aeon ↗</a> · <a href="https://pypi.org/project/tslearn/">tslearn ↗</a></p>
-        <div class="buttons"><a href="#har" data-preset="har">Load design ↑</a><a href="https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip">Official data archive ↗</a>
+        <h3>Recognise activities in unseen people</h3><p class="recipe-sub">aeon ROCKET and tslearn DTW</p><p>Use the split by participant that comes with the data, and check that no person appears on both sides. The quick test takes 24 windows from each side and scales them using training data. Swap the axes for DTW. Only the optional full run computes macro-F1.</p>
+        <p class="tip"><b>Leakage counterexample</b> Windows overlap by 50%. If you split them at random, the test can’t show that the model works on new people.</p><p><a href="https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones">UCI HAR · Human Activity Recognition Using Smartphones ↗</a> · <a href="https://pypi.org/project/aeon/">aeon ↗</a> · <a href="https://pypi.org/project/tslearn/">tslearn ↗</a></p>
+        <div class="buttons"><a href="#har">Related leakage rule ↑</a><a href="https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip">Official data archive ↗</a>
         <a href="recipes/har.py" download>Python ↓</a><a href="recipes/requirements.txt" download>Version lock ↓</a></div>
         <pre>python -m pip install -r requirements.txt
 python har.py har.zip
 {&quot;shared_subjects&quot;:0,&quot;train_shape&quot;:[24,3,128],&quot;test_shape&quot;:[24,3,128],&quot;rocket&quot;:24,&quot;dtw&quot;:24}</pre>
-        <details><summary>View baseline code</summary><pre>&quot;&quot;&quot;Python 3.11 · python har.py har.zip [--full]. Supply the official UCI archive.&quot;&quot;&quot;
+        <details><summary>View reference code</summary><pre>&quot;&quot;&quot;Python 3.11 · python har.py har.zip [--full]. Supply the official UCI archive.&quot;&quot;&quot;
 import argparse
 import hashlib
 import io
@@ -98,16 +238,16 @@ for name, pred in predictions.items():
     result[name] = float(f1_score(labels, pred, average=&quot;macro&quot;, labels=range(1,7), zero_division=0)) if args.full else len(pred)
 print(json.dumps(result))
 
-</pre></details></article><article id="guide-bike" class="well">
+</pre></details></article><article id="guide-bike" class="well recipe-card">
         <div class="eyebrow">CPU smoke tested · Python 3.11</div>
-        <h2>Forecast the next 24 hours</h2><h3>StatsForecast SeasonalNaive</h3><p>Make one forecast a day from 8 to 14 December 2012, each from the 168 hours before it. The last week in the data has missing hours, so this example uses an earlier complete week. Save every predicted step before computing the mean absolute error (MAE). To compare models, give the optional draft scripts the same history.</p>
-        <p class="tip">The casual and registered counts for the same hour add up to the total. The weather that follows isn’t known when the forecast is made.</p><p><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Bike Sharing ↗</a> · <a href="https://pypi.org/project/statsforecast/">StatsForecast ↗</a> · <a href="https://huggingface.co/amazon/chronos-2">Chronos-2 ↗</a> · <a href="https://huggingface.co/google/timesfm-2.5-200m-pytorch">TimesFM 2.5 200M ↗</a></p>
-        <div class="buttons"><a href="#bike" data-preset="bike">Load design ↑</a><a href="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip">Official data archive ↗</a>
+        <h3>Forecast the next 24 hours</h3><p class="recipe-sub">StatsForecast SeasonalNaive</p><p>Make one forecast a day from 8 to 14 December 2012, each from the 168 hours before it. The last week in the data has missing hours, so this example uses an earlier complete week. Save every predicted step before computing the mean absolute error (MAE). To compare models, give the optional draft scripts the same history.</p>
+        <p class="tip"><b>Leakage counterexample</b> The casual and registered counts for the same hour add up to the total. The weather that follows isn’t known when the forecast is made.</p><p><a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Bike Sharing ↗</a> · <a href="https://pypi.org/project/statsforecast/">StatsForecast ↗</a> · <a href="https://huggingface.co/amazon/chronos-2">Chronos-2 ↗</a> · <a href="https://huggingface.co/google/timesfm-2.5-200m-pytorch">TimesFM 2.5 200M ↗</a></p>
+        <div class="buttons"><a href="#bike">Related leakage rule ↑</a><a href="https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip">Official data archive ↗</a>
         <a href="recipes/bike.py" download>Python ↓</a><a href="recipes/requirements.txt" download>Version lock ↓</a></div>
         <pre>python -m pip install -r requirements.txt
 python bike.py bike.zip
 {&quot;origins&quot;:7,&quot;coverage&quot;:168,&quot;expected&quot;:168,&quot;hourly_mae&quot;:37.982143}</pre>
-        <details><summary>View baseline code</summary><pre>&quot;&quot;&quot;Python 3.11 · python bike.py bike.zip. Use the original hourly UCI archive.&quot;&quot;&quot;
+        <details><summary>View reference code</summary><pre>&quot;&quot;&quot;Python 3.11 · python bike.py bike.zip. Use the original hourly UCI archive.&quot;&quot;&quot;
 import hashlib
 import json
 import sys
@@ -143,16 +283,16 @@ out = pd.DataFrame(rows, columns=[&quot;origin&quot;,&quot;step&quot;,&quot;actu
 out.to_csv(&quot;bike_steps.csv&quot;, index=False)
 print(json.dumps({&quot;origins&quot;:7,&quot;coverage&quot;:len(rows),&quot;expected&quot;:168,&quot;hourly_mae&quot;:round(out.absolute_error.mean(),6)}))
 
-</pre></details></article><article id="guide-signal" class="well">
+</pre></details></article><article id="guide-signal" class="well recipe-card">
         <div class="eyebrow">CPU smoke tested · Python 3.11</div>
-        <h2>Recover components and change points</h2><h3>STL and ruptures PELT</h3><p>Generate 384 values with a known seasonal wave and two jumps. Compare STL on the full series with a filter that only looks back. Change the future values and check that the backward-looking results stay the same. A detected jump counts if it is within four steps of a real one.</p>
-        <p class="tip">Splitting the full series into trend and season uses future values. Don’t use the result as an input to a forecast.</p><p><a href="https://pypi.org/project/statsmodels/">statsmodels ↗</a> · <a href="https://pypi.org/project/ruptures/">ruptures ↗</a></p>
-        <div class="buttons"><a href="#signal" data-preset="signal">Load design ↑</a>Generated locally
+        <h3>Recover components and change points</h3><p class="recipe-sub">STL and ruptures PELT</p><p>Generate 384 values with a known seasonal wave and two jumps. Compare STL on the full series with a filter that only looks back. Change the future values and check that the backward-looking results stay the same. A detected jump counts if it is within four steps of a real one.</p>
+        <p class="tip"><b>Leakage counterexample</b> Splitting the full series into trend and season uses future values. Don’t use the result as an input to a forecast.</p><p><a href="https://pypi.org/project/statsmodels/">statsmodels ↗</a> · <a href="https://pypi.org/project/ruptures/">ruptures ↗</a></p>
+        <div class="buttons"><a href="#signal">Related leakage rule ↑</a>Generated locally
         <a href="recipes/structure.py" download>Python ↓</a><a href="recipes/requirements.txt" download>Version lock ↓</a></div>
         <pre>python -m pip install -r requirements.txt
 python structure.py
 {&quot;offline_trend_mae&quot;:0.19961,&quot;causal_prefix_invariant&quot;:true,&quot;event_tolerance&quot;:4,&quot;matched&quot;:2,&quot;predicted&quot;:2,&quot;expected&quot;:2,&quot;event_f1&quot;:1.0}</pre>
-        <details><summary>View baseline code</summary><pre>&quot;&quot;&quot;Python 3.11 · python structure.py. Offline decomposition vs a one-sided filter.&quot;&quot;&quot;
+        <details><summary>View reference code</summary><pre>&quot;&quot;&quot;Python 3.11 · python structure.py. Offline decomposition vs a one-sided filter.&quot;&quot;&quot;
 import json
 import numpy as np
 from statsmodels.tsa.seasonal import STL
@@ -182,4 +322,5 @@ print(json.dumps({&quot;offline_trend_mae&quot;:round(float(abs(offline.trend-tr
                   &quot;matched&quot;:tp,&quot;predicted&quot;:len(events),&quot;expected&quot;:len(truth),
                   &quot;event_f1&quot;:2*tp/(len(events)+len(truth))}))
 
-</pre></details></article></main><footer class="wrap"><a href="index.html">TimeInfra</a><a href="#top">Back to top ↑</a></footer><div class="wrap utility"><a href="https://github.com/ZipengWu365/TimeInfra">GitHub</a><a href="tools.html">Tool guide</a><a href="lab.html">Experiment checker</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div></body></html>
+</pre></details></article>
+    </section></main><footer class="wrap"><a href="index.html">TimeInfra</a><a href="#top">Back to top ↑</a></footer><div class="wrap utility"><a href="https://github.com/ZipengWu365/TimeInfra">GitHub</a><a href="tools.html">Tool guide</a><a href="lab.html">Leakage guide</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div></body></html>
