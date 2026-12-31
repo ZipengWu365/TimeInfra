@@ -343,10 +343,10 @@ def application_updates(app, info, by, issues):
     blocks = [f'<div class="guard"><b>Before you start</b> {e(info["guard"])}</div>']
     actions = ''
     if info.get('recipe'):
-        actions += link('lab.html#' + info['recipe'], 'Check your design and get the code →')
+        actions += link('lab.html#' + info['recipe'], 'See leakage pitfalls & starter code →')
     if info.get('action'):
         url = info['action']
-        actions += link(url, {'tools': 'Open tool guide →', 'lab': 'Check experiment design →',
+        actions += link(url, {'tools': 'Open tool guide →', 'lab': 'Leakage & split pitfalls →',
                               'atlas': 'Compare test settings in Atlas →'}[url.split('.')[0]])
     actions += link('resources.html#type=all&topic=' + app, f'All {info["name"]} entries in Hub →')
     actions += link('weekly.html', 'TimeInfra Weekly →')
@@ -569,10 +569,10 @@ def path_page(category,paths,by,shell,protocols,issues=()):
             continue
         actions=''
         if info['recipe']:
-            actions+=link('lab.html#'+info['recipe'],'Check your design and get the code →')
+            actions+=link('lab.html#'+info['recipe'],'See leakage pitfalls & starter code →')
         if info['action']:
             url=info['action']
-            actions+=link(url,{'tools':'Open tool guide →','lab':'Check experiment design →','atlas':'Compare test settings in Atlas →'}[url.split('.')[0]])
+            actions+=link(url,{'tools':'Open tool guide →','lab':'Leakage & split pitfalls →','atlas':'Compare test settings in Atlas →'}[url.split('.')[0]])
         parts=''
         toc=''
         for section in GROUPS:
@@ -587,8 +587,8 @@ def path_page(category,paths,by,shell,protocols,issues=()):
             toc+=link('#'+tag,section.capitalize())
             extra=''
             if section=='benchmarks' and key=='forecasting':
-                extra='''<div class="inline-atlas"><b>Which model fits your data?</b><span>See which models did best on public tests like yours.</span>
-<a href="atlas.html">Choose in the Atlas →</a><a href="atlas.html#fev-gift">FEV vs GIFT-Eval settings →</a></div>'''
+                extra='''<div class="inline-atlas"><b>Compare forecasting models &amp; protocols</b><span>Explore archived FEV-Bench and TIME scores or inspect 26 shared FEV-Bench vs GIFT-Eval datasets.</span>
+<a href="atlas.html#forecasting-boards">Forecasting leaderboards →</a><a href="atlas.html#fev-gift">FEV vs GIFT-Eval settings →</a></div>'''
             if section=='models':
                 note={'exploratory-analysis':'These models turn each window into a set of features (an embedding). Look at how it changes over time next to your trend and seasonal estimates. The models don’t estimate a trend themselves.',
                       'similarity-search':'Turn windows of a fixed length into embeddings, then search by cosine similarity. Check each match against the original signal.',

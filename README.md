@@ -10,9 +10,9 @@ TimeInfra helps you find models, datasets and tools for your data, check an expe
 
 | Your question | Where to start |
 | --- | --- |
-| Which forecasting model should I try? | In [Benchmark Atlas](https://timeinfra.tech/atlas.html), choose your domain, sampling frequency and forecast horizon to see results on similar tests. |
-| Did my test data leak into training? | [Experiment Checker](https://timeinfra.tech/lab.html) flags problems such as random splits of overlapping windows. |
-| How can I run a first experiment? | Choose a [starter recipe](https://timeinfra.tech/lab.html#recipes), check its inputs and download the Python example. |
+| Which benchmark fits my task? | In [Benchmark Atlas](https://timeinfra.tech/atlas.html), search all 45 benchmarks by core task, application domain, or keyword, inspect split protocols, and compare archived forecasting leaderboards. |
+| Which models overlap with public benchmarks? | [Leakage & Contamination Guide](https://timeinfra.tech/lab.html) reports archived pretraining overlaps across benchmarks and practical anti-leakage patterns. |
+| How can I run a leak-free baseline? | Choose a [reference script](https://timeinfra.tech/lab.html#recipes), check its leakage counterexample and download the Python example. |
 | Which models work with wrist muscle signals? | [Wearables and human activity](https://timeinfra.tech/applications.html#wearables-semg) connects models and datasets to gesture recognition tasks. |
 
 ## Build and preview

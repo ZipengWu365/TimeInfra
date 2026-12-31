@@ -367,12 +367,88 @@ a.github-star:hover,a.github-star:focus-visible{background:#ffefbf;border-color:
 .switchbar label{white-space:nowrap;display:flex;align-items:center;gap:11px;color:var(--dim);font-size:14px}
 .sheet input[type=file]{padding:5px;border-style:dashed;border-radius:10px;color:var(--dim);font-size:14px}
 input[type=file]::file-selector-button{font:560 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;border:0;border-radius:7px;background:#e9ecfa;color:#3b4c8e;padding:7px 13px;margin-right:12px;cursor:pointer}
-.lab fieldset{padding:20px 22px 22px;border-radius:14px}
-.lab .well{margin-top:0}
-.lab legend{float:left;width:100%;padding:0;grid-column:1/-1;font-size:17px;letter-spacing:-.02em;color:var(--ink)}
-.sheet #findings summary{border-radius:0;padding:12px 0}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
 .split .well{margin-top:0}
+
+/* Leakage & Contamination Guide (lab.html) */
+.sheet .guide-jump{margin:16px 0 28px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:14px}
+.guide-section{margin:34px 0 42px;scroll-margin-top:90px}
+.sheet .guide-section>h2{font-size:28px;font-weight:610;letter-spacing:-.03em;margin:0 0 8px}
+.section-lead{font-size:15px;line-height:1.58;color:var(--dim);max-width:78ch;margin:0 0 18px}
+.leak-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0 0 14px}
+.leak-controls .finder{flex:1 1 340px;max-width:520px;padding:4px 14px}
+.sheet .leak-controls .finder input{border:0;background:none;font-size:15px;min-height:38px;padding:0;outline:0}
+#leak-status{margin-left:auto;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
+html.interactive .hot-datasets{display:grid}
+.hot-datasets{display:grid;gap:8px;margin:0 0 18px}
+.hot-datasets .scope-label{font-size:14px;font-weight:600;color:var(--ink)}
+.ds-pill-row{display:flex;flex-wrap:wrap;gap:7px}
+.sheet .ds-pill{padding:5px 11px;border:1px solid #c9d2ee;border-radius:18px;background:#fff;color:var(--ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.sheet .ds-pill code{font:12.5px/1.3 ui-monospace,Menlo,monospace;color:inherit}
+.sheet .ds-pill small{display:inline;margin:0;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.sheet .ds-pill:hover{border-color:var(--blue);background:#fff;color:var(--blue)}
+.sheet .ds-pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sheet .ds-pill[aria-pressed="true"] small{color:#c9d2ee}
+.leak-table-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 14px 8px;margin:0 0 18px}
+.sheet .leak-table-wrap table{table-layout:auto;font-size:14px;overflow-wrap:normal}
+.sheet .leak-table-wrap thead th{white-space:nowrap}
+.sheet .leak-table-wrap th:first-child{width:auto;min-width:170px}
+.sheet .leak-table-wrap tbody th{font-weight:610;color:var(--ink);white-space:nowrap}
+.sheet .leak-table-wrap tbody td:nth-child(2){white-space:nowrap}
+.sheet .leak-table-wrap .small-link{display:inline-block;margin-left:6px;font-size:13px;font-weight:550}
+.sheet .missing-table table{table-layout:auto;overflow-wrap:normal}
+.sheet .missing-table th:first-child{width:auto}
+.ds-chips{display:flex;flex-wrap:wrap;gap:5px}
+.ds-chips code{font:12.5px/1.4 ui-monospace,Menlo,monospace;background:var(--wash);color:#354462;padding:2px 7px;border-radius:6px}
+.contamination-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.well-sub{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.sheet .well-sub h3{font-size:17px;font-weight:610;letter-spacing:-.02em;margin:0 0 8px;color:var(--ink)}
+.well-sub p,.well-sub li{font-size:14px;line-height:1.55;color:var(--dim)}
+.well-sub ul{margin:8px 0 0;padding-left:18px}
+.well-sub li{padding:3px 0}
+.well-sub code{font:12.5px/1.4 ui-monospace,Menlo,monospace;background:var(--wash);color:#354462;padding:1px 6px;border-radius:5px}
+
+.guide-section .scope-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}
+.sheet .guide-section .scope-chips button{padding:6px 12px;border:1px solid #c9d2ee;border-radius:20px;background:#fff;color:var(--ink);font-size:14px;font-weight:520;line-height:1.35}
+.sheet .guide-section .scope-chips button:hover{border-color:var(--blue);background:#fff;color:var(--blue)}
+.sheet .guide-section .scope-chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.pitfall-grid{display:grid;gap:18px}
+.pitfall-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 22px;scroll-margin-top:92px}
+.pitfall-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px;font-size:13px}
+.pitfall-tag{padding:2px 10px;border-radius:14px;background:#e9ecfa;color:#3b4c8e;font-weight:560}
+.pitfall-refs{color:var(--dim)}
+.pitfall-card h3{font-size:20px;font-weight:610;letter-spacing:-.025em;line-height:1.3;margin:0 0 6px;color:var(--ink)}
+.pitfall-why{font-size:15px;line-height:1.55;color:var(--dim);margin:0 0 14px;max-width:82ch}
+.pitfall-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.pitfall-bad,.pitfall-good{border-radius:11px;padding:12px 15px}
+.pitfall-bad{background:#fdf3ef;border:1px solid #f4d3c7}
+.pitfall-good{background:#eff7f4;border:1px solid #c9e6dc}
+.pitfall-bad b{display:block;font-size:13px;font-weight:610;color:#9f3819;margin-bottom:4px}
+.pitfall-good b{display:block;font-size:13px;font-weight:610;color:#155e50;margin-bottom:4px}
+.pitfall-bad p,.pitfall-good p{font-size:14px;line-height:1.5;color:var(--ink);margin:0}
+.pitfall-card pre{margin:0;padding:11px 14px;font-size:13px}
+.recipe-card h3{font-size:22px;font-weight:610;letter-spacing:-.025em;margin:0 0 4px}
+.recipe-sub{font-size:15px;font-weight:580;color:var(--ink);margin:0 0 8px}
+
+@media(max-width:960px){.contamination-notes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:20px}.releases{flex-basis:100%}}
-@media(max-width:740px){.switchbar label:has([type=file]){display:block;width:100%}.switchbar label [type=file]{display:block;width:100%;margin-top:6px}.portal .issue-title{flex-direction:row}.portal .issue-title h2{font-size:21px}.week{gap:4px}}
+@media(max-width:740px){
+  .switchbar label:has([type=file]){display:block;width:100%}
+  .switchbar label [type=file]{display:block;width:100%;margin-top:6px}
+  .portal .issue-title{flex-direction:row}
+  .portal .issue-title h2{font-size:21px}
+  .week{gap:4px}
+  #leak-status{margin-left:0;width:100%}
+  .leak-table-wrap{padding:6px 12px}
+  .sheet .leak-table-wrap table,.sheet .leak-table-wrap tbody{display:block}
+  .sheet .leak-table-wrap thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .sheet .leak-table-wrap tbody tr{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+  .sheet .leak-table-wrap tbody tr:first-child{border-top:0}
+  .sheet .leak-table-wrap tbody th,.sheet .leak-table-wrap tbody td{border:0;padding:0;white-space:normal;min-width:0}
+  .sheet .leak-table-wrap tbody th{font-size:16px}
+  .sheet .leak-table-wrap tbody td:before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--dim);margin-bottom:2px}
+  .pitfall-compare{grid-template-columns:minmax(0,1fr)}
+  .pitfall-card{padding:16px}
+}
 @media print{.resource .when:before,.resource .when:after{display:none}}

@@ -222,12 +222,12 @@ def render(community=False):
     if not community:files['explore.html']=read('explore.template.html')
     home=timeline.home(data,by,read('home.template.html'),community)
     registry={k:v for k,v in data.items() if k!='guide'}
-    scores=atlas_scores.build(json.loads(read('data/atlas_boards.json')),by,
-                              json.loads(read('data/atlas_models.json')))
+    archive=json.loads(read('data/atlas_boards.json'))
+    scores=atlas_scores.build(archive,by,json.loads(read('data/atlas_models.json')))
     files.update({'index.html':home,'resources.html':timeline.directory(by,read('resources.template.html')),
                   'tools.html':guide.render(catalog,home,read('tools.template.html'),by),
                   'weekly.html':weekly(issues,by),'weekly.atom':publishing.feed(issues,by),
-                  'registry.js':'window.TI = '+js(registry)+';\n','atlas.html':atlas_page.render(protocols,by,shell,scores),
+                  'registry.js':'window.TI = '+js(registry)+';\n','atlas.html':atlas_page.render(protocols,by,shell,scores,data),
                   'atlas_scores.js':'window.ATLAS = '+js(scores)+';\n',
                   'protocols_atlas.json':js(protocols)+'\n','catalog_v3.json':js(data)+'\n',
                   'blueprints_recipes.json':read('data/blueprints_recipes.json')})
@@ -238,13 +238,13 @@ def render(community=False):
         target='applications.html'+('#'+slug if slug else '')
         title=data['applications'][slug]['name'] if slug else 'Real-World Applications'
         files[name+'.html']=shell(title,'<h1>'+e(title)+'</h1><p>'+link(target,'Open timeline →')+'</p>').replace('</head>','<meta http-equiv="refresh" content="0;url='+target+'"></head>')
-    files.update(lab.pages(by,config,read,shell,js,link))
+    files.update(lab.pages(by,config,read,shell,js,link,archive,protocols))
     files.update(publishing.pages(by, read, shell, link))
     for key,v in list(files.items()):
         if not key.endswith('.html'):continue
         v=re.sub('<header>.*?</header>',lambda m:timeline.nav(key,data),v,flags=re.S)
         v=v.replace('</head>','<link rel="stylesheet" href="stack.css"><link rel="stylesheet" href="timeline.css"><script defer src="stack.js"></script></head>')
-        links='<div class="wrap utility"><a href="tools.html">Tool guide</a><a href="lab.html">Experiment checker</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div>'
+        links='<div class="wrap utility"><a href="tools.html">Tool guide</a><a href="lab.html">Leakage guide</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div>'
         if key=='index.html':
             v=v.replace('</head>','<link rel="stylesheet" href="landing.css"></head>')
         if key=='atlas.html':

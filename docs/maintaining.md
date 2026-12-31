@@ -8,8 +8,8 @@ Run commands from the repository root. Start with the [local build and checks](.
 | --- | --- | --- |
 | Home | `home.template.html`, `art.py`, `data/opening_chart.json` | Drag the forecast boundary across the hourly counts. Check the date labels and source credit. |
 | Tasks, applications and resources | `portal.py`, `timeline.py`, `data/catalog_v3.json`, `assets/` | Open a task, follow a dataset link and compare two model versions. Check sorting in both directions. |
-| Benchmark Atlas at `/atlas.html` | `atlas_page.py`, `atlas_scores.py`, `data/atlas_boards.json`, `data/atlas_models.json`, `data/protocols_atlas.json` | Change the horizon and frequency. Check the test counts and follow a protocol citation. |
-| Experiment Checker at `/lab.html` | `lab.py`, `data/blueprints_recipes.json`, `assets/rules_engine.js`, `recipes/` | Load a preset, trigger a warning and download a recipe. |
+| Benchmark Atlas at `/atlas.html` | `atlas_page.py`, `atlas_scores.py`, `data/atlas_boards.json`, `data/atlas_models.json`, `data/protocols_atlas.json`, `data/catalog_v3.json` | Filter benchmarks by task, application, or keyword, check protocol citations, and verify the archived forecasting leaderboards. |
+| Leakage & Contamination Guide at `/lab.html` | `lab.py`, `data/atlas_boards.json`, `data/protocols_atlas.json`, `data/blueprints_recipes.json`, `recipes/` | Filter model–benchmark overlap rows, filter anti-leakage pitfalls, and inspect runnable reference scripts. |
 | Weekly and Atom feed | `issues.json`, `weekly.template.html`, `community.py` | Follow each new feed entry to its section on the page. |
 | NeuroTime at `/neurotime/` | `projects/neurotime/index.html` | Check the English and Chinese text, the return link and the original `index.html#neurotime` anchor. |
 | Industry Quant Live at `/industry/` | `portal/static/industry/index.html` | Review the schedule and download a practice template. The preview accepts no submissions. |

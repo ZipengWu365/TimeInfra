@@ -1,18 +1,70 @@
 'use strict'
-// ---- Model picker. The first view is already in the HTML; atlas_scores.py holds the same rules.
+const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids);return n}
+const link=(url,text)=>{const a=el('a','',text);a.href=url;return a}
+const plain=s=>s.normalize('NFKC').toLowerCase().replace(/[-_/·&\s]+/g,' ').trim()
+
+// ---- Task-first Benchmark Directory (all 45 benchmarks)
+const benchCards=[...document.querySelectorAll('.bench-card')]
+const scopeButtons=[...document.querySelectorAll('[data-scope]')]
+const benchQuery=document.getElementById('bench-query')
+const benchReset=document.getElementById('bench-reset')
+const benchStatus=document.getElementById('bench-status')
+const benchEmpty=document.getElementById('bench-empty')
+const forecastCallout=document.getElementById('forecast-callout')
+const benchIndex=new Map(benchCards.map(card=>[card,plain(card.dataset.find||'')]))
+let activeScope=''
+
+function filterBenchmarks(){
+  const words=plain(benchQuery.value).split(' ').filter(Boolean)
+  let shown=0
+  for(const card of benchCards){
+    const scopes=(card.dataset.scopes||'').split(' ').filter(Boolean)
+    const matchScope=!activeScope||scopes.includes(activeScope)
+    const hay=benchIndex.get(card)
+    const matchText=!words.length||words.every(w=>w.length>2?hay.includes(w):(' '+hay).includes(' '+w))
+    card.hidden=!(matchScope&&matchText)
+    if(!card.hidden)shown++
+  }
+  for(const btn of scopeButtons)btn.setAttribute('aria-pressed',String(btn.dataset.scope===activeScope))
+  const activeLabel=scopeButtons.find(b=>b.dataset.scope===activeScope)?.firstChild?.textContent?.trim()||''
+  benchReset.hidden=!activeScope&&!words.length
+  forecastCallout.hidden=activeScope!=='task:forecasting'
+  benchStatus.textContent=shown===benchCards.length?'Showing all '+shown+' benchmarks':
+    shown+(shown===1?' matching benchmark':' matching benchmarks')+(activeScope?' in '+activeLabel:'')
+  if(shown===0){
+    benchEmpty.replaceChildren('No catalogued benchmark matches this filter yet — ',
+      link('resources.html#type=all&q='+encodeURIComponent(benchQuery.value.trim()),'search the full catalog →'))
+    benchEmpty.hidden=false
+  }else benchEmpty.hidden=true
+}
+function setScope(scope){
+  activeScope=scopeButtons.some(b=>b.dataset.scope===scope)?scope:''
+  filterBenchmarks()
+}
+for(const btn of scopeButtons)btn.onclick=()=>{
+  setScope(btn.dataset.scope===activeScope&&activeScope?'':btn.dataset.scope)
+}
+document.addEventListener('click',ev=>{
+  const tag=ev.target.closest('[data-pick-scope]')
+  if(!tag)return
+  setScope(tag.dataset.pickScope)
+  document.getElementById('directory').scrollIntoView()
+})
+benchQuery.oninput=filterBenchmarks
+document.getElementById('bench-search-form').onsubmit=ev=>{ev.preventDefault();filterBenchmarks()}
+benchReset.onclick=()=>{activeScope='';benchQuery.value='';filterBenchmarks();benchQuery.focus()}
+
+// ---- Forecasting model picker (FEV-Bench & TIME)
 const D=window.ATLAS
 const picker=document.getElementById('picker')
 const COLUMN={data:2,every:3,ahead:4}
 const answer=document.getElementById('answer')
 const why=document.getElementById('why')
 const picksBox=document.getElementById('picks')
-const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids);return n}
-const link=(url,text)=>{const a=el('a','',text);a.href=url;return a}
 const plural=(n,word)=>n+' '+word+(n===1?'':'s')
 const saving=v=>100*(1-Math.exp(v/1000))
 const fewer=v=>{const n=Math.round(saving(v));return Math.abs(n)+'% '+(n>=0?'less':'more')+' error'}
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length
-// Chromium ignores an empty value on a radio group, so check the button itself.
 const pick=(key,value)=>{const all=[...picker.elements[key]];(all.find(x=>x.value===value)||all[0]).checked=true}
 const chosen=()=>Object.fromEntries(Object.keys(COLUMN).map(k=>[k,picker.elements[k].value]))
 const matching=(board,want)=>board.tests.map((t,i)=>i).filter(i=>Object.entries(want).every(([k,v])=>!v||board.tests[i][COLUMN[k]]===v))
@@ -43,7 +95,6 @@ function choose(lists){
   const seen=new Set()
   return shared.filter(m=>{const f=D.models[m].family;return !seen.has(f)&&seen.add(f)}).slice(0,3)
 }
-// Resample whole datasets, because tests from one dataset tend to move together.
 function level(board,ids,list){
   const groups=[...new Set(ids.map(i=>board.tests[i][1]))].map(s=>ids.filter(i=>board.tests[i][1]===s))
   if(groups.length<5)return null
@@ -66,7 +117,6 @@ function links(m){
 }
 const facts=(m,tag)=>[m.size,m.licence,tag,m.open?'':'No public weights'].filter(Boolean).map(x=>el('small','',x))
 
-// One dot is one test. Blue beat the baseline, orange didn't.
 function detail(board,ids,r){
   const m=D.models[r.m],box=el('div','more')
   const order=[...ids].sort((a,b)=>r.r[a]-r.r[b])
@@ -129,7 +179,6 @@ function counts(want){
   }
 }
 const tagOf=m=>D.boards.flatMap(b=>b.models).find(r=>r.m===m&&r.t)?.t
-// Name a benchmark's leader when the other benchmark never tested it.
 function absent(used){
   if(used.length<2)return ''
   for(const [i,u] of used.entries()){
@@ -183,9 +232,7 @@ function changed(){
 }
 function restore(){
   const q=new URLSearchParams(location.hash.slice(1))
-  for(const key of Object.keys(COLUMN)){
-    pick(key,q.get(key)||'')
-  }
+  for(const key of Object.keys(COLUMN))pick(key,q.get(key)||'')
   picker.elements.open.checked=q.get('open')!=='no'
   draw()
 }
@@ -193,22 +240,20 @@ picker.addEventListener('change',changed)
 picker.addEventListener('submit',ev=>ev.preventDefault())
 picker.addEventListener('reset',()=>setTimeout(changed))
 
-// ---- Test settings
+// ---- Test settings & protocol anchors
 const entries=[...document.querySelectorAll('.protocol')]
 const settings=document.getElementById('fev-gift')
 const rows=[...settings.querySelectorAll('.protocol')]
 const find=document.getElementById('find')
 const found=document.getElementById('found')
 const notice=document.getElementById('notice')
-const plain=s=>s.normalize('NFKC').toLowerCase().replace(/[-_/·\s]+/g,' ').trim()
 const index=new Map(rows.map(row=>[row,plain(row.dataset.find)]))
 
 function filter(){
   const words=plain(find.value).split(' ').filter(Boolean)
-  // One or two letters must start a word, so "ett1/H" finds the hourly version only.
   const has=(text,w)=>w.length>2?text.includes(w):(' '+text).includes(' '+w)
   for(const row of rows)row.hidden=!words.every(w=>has(index.get(row),w))
-  const hits=rows.filter(row=>!row.hidden)
+  const hits=rows.filter(r=>!r.hidden)
   found.replaceChildren()
   if(!words.length)return
   if(hits.length){
@@ -216,29 +261,32 @@ function filter(){
     if(hits.length===1)hits[0].open=true
     return
   }
-  const a=document.createElement('a')
-  a.href='resources.html#type=all&q='+encodeURIComponent(find.value.trim())
-  a.textContent='Search the whole catalog →'
-  found.append('No test settings for this one yet. ',a)
+  found.append('No test settings for this one yet. ',
+    link('resources.html#type=all&q='+encodeURIComponent(find.value.trim()),'Search the whole catalog →'))
 }
 function show(){
   const id=location.hash.slice(1)
   if(!id||id.includes('='))return restore()
-  if(id===settings.id)settings.open=true
+  if(id===settings.id){settings.open=true;settings.scrollIntoView();return}
   const row=entries.find(r=>r.id===id)
   if(!row)return
-  if(settings.contains(row))settings.open=true
-  if(row.hidden){find.value='';filter()}
+  if(settings.contains(row)){
+    settings.open=true
+    if(row.hidden){find.value='';filter()}
+  }else{
+    const host=row.closest('.bench-card')
+    if(host&&host.hidden){activeScope='';benchQuery.value='';filterBenchmarks()}
+  }
   row.open=true
   row.scrollIntoView()
 }
 find.oninput=filter
 find.form.onsubmit=ev=>{ev.preventDefault();filter()}
-// Keep the address in step, so an open entry can be shared.
 for(const row of entries)row.querySelector('summary').addEventListener('click',()=>{
   if(!row.open)history.replaceState(null,'','#'+row.id)
 })
 window.addEventListener('hashchange',show)
+filterBenchmarks()
 draw()
 show()
 

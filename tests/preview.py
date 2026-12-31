@@ -153,7 +153,7 @@ with sync_playwright() as engine:
         chronological(sel,True)
         scan(page)
     go('tasks.html#forecasting')
-    page.click('.inline-atlas a[href="atlas.html"]')
+    page.click('.inline-atlas a[href="atlas.html#forecasting-boards"]')
     page.wait_for_selector('#picker')
     go('tasks.html#forecasting')
     for family in ('chronos-3-base','timesfm-3-0'):
@@ -294,43 +294,18 @@ with sync_playwright() as engine:
     page.wait_for_selector('#hospital-M-short[open]')
     assert 'unresolved' in download('#hospital-M-short [data-copy=save]').read_text()
     page.goto(base+'lab.html')
+    assert page.locator('[data-leak-row]:visible').count()>=5
+    page.fill('#leak-query','Moirai')
+    assert page.locator('[data-leak-row]:visible').count()==1
+    page.click('#leak-reset')
+    assert page.locator('[data-leak-row]:visible').count()>=5
+    page.click('[data-pitfall="groups"]')
+    assert page.locator('.pitfall-card:visible').count()==2
+    page.click('[data-pitfall=""]')
+    assert page.locator('.pitfall-card:visible').count()==7
     for key in ('har','bike','signal'):
-        page.select_option('[name=goal]', key)
-        if key=='har':
-            page.select_option('[name=split]','random')
-            assert 'Subject split required · Revise' in page.inner_text('#findings')
-            page.select_option('[name=split]','subject')
-        if key=='bike':
-            page.select_option('[name=runners]','chronos-2')
-            with ZipFile(download('#bundle')) as sample:
-                assert [s for s in sample.namelist() if s.startswith('open_runners/')] == ['open_runners/chronos-2.py']
-            page.select_option('[name=runners]','all')
-            page.select_option('[name=components]','same')
-            assert 'Target components · Revise' in page.inner_text('#findings')
-            page.select_option('[name=components]','none')
-        scan(page)
-        with ZipFile(download('#bundle')) as arc:
-            assert arc.testzip() is None
-            assert not jargon.search(arc.read('blueprint.md').decode())
-            obj=arc.read('experiment_blueprint.json')
-            assert json.loads(obj)['design']['goal']==key
-            assert 'blueprint.md' in arc.namelist() and 'requirements.txt' in arc.namelist()
-            with TemporaryDirectory() as folder:
-                for fname in ['check_rules.html','rules_engine.js']:
-                    arc.extract(fname,folder)
-                report=b.new_page()
-                check(report)
-                report.goto((Path(folder)/'check_rules.html').as_uri())
-                assert report.inner_text('#result')=='27 / 27 checks passed.'
-                scan(report)
-                report.close()
-            for path in arc.namelist():
-                if path.endswith('.py'):
-                    compile(arc.read(path),path,'exec')
-        page.select_option('[name=goal]','energy')
-        page.set_input_files('#import',dict(name='blueprint.json',mimeType='application/json',buffer=obj))
-        page.wait_for_function("document.querySelector('#message').textContent.startsWith('Imported')")
-        assert page.input_value('[name=goal]')==key
+        assert page.locator('#guide-'+key).is_visible()
+    scan(page)
     page.goto(base+'correction.html#ptb-xl')
     page.fill('[name=proposed]','Updated description')
     page.fill('[name=evidence]','https://physionet.org/content/ptb-xl/1.0.3/')

@@ -36,7 +36,7 @@
         <b>Foundation models · 2024–present</b><p>Use a model that has already learned from many series, with little or no extra training. For forecasting, compare Chronos-3, TimesFM 3.0, Moirai 2.0, Toto and TiRex. MOMENT and MANTIS turn a series into features for other tasks.</p></div></details>
       <details name="intro"><summary>How to Avoid Leakage Before Training</summary><div>
         <b>Split → fit → evaluate</b><p>Decide what the model must cope with later, such as new people or a later month. Split the data that way first. Work out scaling and other preprocessing from the training part only. Then test on data the model has never seen.</p>
-        <p>For example, you can use a weather forecast issued yesterday. You can’t use tomorrow’s measured temperature.</p><a href="lab.html">Check an experiment →</a></div></details>
+        <p>For example, you can use a weather forecast issued yesterday. You can’t use tomorrow’s measured temperature.</p><a href="lab.html">Read the leakage guide →</a></div></details>
     </div>
   </section>
   <section id="core-tasks"><div class="band" id="infrastructure"><h2 id="infra-heading">Explore by Core Task</h2><a id="software" href="resources.html#type=software">All architectures &amp; tools →</a></div>
@@ -49,15 +49,15 @@
     <div class="practical">
       <a href="atlas.html">
         <h3>Benchmark Atlas ↗</h3>
-        <p><strong>Which model should you try?</strong>Say what your data is about, how often it’s recorded and how far ahead you need to predict. See which models did best on similar public tests.</p>
+        <p><strong>Which benchmark fits your research task?</strong>Browse all 45 benchmarks across 7 core tasks and 5 real-world applications by keyword, inspect split protocols, and explore archived forecasting leaderboards.</p>
       </a>
-      <a href="lab.html#bike">
-        <h3>Experiment Checker ↗</h3>
-        <p><strong>Did you give away the answer?</strong>Members rented 30 bikes in an hour. Other riders rented 10. Give the model both counts and it can just add them up to “predict” 40. Try “Same-hour” under “Rental components” to see the warning.</p>
+      <a href="lab.html">
+        <h3>Leakage &amp; Contamination Guide ↗</h3>
+        <p><strong>Did a model already see the test set?</strong>Review reported training-data overlaps across public forecasting benchmarks, avoid common temporal and subject-split leakage traps, and check missing-score bias.</p>
       </a>
       <a href="lab.html#recipes">
-        <h3>Starter Recipes ↗</h3>
-        <p><strong>Want to try it yourself?</strong>Can your phone tell if you’re walking or sitting? Try that example, predict tomorrow’s bike rentals or spot two jumps in a signal. Pick one and click “Python ↓” to download the code.</p>
+        <h3>Leak-Free Reference Scripts ↗</h3>
+        <p><strong>Want runnable leak-free baselines?</strong>Inspect three CPU-tested Python scripts covering volunteer-held-out HAR, rolling day-ahead bike forecasting, and causal signal filtering with built-in leakage counterexamples.</p>
       </a>
       <a href="weekly.html"><h3>TimeInfra Weekly ↗</h3><p><strong>Did an update change your results?</strong>Each issue lists new releases of time series software, what changed, and a quick check to run on your own experiment.</p></a></div>
   </section>

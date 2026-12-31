@@ -63,7 +63,7 @@ with sync_playwright() as pw:
             page.evaluate('key=>{location.hash=key}',key)
             page.wait_for_selector('#'+key+'[open] .detail')
             assert metric in page.inner_text('#'+key),(key,metric)
-            assert page.locator('.group:has(#'+key+') > h3').inner_text()=='Wrist EMG'
+            assert 'Wearables & HAR' in page.locator('.bench-card:has(#'+key+') .bench-tags').inner_text()
             check()
         page.click('#'+key+' a[href="applications.html#wearables-semg"]')
         page.wait_for_selector('#wearables-semg:visible')
