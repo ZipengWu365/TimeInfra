@@ -23,6 +23,7 @@
         "chronos-benchmark",
         "gift-eval",
         "fev",
+        "time-benchmark",
         "boom",
         "ts-arena"
       ],
@@ -4589,6 +4590,29 @@
       "date_source": "https://github.com/autogluon/fev/tree/main/benchmarks/fev_bench",
       "atlas": "jena_weather-H-short",
       "year": 2025,
+      "tasks": [
+        "forecasting"
+      ],
+      "applications": []
+    },
+    {
+      "id": "time-benchmark",
+      "name": "TIME",
+      "url": "https://huggingface.co/datasets/Real-TSF/TIME-Output",
+      "summary": "Evaluate probabilistic forecasts across 98 real-world forecasting tasks using normalised CRPS estimated from quantiles relative to seasonal naive.",
+      "type": "benchmark",
+      "format": "Benchmark suite",
+      "resource_id": "time-benchmark",
+      "affiliated": false,
+      "aliases": [
+        "TIME benchmark",
+        "Real-TSF",
+        "normalised CRPS"
+      ],
+      "release_date": "2026-12-10",
+      "date_basis": "Archived results snapshot",
+      "date_source": "https://huggingface.co/datasets/Real-TSF/TIME-Output/tree/b5808777c0984b52e19c9c841d417bf1fafb51bc/results",
+      "year": 2026,
       "tasks": [
         "forecasting"
       ],

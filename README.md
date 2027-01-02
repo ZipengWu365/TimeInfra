@@ -10,7 +10,7 @@ TimeInfra helps you find models, datasets and tools for your data, check an expe
 
 | Your question | Where to start |
 | --- | --- |
-| Which benchmark fits my task? | In [Benchmark Atlas](https://timeinfra.tech/atlas.html), search all 45 benchmarks by core task, application domain, or keyword, inspect split protocols, and compare archived forecasting leaderboards. |
+| Which benchmark fits my task? | In [Benchmark Atlas](https://timeinfra.tech/atlas.html), browse all 46 benchmarks by task or domain, compare candidates side by side, check official protocols, and explore archived forecasting leaderboards. |
 | Which models overlap with public benchmarks? | [Leakage & Contamination Guide](https://timeinfra.tech/lab.html) reports archived pretraining overlaps across benchmarks and practical anti-leakage patterns. |
 | How can I run a leak-free baseline? | Choose a [reference script](https://timeinfra.tech/lab.html#recipes), check its leakage counterexample and download the Python example. |
 | Which models work with wrist muscle signals? | [Wearables and human activity](https://timeinfra.tech/applications.html#wearables-semg) connects models and datasets to gesture recognition tasks. |
