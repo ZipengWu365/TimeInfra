@@ -452,3 +452,37 @@ html.interactive .hot-datasets{display:grid}
   .pitfall-card{padding:16px}
 }
 @media print{.resource .when:before,.resource .when:after{display:none}}
+
+.people-cta{margin:10px 0 0;font-size:14px;color:var(--dim)}
+.people-cta a{color:var(--blue);font-weight:600;text-decoration:none}
+.people-cta a:hover{text-decoration:underline}
+.contrib-page h1{margin:8px 0 10px}
+.contrib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:14px 0 28px}
+.contrib-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.contrib-card-primary{border-color:#bfc8e8;background:linear-gradient(180deg,#f7f9ff 0%,#fff 46%)}
+.contrib-card .step-num{font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--blue)}
+.contrib-card h3{margin:0;font-size:19px;color:var(--ink)}
+.contrib-card p{margin:0;font-size:14.5px;color:var(--dim);line-height:1.5}
+.contrib-card ol,.contrib-files{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);line-height:1.55}
+.contrib-card li+li{margin-top:4px}
+.contrib-files code,.contrib-cmd code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--wash);padding:1px 5px;border-radius:5px;word-break:break-word}
+.contrib-cmd{margin:2px 0 0;padding:10px 12px;border-radius:8px;background:var(--paper);border:1px solid var(--line);overflow-x:auto}
+.contrib-cmd code{background:transparent;padding:0;font-size:12px;line-height:1.55;display:block;white-space:pre;word-break:normal}
+.contrib-card .buttons,.split .buttons{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px}
+.contrib-card .buttons a,.split .buttons a{display:inline-flex;align-items:center;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.25;text-decoration:none;transition:border-color .15s ease,color .15s ease,background .15s ease}
+.contrib-card .buttons a:hover,.split .buttons a:hover{border-color:var(--blue);color:var(--blue);background:var(--wash)}
+.contrib-card .buttons a.primary,.split .buttons a.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.contrib-card .buttons a.primary:hover,.split .buttons a.primary:hover{background:#2d4082;border-color:#2d4082;color:#fff}
+.contrib-checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 28px}
+.contrib-checklist>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.contrib-checklist h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.contrib-checklist p{margin:0;font-size:14px;color:var(--dim);line-height:1.55}
+.contrib-rules{margin:8px 0 0;padding:20px 22px}
+.contrib-rules h2{margin:0 0 12px;font-size:20px;color:var(--ink)}
+.contrib-rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.contrib-rules-grid p{margin:0;font-size:14px;line-height:1.55;color:var(--ink)}
+.contrib-rules .links-row{margin-top:14px}
+@media(max-width:920px){
+  .contrib-grid{grid-template-columns:minmax(0,1fr)}
+  .contrib-checklist,.contrib-rules-grid{grid-template-columns:minmax(0,1fr)}
+}

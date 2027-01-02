@@ -350,7 +350,7 @@ def application_updates(app, info, by, issues):
                               'atlas': 'Compare test settings in Atlas →'}[url.split('.')[0]])
     actions += link('resources.html#type=all&topic=' + app, f'All {info["name"]} entries in Hub →')
     actions += link('weekly.html', 'TimeInfra Weekly →')
-    actions += link('correction.html', 'Suggest a dataset or correction →')
+    actions += link('contribute.html', 'Add a resource or fix an entry →')
     blocks.append(f'<div class="links-row">{actions}</div>')
     if info.get('resource_guide') and info['resource_guide'] in by:
         blocks.append(
@@ -610,7 +610,7 @@ def path_page(category,paths,by,shell,protocols,issues=()):
             parts+=f'<div class="track" id="{tag}"><h2>{e(title)}</h2>{extra}{listing}</div>'
         guide=card(by[info['resource_guide']]) if info.get('resource_guide') else ''
         body+=f"""<div class="path {key}" id="{key}"><div class="path-title"><h1>{e(info['name'])}</h1>{drawing(key)}</div>
-<p class="definition">{e(info['summary'])}</p><div class="guard"><b>Before you start</b> {e(info['guard'])}</div><div class="links-row">{actions}</div>
+<p class="definition">{e(info['summary'])}</p><div class="guard"><b>Before you start</b> {e(info['guard'])}</div><div class="links-row">{actions}{link('contribute.html', 'Add a resource →')}</div>
 {guide}<div class="path-controls"><div>{toc}</div>{order()}</div>{parts}</div>"""
     return shell(CATEGORIES[category],body+'</div></div>'+TRAY,['registry','portal'])
 

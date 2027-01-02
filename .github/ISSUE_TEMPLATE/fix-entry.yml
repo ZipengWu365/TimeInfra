@@ -1,0 +1,56 @@
+name: Fix a wrong number, broken link, or outdated entry
+description: Spotted a mistake on timeinfra.tech? Tell us in 30 seconds — no JSON or coding needed.
+title: "[Fix] "
+labels: ["correction", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Prefer generating a JSON Patch offline? You can also use [timeinfra.tech/correction.html](https://timeinfra.tech/correction.html).
+  - type: input
+    id: target
+    attributes:
+      label: Page URL or resource ID
+      placeholder: e.g. https://timeinfra.tech/resources.html#type=model&q=timesfm-3-0 or timesfm-3-0
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: What needs fixing?
+      options:
+        - Broken or moved link
+        - Version or release date
+        - Context length / sampling rate / covariates
+        - Licence or access terms
+        - Split / metric / benchmark protocol
+        - Typo, alias, or missing tag
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Current value → Proposed fix
+      placeholder: "Currently says: ...\nShould say: ..."
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Official evidence URL
+      description: Link a public HTTPS release note, README, or pinned commit + line number if possible.
+      placeholder: https://github.com/org/repo/blob/<commit>/...#L12
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your relationship to this project
+      options:
+        - Independent reader / user
+        - Author or maintainer
+        - Contributor
+        - Other relationship
+    validations:
+      required: true

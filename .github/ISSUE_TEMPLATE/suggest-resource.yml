@@ -1,0 +1,77 @@
+name: Suggest a model, tool, benchmark, or dataset
+description: No coding required. Share an official link to get an open resource listed on TimeInfra.
+title: "[Add] "
+labels: ["resource-submission", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep TimeInfra useful!
+        **Scope check:** TimeInfra lists usable **software**, **released model weights/configs**, **datasets**, and **benchmarks/evaluation protocols**. Standalone papers, citation rankings, pay-for-placement, and mirrored weights are out of scope — if your work accompanies a paper, please link the code, model repo, dataset, or benchmark page.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Resource type
+      options:
+        - Foundation model / pretrained weights
+        - Software library / neural architecture
+        - Benchmark / evaluation protocol
+        - Dataset / collection
+        - Other open resource (explain below)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Official name & version
+      placeholder: e.g. Chronos-3-Base, aeon 1.7.0, PTB-XL
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official HTTPS link (repo, Hugging Face page, PyPI, or dataset site)
+      description: Please avoid arXiv/DOI-only links, credentials, or direct weight-file URLs (.pt/.bin/.safetensors/.ckpt).
+      placeholder: https://github.com/org/repo or https://huggingface.co/org/model
+    validations:
+      required: true
+  - type: checkboxes
+    id: categories
+    attributes:
+      label: Where does it fit? (check any that apply)
+      options:
+        - label: Forecasting
+        - label: Classification
+        - label: Clustering
+        - label: Anomaly detection
+        - label: Imputation
+        - label: Similarity search
+        - label: Exploratory analysis / decomposition
+        - label: Wearables / Healthcare / Energy / Traffic / Finance
+  - type: textarea
+    id: summary
+    attributes:
+      label: One-sentence description & key details
+      description: Optional — sampling rate, context window, split rule, licence, or what makes it useful. Leave anything unconfirmed blank.
+      placeholder: Open-source Python library for ... (Apache-2.0)
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your relationship to this project
+      description: Per GOVERNANCE.md, contributors disclose relationships and cannot approve their own change.
+      options:
+        - Independent reader / user
+        - Author or maintainer
+        - Contributor
+        - Other relationship (explain in details above)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick checks
+      options:
+        - label: I searched https://timeinfra.tech/resources.html and didn't find this resource (or version).
+          required: true
+        - label: The linked source is public and contains no private or personal data.
+          required: true

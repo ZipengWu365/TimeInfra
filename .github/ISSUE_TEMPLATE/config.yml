@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribute guide (no-code, PR, and email options)
+    url: https://timeinfra.tech/contribute.html
+    about: Pick the fastest way to suggest a resource, fix an entry, or collaborate.
+  - name: Generate an offline JSON Patch (no GitHub account needed)
+    url: https://timeinfra.tech/correction.html
+    about: Build a structured single-field correction patch in your browser and email it.
+  - name: Read governance & scope rules
+    url: https://github.com/ZipengWu365/TimeInfra/blob/main/GOVERNANCE.md
+    about: What TimeInfra lists, affiliation disclosures, and how reviews work.

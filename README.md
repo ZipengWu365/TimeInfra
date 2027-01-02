@@ -2,9 +2,11 @@
 
 **Open infrastructure for time series research**
 
-[Explore TimeInfra](https://timeinfra.tech/) · [Model Zoo](https://timeinfra.tech/resources.html#type=model) · [Applications](https://timeinfra.tech/applications.html) · [Weekly](https://timeinfra.tech/weekly.html)
+[Explore TimeInfra](https://timeinfra.tech/) · [Model Zoo](https://timeinfra.tech/resources.html#type=model) · [Applications](https://timeinfra.tech/applications.html) · [Weekly](https://timeinfra.tech/weekly.html) · **[Contribute](https://timeinfra.tech/contribute.html)**
 
 TimeInfra helps you find models, datasets and tools for your data, check an experiment design and compare published benchmark results. Each catalog entry links to its sources.
+
+> **Want to list a model, tool, dataset, or benchmark — or fix an entry?** No coding needed: [open a 1-minute GitHub form](https://github.com/ZipengWu365/TimeInfra/issues/new/choose), edit one JSON file and open a PR, or read [timeinfra.tech/contribute.html](https://timeinfra.tech/contribute.html).
 
 ## Try it
 
@@ -49,10 +51,12 @@ python3 -B build.py --community-only --site build-community --check
 
 ## Contribute
 
-The [catalog](data/catalog_v3.json) connects resources to tasks and applications. The [protocols](data/protocols_atlas.json) document which settings affect a comparison. The [recipes](recipes/) list their own dependencies.
+Pick whichever path is easiest — **no coding required** to suggest a resource or fix a mistake:
 
-To suggest a correction, include the resource ID, the field to change and a link to the official release. Disclose any connection to the project. The same review rules apply to every submission.
+- **1-minute GitHub forms:** [Suggest a resource](https://github.com/ZipengWu365/TimeInfra/issues/new?template=suggest-resource.yml) · [Fix an entry](https://github.com/ZipengWu365/TimeInfra/issues/new?template=fix-entry.yml) · [Weekly, guides & UI](https://github.com/ZipengWu365/TimeInfra/issues/new?template=collaborate.yml)
+- **Pull requests:** edit [the catalog](data/catalog_v3.json), [protocols](data/protocols_atlas.json), [Weekly notes](issues.json), or [recipes](recipes/) and run the checks above.
+- **No GitHub?** Email `zxw365@student.bham.ac.uk` or use [timeinfra.tech/correction.html](https://timeinfra.tech/correction.html).
 
-[Contributing](CONTRIBUTING.md) · [Review policy](GOVERNANCE.md) · [Maintainer guide](docs/maintaining.md)
+[Contribute guide](https://timeinfra.tech/contribute.html) · [Contributing](CONTRIBUTING.md) · [Review policy](GOVERNANCE.md) · [Maintainer guide](docs/maintaining.md)
 
 [Zipeng Wu](https://zipengwu.me/) leads TimeInfra. See the [contributors](https://timeinfra.tech/#people) for project roles. Linked software, datasets and models retain their upstream terms.

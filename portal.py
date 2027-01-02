@@ -244,7 +244,7 @@ def render(community=False):
         if not key.endswith('.html'):continue
         v=re.sub('<header>.*?</header>',lambda m:timeline.nav(key,data),v,flags=re.S)
         v=v.replace('</head>','<link rel="stylesheet" href="stack.css"><link rel="stylesheet" href="timeline.css"><script defer src="stack.js"></script></head>')
-        links='<div class="wrap utility"><a href="tools.html">Tool guide</a><a href="lab.html">Leakage guide</a><a href="correction.html">Suggest field correction</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div>'
+        links='<div class="wrap utility"><a href="contribute.html">Contribute</a><a href="correction.html">Report an error</a><a href="tools.html">Tool guide</a><a href="lab.html">Leakage guide</a><a href="contribute.html#rules">Review rules</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div>'
         if key=='index.html':
             v=v.replace('</head>','<link rel="stylesheet" href="landing.css"></head>')
         if key=='atlas.html':

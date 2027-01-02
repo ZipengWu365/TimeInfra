@@ -1,0 +1,41 @@
+name: Collaborate on UI, Weekly, guides, or translations
+description: Share an idea, propose a leak-free guide/recipe, flag a Weekly release, or offer UI/translation help.
+title: "[Collab] "
+labels: ["collaboration", "needs-triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - TimeInfra Weekly release tip
+        - Leakage guide / starter recipe (Python)
+        - Website UI / accessibility / design
+        - Benchmark protocol note
+        - Bilingual (EN/ZH) docs or explanations
+        - Other idea
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like to propose or help with?
+      placeholder: Describe the change, release, or idea and link any relevant public URLs.
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Official links / references (optional)
+      placeholder: https://...
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your relationship to any project mentioned
+      options:
+        - Independent
+        - Author or maintainer
+        - Contributor
+        - Other relationship
+    validations:
+      required: true

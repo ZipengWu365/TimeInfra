@@ -26,13 +26,15 @@
 <label>Licence <select id="licence"></select></label>
 <button id="reset" class="text-btn" hidden>Reset</button></div>@@ORDER@@</div>
 <div id="model-intro" class="js-only"><span id="status" role="status"></span>
-<a href="#type=model&amp;compare=chronos-3-base,chronos-2,timesfm-3-0">Compare Chronos-3, Chronos-2 and TimesFM 3.0 →</a></div>
+<a href="#type=model&amp;compare=chronos-3-base,chronos-2,timesfm-3-0">Compare Chronos-3, Chronos-2 and TimesFM 3.0 →</a>
+<a href="contribute.html#suggest">Missing a resource? Suggest it →</a></div>
 <div id="related" hidden></div>
 <details id="missing-model" hidden><summary>Missing a model? Suggest its official link</summary>
+<p class="fine">Fastest way: <a href="https://github.com/ZipengWu365/TimeInfra/issues/new?template=suggest-resource.yml">open the 1-minute GitHub form ↗</a> or <a href="contribute.html#email">email the maintainer →</a>. Or save a JSON suggestion locally below:</p>
 <form id="suggest-model">
 <label>Official model page <input type="url" required maxlength="600" placeholder="https://huggingface.co/…" pattern="https://.+" aria-describedby="suggest-note"></label>
 <button class="ink-btn">Save suggestion ↓</button>
-<small id="suggest-note">Save the file and share it with a maintainer. Nothing is sent from this page.</small>
+<small id="suggest-note">Saves a local file only — send it via <a href="https://github.com/ZipengWu365/TimeInfra/issues/new?template=suggest-resource.yml">GitHub form ↗</a> or <a href="mailto:zxw365@student.bham.ac.uk?subject=TimeInfra%20model%20suggestion">email ↗</a>.</small>
 </form></details>
 <div id="comparison" tabindex="-1" hidden></div>
 <div id="results">@@CARDS@@</div>

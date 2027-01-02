@@ -139,9 +139,9 @@ function viewPath() {
           const custom=section==='datasets'?activeGuide?.dataset.datasetNote:activeGuide?.dataset.benchmarkNote
           if(custom)empty.textContent=custom
           else if(section==='datasets'){
-            empty.replaceChildren('No standalone dataset is catalogued for '+catName+' yet — ',link('correction.html','suggest a dataset →'))
+            empty.replaceChildren('No standalone dataset is catalogued for '+catName+' yet — ',link('contribute.html','suggest a dataset →'))
           }else{
-            empty.replaceChildren('No standalone benchmark protocol is catalogued for '+catName+' yet — see the datasets and pretrained models below, or ',link('correction.html','suggest a benchmark →'))
+            empty.replaceChildren('No standalone benchmark protocol is catalogued for '+catName+' yet — see the datasets and pretrained models below, or ',link('contribute.html','suggest a benchmark →'))
           }
           empty.hidden=false
         }else empty.hidden=true
