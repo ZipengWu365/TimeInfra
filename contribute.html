@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contribute · TimeInfra</title>
+<meta name="description" content="Help build TimeInfra: suggest a time series model, tool, benchmark or dataset in 1 minute (no coding needed), open a pull request, or email the maintainer.">
+<link rel="canonical" href="https://timeinfra.tech/contribute.html">
+<meta property="og:site_name" content="TimeInfra">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeinfra.tech/contribute.html">
+<meta property="og:title" content="Contribute · TimeInfra">
+<meta property="og:description" content="Help build TimeInfra: suggest a time series model, tool, benchmark or dataset in 1 minute (no coding needed), open a pull request, or email the maintainer.">
+<meta property="og:image" content="https://timeinfra.tech/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TimeInfra: learn and build with modern time series. Benchmark Atlas, Leakage Guide and Reference Scripts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contribute · TimeInfra">
+<meta name="twitter:description" content="Help build TimeInfra: suggest a time series model, tool, benchmark or dataset in 1 minute (no coding needed), open a pull request, or email the maintainer.">
+<meta name="twitter:image" content="https://timeinfra.tech/og-cover.png">
+<link rel="icon" href="Sphere-Small.svg">
+<link rel="stylesheet" href="home.css"><link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="stack.css"><link rel="stylesheet" href="timeline.css"><script defer src="stack.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a><header class="topnav"><div class="wrap mast"><a href="index.html" class="wordmark"><img src="Sphere.svg" width="36" height="36" alt="">TimeInfra</a><nav aria-label="Main"><a href="index.html#start">Start Here</a><details class="dropdown" name="navigation"><summary><span class="label"><span class="wide">Core </span>Tasks</span> <span class="caret" aria-hidden="true"></span></summary><div><a href="tasks.html#forecasting">Forecasting</a><a href="tasks.html#classification">Classification</a><a href="tasks.html#clustering">Clustering</a><a href="tasks.html#anomaly-detection">Anomaly Detection</a><a href="tasks.html#imputation">Imputation</a><a href="tasks.html#similarity-search">Similarity Search</a><a href="tasks.html#exploratory-analysis">Exploratory Analysis</a></div></details><details class="dropdown" name="navigation"><summary><span class="label"><span class="wide">Real-World </span>Applications</span> <span class="caret" aria-hidden="true"></span></summary><div><a href="applications.html#wearables">Wearables &amp; HAR</a><a href="applications.html#energy">Energy &amp; Power</a><a href="applications.html#traffic">Traffic &amp; Mobility</a><a href="applications.html#healthcare">Healthcare &amp; Brain</a><a href="applications.html#finance">Finance &amp; Cloud Telemetry</a></div></details><a href="resources.html"><span class="label">Model <span class="wide">&amp; Architecture </span>Hub</span></a><a href="atlas.html"><span class="label"><span class="wide">Benchmark </span>Atlas</span></a><a href="weekly.html">Weekly</a></nav></div></header>
+<main class="wrap sheet" id="main"><div class="contrib-page">
+    <div class="eyebrow">Community contributions</div>
+    <h1>Help build <em>TimeInfra</em></h1>
+    <p class="definition">Pick whichever path takes the least time. No coding needed to suggest a model, tool, benchmark or dataset, or to flag a mistake.</p>
+    <div class="links-row"><a href="#paths">3 ways to contribute ↓</a><a href="#needed">What we need ↓</a><a href="#rules">Review &amp; credit ↓</a><a href="correction.html">Offline JSON Patch tool →</a></div>
+    <section id="paths" aria-labelledby="paths-heading">
+      <h2 id="paths-heading" class="subgroup">Choose your path</h2>
+      <div class="contrib-grid">
+        <article class="contrib-card contrib-card-primary" id="suggest">
+          <span class="step-num">01 · No code (1 minute)</span>
+          <h3>Open a GitHub form</h3>
+          <p>Best for researchers, authors, and readers who want to list a release or report a mistake without editing JSON.</p>
+          <ol>
+            <li>Pick the matching form below.</li>
+            <li>Paste an official public HTTPS link.</li>
+            <li>Submit — maintainers handle the JSON and checks.</li>
+          </ol>
+          <div class="buttons">
+            <a class="primary" href="https://github.com/ZipengWu365/TimeInfra/issues/new?template=suggest-resource.yml">Suggest a resource ↗</a>
+            <a id="fix" href="https://github.com/ZipengWu365/TimeInfra/issues/new?template=fix-entry.yml">Report an error ↗</a>
+            <a href="https://github.com/ZipengWu365/TimeInfra/issues/new?template=collaborate.yml">Weekly, guides or UI ↗</a>
+          </div>
+        </article>
+        <article class="contrib-card" id="pr">
+          <span class="step-num">02 · Developers (2 minutes)</span>
+          <h3>Edit one file &amp; open a PR</h3>
+          <p>Comfortable with Git, JSON, or Python? Update the registry directly and let the offline checks validate your diff.</p>
+          <ul class="contrib-files">
+            <li><code>data/catalog_v3.json</code> — models, tools, benchmarks, datasets</li>
+            <li><code>data/protocols_atlas.json</code> — split &amp; metric comparisons</li>
+            <li><code>issues.json</code> — TimeInfra Weekly release notes</li>
+            <li><code>recipes/</code> — starter scripts &amp; leakage examples</li>
+          </ul>
+          <pre class="contrib-cmd"><code>python3 -B build.py
+python3 -B build.py --check
+python3 -B tests/test_public.py
+python3 -B tests/offline.py
+node tests/rules.cjs</code></pre>
+          <div class="buttons">
+            <a href="https://github.com/ZipengWu365/TimeInfra">Open repository ↗</a>
+            <a href="https://github.com/ZipengWu365/TimeInfra/blob/main/docs/maintaining.md">Maintainer guide ↗</a>
+          </div>
+        </article>
+        <article class="contrib-card" id="email">
+          <span class="step-num">03 · No GitHub account</span>
+          <h3>Email the maintainer</h3>
+          <p>Send a plain-English note with three lines: the official HTTPS link, what to add or change, and your relationship to the project.</p>
+          <ol>
+            <li>Copy the official repo, model card, PyPI, or dataset URL.</li>
+            <li>Briefly state what to list or fix and any affiliation.</li>
+            <li>Or generate a structured single-field JSON Patch in your browser first.</li>
+          </ol>
+          <div class="buttons">
+            <a href="mailto:zxw365@student.bham.ac.uk?subject=TimeInfra%20submission">Email maintainer ↗</a>
+            <a href="correction.html">JSON Patch tool →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="needed" aria-labelledby="needed-heading">
+      <h2 id="needed-heading" class="subgroup">What we are looking for right now</h2>
+      <div class="contrib-checklist">
+        <div><h3>New open releases</h3><p>Pretrained foundation model weights/configs (Hugging Face or GitHub), maintained Python libraries (PyPI/GitHub), public datasets, and evaluation benchmarks. Standalone papers, citation rankings, pay-for-placement, and mirrored weights are out of scope — if your work accompanies a paper, share the usable artifact link.</p></div>
+        <div><h3>Accuracy &amp; link fixes</h3><p>Broken or moved links, outdated package versions, corrected context lengths, sampling rates, covariate flags, licences, split rules, or missing search aliases.</p></div>
+        <div><h3>Weekly release tips</h3><p>Notable software or model releases that change defaults, APIs, or benchmark comparability. Include the release notes URL and a quick check readers can run.</p></div>
+        <div><h3>Guides, recipes &amp; UI</h3><p>CPU-runnable leak-free Python examples, benchmark protocol notes, accessibility or layout improvements, and bilingual (EN/ZH) documentation polish.</p></div>
+      </div>
+    </section>
+    <section id="rules" class="guard contrib-rules" aria-labelledby="rules-heading">
+      <h2 id="rules-heading">Review rules &amp; contributor credit</h2>
+      <div class="contrib-rules-grid">
+        <p><b>Same rules for every project.</b> Affiliated projects carry a visible label. Contributors disclose their relationship to a project and cannot approve their own change.</p>
+        <p><b>Evidence-first checks.</b> Every link must be an official public HTTPS source — no private records, credentials, or direct weight-file URLs. Unverifiable details stay unconfirmed, and unexecuted examples stay in draft.</p>
+        <p><b>Independent review.</b> One independent reviewer checks source, version, scope, and example. Contested decisions, protocol judgements, and affiliated recommendations require two independent reviews. No automated publishing.</p>
+        <p><b>Credit &amp; cadence.</b> Submissions are reviewed alongside TimeInfra Weekly updates. Merged contributors are credited on the GitHub issue or pull request, with optional recognition in the site credits.</p>
+      </div>
+      <div class="links-row">
+        <a href="https://github.com/ZipengWu365/TimeInfra/blob/main/GOVERNANCE.md">Full GOVERNANCE.md ↗</a>
+        <a href="https://github.com/ZipengWu365/TimeInfra/blob/main/CONTRIBUTING.md">Full CONTRIBUTING.md ↗</a>
+        <a href="GOVERNANCE.md">Local Markdown copy</a>
+        <a href="index.html">Back to TimeInfra →</a>
+      </div>
+    </section>
+    </div></main><footer class="wrap"><a href="index.html">TimeInfra</a><a href="#top">Back to top ↑</a></footer><div class="wrap utility"><a href="https://github.com/ZipengWu365/TimeInfra">GitHub</a><a href="contribute.html">Contribute</a><a href="correction.html">Report an error</a><a href="tools.html">Tool guide</a><a href="lab.html">Leakage guide</a><a href="contribute.html#rules">Review rules</a><a href="GOVERNANCE.md">Governance</a><a href="CONTRIBUTING.md">Contributing</a><a href="weekly.atom">Atom feed</a><a href="catalog_v3.json" download>Catalog ↓</a><span class="credit">Led by <a href="https://zipengwu.me/">Zipeng Wu</a></span></div></body></html>
